@@ -49,6 +49,8 @@ export interface GameStoreState {
 }
 
 export function createGameStore(repo: GameDataRepository = localRepository) {
+  let isTransitioning = false;
+
   return createStore<GameStoreState>((set, get) => ({
     hydrated: false,
     save: createInitialSave('zh'),
@@ -74,6 +76,9 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
         currentStepIndex: 0,
         stepScores: [],
         currentModifierMatched: false,
+        lastDishOutcome: null,
+        levelOrderScores: [],
+        lastLevelSummary: null,
         phase: 'cooking',
         // 黄金前 30 秒：未通关第 1 关的新玩家零弹窗直接进第 1 关接单；老玩家打开寻味地图自主选关或继续
         activeModal: firstLevelCleared ? 'map' : 'none',
@@ -97,6 +102,8 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
 
     async completeCurrentStep({ stepScore, modifierMatched }) {
       const state = get();
+      if (isTransitioning || state.phase !== 'cooking') return;
+
       const level = LEVELS.find((l) => l.levelId === state.currentLevelId) ?? LEVELS[0];
       const order = level.orders[state.currentOrderIndex] ?? level.orders[0];
       const recipe = PLAYABLE_RECIPES[order.recipeId];
@@ -113,41 +120,47 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
         return;
       }
 
-      const outcome = calculateDishOutcome({
-        recipe,
-        stepScores: nextScores,
-        modifier: order.modifier,
-        modifierMatchedFromStep: nextMatched,
-      });
+      isTransitioning = true;
+      try {
+        const outcome = calculateDishOutcome({
+          recipe,
+          stepScores: nextScores,
+          modifier: order.modifier,
+          modifierMatchedFromStep: nextMatched,
+        });
 
-      // F 级先展示结果卡供玩家决定“免费重做”还是“收下安慰金下一单”，不立即落盘扣名额
-      if (outcome.grade === 'F') {
+        // F 级先展示结果卡供玩家决定“免费重做”还是“收下安慰金下一单”，不立即落盘扣名额
+        if (outcome.grade === 'F') {
+          set({
+            phase: 'dish_result',
+            stepScores: nextScores,
+            currentModifierMatched: nextMatched,
+            lastDishOutcome: { recipeId: recipe.id, ...outcome },
+          });
+          return;
+        }
+
+        const updatedSave = await repo.recordDishCooked({
+          recipeId: recipe.id,
+          score: outcome.totalScore,
+          grade: outcome.grade,
+          earnedCoins: outcome.earnedCoins,
+        });
+
         set({
+          save: updatedSave,
           phase: 'dish_result',
           stepScores: nextScores,
           currentModifierMatched: nextMatched,
           lastDishOutcome: { recipeId: recipe.id, ...outcome },
         });
-        return;
+      } finally {
+        isTransitioning = false;
       }
-
-      const updatedSave = await repo.recordDishCooked({
-        recipeId: recipe.id,
-        score: outcome.totalScore,
-        grade: outcome.grade,
-        earnedCoins: outcome.earnedCoins,
-      });
-
-      set({
-        save: updatedSave,
-        phase: 'dish_result',
-        stepScores: nextScores,
-        currentModifierMatched: nextMatched,
-        lastDishOutcome: { recipeId: recipe.id, ...outcome },
-      });
     },
 
     retryCurrentOrder() {
+      if (get().phase !== 'dish_result' || get().lastDishOutcome?.grade !== 'F') return;
       set({
         phase: 'cooking',
         currentStepIndex: 0,
@@ -159,50 +172,58 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
 
     async nextOrderOrSettleLevel() {
       const state = get();
-      const level = LEVELS.find((l) => l.levelId === state.currentLevelId) ?? LEVELS[0];
-      const last = state.lastDishOutcome;
+      if (isTransitioning || state.phase !== 'dish_result' || !state.lastDishOutcome) return;
 
-      let latestSave = state.save;
-      if (last?.grade === 'F') {
-        latestSave = await repo.recordDishCooked({
-          recipeId: last.recipeId,
-          score: last.totalScore,
-          grade: 'F',
-          earnedCoins: last.earnedCoins,
+      isTransitioning = true;
+      try {
+        const level = LEVELS.find((l) => l.levelId === state.currentLevelId) ?? LEVELS[0];
+        const last = state.lastDishOutcome;
+
+        let latestSave = state.save;
+        if (last.grade === 'F') {
+          latestSave = await repo.recordDishCooked({
+            recipeId: last.recipeId,
+            score: last.totalScore,
+            grade: 'F',
+            earnedCoins: last.earnedCoins,
+          });
+        }
+
+        const updatedOrderScores = [...state.levelOrderScores, last.totalScore];
+
+        if (state.currentOrderIndex + 1 < level.orders.length) {
+          set({
+            save: latestSave,
+            phase: 'cooking',
+            currentOrderIndex: state.currentOrderIndex + 1,
+            currentStepIndex: 0,
+            stepScores: [],
+            currentModifierMatched: false,
+            lastDishOutcome: null,
+            levelOrderScores: updatedOrderScores,
+          });
+          return;
+        }
+
+        const summary = await repo.settleLevel({
+          levelId: level.levelId,
+          orderScores: updatedOrderScores,
         });
-      }
 
-      const updatedOrderScores = [...state.levelOrderScores, last?.totalScore ?? 0];
-
-      if (state.currentOrderIndex + 1 < level.orders.length) {
         set({
-          save: latestSave,
-          phase: 'cooking',
-          currentOrderIndex: state.currentOrderIndex + 1,
-          currentStepIndex: 0,
-          stepScores: [],
-          currentModifierMatched: false,
+          save: summary.save,
+          phase: 'level_clear',
           lastDishOutcome: null,
           levelOrderScores: updatedOrderScores,
+          lastLevelSummary: {
+            avgScore: summary.avgScore,
+            earnedStars: summary.earnedStars,
+            firstClearBonusCoins: summary.firstClearBonusCoins,
+          },
         });
-        return;
+      } finally {
+        isTransitioning = false;
       }
-
-      const summary = await repo.settleLevel({
-        levelId: level.levelId,
-        orderScores: updatedOrderScores,
-      });
-
-      set({
-        save: summary.save,
-        phase: 'level_clear',
-        levelOrderScores: updatedOrderScores,
-        lastLevelSummary: {
-          avgScore: summary.avgScore,
-          earnedStars: summary.earnedStars,
-          firstClearBonusCoins: summary.firstClearBonusCoins,
-        },
-      });
     },
 
     async toggleLanguage() {

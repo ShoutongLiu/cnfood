@@ -54,12 +54,106 @@ describe('LocalRepository & GameStore', () => {
 
     expect(store.getState().phase).toBe('dish_result');
     expect(store.getState().lastDishOutcome?.grade).toBe('F');
+    // F-grade does NOT write coins or passport before player chooses retry vs accept
+    expect(store.getState().save.coins).toBe(0);
+    expect(store.getState().save.passport.jianbing).toBeUndefined();
 
     // Retry current order without advancing order index
     store.getState().retryCurrentOrder();
     expect(store.getState().phase).toBe('cooking');
     expect(store.getState().currentOrderIndex).toBe(0);
     expect(store.getState().currentStepIndex).toBe(0);
+
+    // Fail again and accept F-grade via nextOrderOrSettleLevel(): awards comfort coins, does NOT unlock passport
+    await store.getState().completeCurrentStep({ stepScore: 30 });
+    await store.getState().completeCurrentStep({ stepScore: 25 });
+    await store.getState().completeCurrentStep({ stepScore: 30 });
+    const comfortCoins = store.getState().lastDishOutcome?.earnedCoins ?? 0;
+    expect(comfortCoins).toBeGreaterThan(0);
+    expect(store.getState().save.coins).toBe(0);
+
+    await store.getState().nextOrderOrSettleLevel();
+    expect(store.getState().phase).toBe('cooking');
+    expect(store.getState().currentOrderIndex).toBe(1);
+    expect(store.getState().save.coins).toBe(comfortCoins);
+    expect(store.getState().save.passport.jianbing?.unlocked).toBeFalsy();
+  });
+
+  it('guards against concurrent double-calls, wrong-phase calls, and non-F retries', async () => {
+    const baseRepo = createLocalRepository(createMemoryStorage(false));
+    let recordCalls = 0;
+    let settleCalls = 0;
+    const delayedRepo: typeof baseRepo = {
+      ...baseRepo,
+      async recordDishCooked(entry) {
+        recordCalls += 1;
+        await new Promise((r) => setTimeout(r, 15));
+        return baseRepo.recordDishCooked(entry);
+      },
+      async settleLevel(params) {
+        settleCalls += 1;
+        await new Promise((r) => setTimeout(r, 15));
+        return baseRepo.settleLevel(params);
+      },
+    };
+    const store = createGameStore(delayedRepo);
+    await store.getState().initGame();
+
+    // Calling nextOrderOrSettleLevel during 'cooking' phase is a no-op
+    await store.getState().nextOrderOrSettleLevel();
+    expect(store.getState().currentOrderIndex).toBe(0);
+    expect(store.getState().levelOrderScores).toHaveLength(0);
+
+    // Advance to final step of Order 1 and fire two concurrent completeCurrentStep calls
+    await store.getState().completeCurrentStep({ stepScore: 95 });
+    await store.getState().completeCurrentStep({ stepScore: 95 });
+    await Promise.all([
+      store.getState().completeCurrentStep({ stepScore: 95 }),
+      store.getState().completeCurrentStep({ stepScore: 95 }),
+    ]);
+
+    expect(recordCalls).toBe(1);
+    expect(store.getState().phase).toBe('dish_result');
+    expect(store.getState().lastDishOutcome?.grade).toBe('S');
+    const coinsAfterOrder1 = store.getState().save.coins;
+    expect(coinsAfterOrder1).toBeGreaterThan(0);
+
+    // Extra completeCurrentStep in 'dish_result' phase is ignored
+    await store.getState().completeCurrentStep({ stepScore: 95 });
+    expect(recordCalls).toBe(1);
+    expect(store.getState().save.coins).toBe(coinsAfterOrder1);
+
+    // retryCurrentOrder is ignored on non-F grade
+    store.getState().retryCurrentOrder();
+    expect(store.getState().phase).toBe('dish_result');
+    expect(store.getState().lastDishOutcome?.grade).toBe('S');
+
+    // Double-calling nextOrderOrSettleLevel concurrently advances only once
+    await Promise.all([
+      store.getState().nextOrderOrSettleLevel(),
+      store.getState().nextOrderOrSettleLevel(),
+    ]);
+    expect(store.getState().currentOrderIndex).toBe(1);
+    expect(store.getState().levelOrderScores).toHaveLength(1);
+
+    // Finish Order 2 and Order 3, then double-call settle
+    for (let i = 0; i < 2; i++) {
+      await store.getState().completeCurrentStep({ stepScore: 90 });
+      await store.getState().completeCurrentStep({ stepScore: 90 });
+      await store.getState().completeCurrentStep({ stepScore: 90 });
+      if (i === 0) {
+        await store.getState().nextOrderOrSettleLevel();
+      } else {
+        await Promise.all([
+          store.getState().nextOrderOrSettleLevel(),
+          store.getState().nextOrderOrSettleLevel(),
+        ]);
+      }
+    }
+
+    expect(settleCalls).toBe(1);
+    expect(store.getState().phase).toBe('level_clear');
+    expect(store.getState().lastDishOutcome).toBeNull();
   });
 
   it('settles Level 1 after all 3 orders, unlocks Level 2, and opens map for returning player', async () => {

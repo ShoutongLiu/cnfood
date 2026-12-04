@@ -16,10 +16,11 @@ export function createLocalRepository(customStorage?: Storage): GameDataReposito
 
   const getStorage = (): Storage | null => {
     if (customStorage) return customStorage;
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return window.localStorage;
+    try {
+      return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
+    } catch {
+      return null;
     }
-    return null;
   };
 
   const persist = (save: PlayerSave): PlayerSave => {
