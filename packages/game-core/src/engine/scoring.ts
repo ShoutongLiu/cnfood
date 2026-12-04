@@ -83,7 +83,7 @@ export function calculateDishOutcome(params: {
   const totalScore = Math.max(0, Math.min(100, Math.round(weightedSum)));
   const grade = mapScoreToGrade(totalScore);
   const modifierMatched = Boolean(modifier) && grade !== 'F' && modifierMatchedFromStep;
-  const baseCoins = Math.floor(recipe.basePrice * GRADE_MULTIPLIERS[grade]);
+  const baseCoins = Math.floor((recipe.basePrice * Math.round(GRADE_MULTIPLIERS[grade] * 100)) / 100);
   const earnedCoins = baseCoins + (modifierMatched ? MODIFIER_TIP_COINS : 0);
 
   return {

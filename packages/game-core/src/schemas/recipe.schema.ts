@@ -91,5 +91,14 @@ export const RecipeConfigSchema = z.object({
       en: z.tuple([z.string(), z.string(), z.string()]),
     }),
   }),
+}).superRefine((recipe, ctx) => {
+  const sum = recipe.steps.reduce((acc, s) => acc + s.weight, 0);
+  if (Math.abs(sum - 1) >= 1e-6) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['steps'],
+      message: `step weights must sum to 1.0, got ${sum}`,
+    });
+  }
 });
 export type RecipeConfig = z.infer<typeof RecipeConfigSchema>;

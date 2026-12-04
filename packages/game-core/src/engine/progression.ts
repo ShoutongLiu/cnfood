@@ -71,12 +71,11 @@ export function applyLevelSettlement(
   firstClearBonusCoins: number;
 } {
   const { level, orderScores, totalPlayableLevels } = params;
-  const avgScore =
-    orderScores.length > 0
-      ? Math.round((orderScores.reduce((a, b) => a + b, 0) / orderScores.length) * 10) / 10
-      : 0;
+  const rawAvg =
+    orderScores.length > 0 ? orderScores.reduce((a, b) => a + b, 0) / orderScores.length : 0;
+  const avgScore = Math.round(rawAvg * 10) / 10;
 
-  const earnedStars = calculateLevelStars(avgScore);
+  const earnedStars = calculateLevelStars(rawAvg);
   const key = String(level.levelId);
   const prevRecord = save.levels[key];
   const clearedNow = earnedStars >= 1;
