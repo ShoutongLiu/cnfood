@@ -40,7 +40,7 @@ export const LevelOrderSlotSchema = z.object({
 export type LevelOrderSlot = z.infer<typeof LevelOrderSlotSchema>;
 
 export const LevelConfigSchema = z.object({
-  levelId: z.number().int().min(1).max(12),
+  levelId: z.number().int().min(1).max(32),
   chapterId: ChapterIdSchema,
   title: LocalizedTextSchema,
   subtitle: LocalizedTextSchema,
