@@ -163,16 +163,29 @@ export function KitchenBoard({
       {/* Dynamic Minigame Host */}
       <div className="min-h-0 flex-1 overflow-hidden">
         {step.type === 'spread' && (
-          <SpreadGame key={stepKey} step={step} lang={lang} onComplete={onStepComplete} />
+          <SpreadGame
+            key={stepKey}
+            step={step}
+            lang={lang}
+            recipeId={recipe.id}
+            onComplete={onStepComplete}
+          />
         )}
         {step.type === 'chop' && (
-          <ChopGame key={stepKey} step={step} lang={lang} onComplete={onStepComplete} />
+          <ChopGame
+            key={stepKey}
+            step={step}
+            lang={lang}
+            recipeId={recipe.id}
+            onComplete={onStepComplete}
+          />
         )}
         {step.type === 'stir_fry' && (
           <StirFryGame
             key={stepKey}
             step={step}
             lang={lang}
+            recipeId={recipe.id}
             modifier={modifier}
             onComplete={onStepComplete}
           />
@@ -182,6 +195,7 @@ export function KitchenBoard({
             key={stepKey}
             step={step}
             lang={lang}
+            recipeId={recipe.id}
             modifier={modifier}
             onComplete={onStepComplete}
           />
@@ -191,6 +205,7 @@ export function KitchenBoard({
             key={stepKey}
             step={step}
             lang={lang}
+            recipeId={recipe.id}
             modifier={modifier}
             onComplete={onStepComplete}
           />
@@ -200,6 +215,7 @@ export function KitchenBoard({
             key={stepKey}
             step={step}
             lang={lang}
+            recipeId={recipe.id}
             modifier={modifier}
             onComplete={onStepComplete}
           />

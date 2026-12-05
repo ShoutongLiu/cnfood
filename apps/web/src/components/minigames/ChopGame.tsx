@@ -4,6 +4,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
+import {
+  drawChickenCube,
+  drawDriedChili,
+  drawEgg,
+  drawFishHead,
+  drawHawthorn,
+  drawPeanut,
+  drawPorkBellySlice,
+  drawRiceCakeBar,
+  drawRoastDuck,
+  drawScrewChili,
+  drawStinkyTofu,
+  drawTofuCube,
+  drawTomato,
+} from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
 
@@ -213,36 +228,13 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
 
           for (let i = 0; i < step.targetCount; i++) {
             const { x, y, boxSize } = getTofuSlotCenter(i, width, height);
-            const half = boxSize / 2;
             const poked = pokedSlotsRef.current[i];
 
-            // Crispy black Changsha stinky tofu square
+            // Realistic puffy charcoal-black Changsha stinky tofu square
             ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(x - half, y - half, boxSize, boxSize, 8);
-            ctx.fillStyle = '#2B2726';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = '#141211';
-            ctx.stroke();
+            drawStinkyTofu(ctx, x, y, boxSize, poked, false);
 
-            // Crispy blister highlights
-            ctx.fillStyle = '#4B4440';
-            ctx.beginPath();
-            ctx.arc(x - half * 0.45, y - half * 0.35, 4, 0, Math.PI * 2);
-            ctx.arc(x + half * 0.4, y + half * 0.38, 3.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (poked) {
-              // Juicy poked center hole
-              ctx.beginPath();
-              ctx.arc(x, y, boxSize * 0.22, 0, Math.PI * 2);
-              ctx.fillStyle = '#F5E7C4';
-              ctx.fill();
-              ctx.lineWidth = 2.5;
-              ctx.strokeStyle = '#C88D44';
-              ctx.stroke();
-            } else {
+            if (!poked) {
               // Pulsing golden target ring
               ctx.beginPath();
               ctx.arc(x, y, boxSize * (0.22 + pulse * 0.08), 0, Math.PI * 2);
@@ -272,26 +264,14 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
 
-          // Hawthorn berries
+          // Realistic crimson hawthorn berries
           for (let i = 0; i < step.targetCount; i++) {
             const by = height * 0.76 - (i / Math.max(1, step.targetCount - 1)) * height * 0.52;
             const skewered = i < countRef.current;
             const isNext = i === countRef.current;
             const bx = skewered ? width / 2 : width / 2 + (i % 2 === 0 ? -42 : 42);
 
-            ctx.beginPath();
-            ctx.arc(bx, by, 18, 0, Math.PI * 2);
-            ctx.fillStyle = '#D94E3B';
-            ctx.fill();
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#23201E';
-            ctx.stroke();
-
-            // Gloss highlight
-            ctx.beginPath();
-            ctx.arc(bx - 6, by - 6, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,0.75)';
-            ctx.fill();
+            drawHawthorn(ctx, bx, by, 18, false);
 
             if (isNext) {
               ctx.beginPath();
@@ -315,63 +295,167 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
 
-          // Ingredient shape
-          const ix = width * 0.18;
-          const iw = width * 0.64;
-          const iy = height * 0.28;
-          const ih = height * 0.44;
-
-          let fillMain = '#D94E3B';
-          let fillAccent = '#F3A683';
-          if (step.mode === 'dice_soft') {
-            fillMain = '#FFFDF7';
-            fillAccent = '#EFE8D8';
-          } else if (step.ingredient.includes('duck')) {
-            fillMain = '#A64222';
-            fillAccent = '#D47B42';
-          } else if (step.ingredient.includes('fish')) {
-            fillMain = '#C9D2D0';
-            fillAccent = '#E8A838';
-          } else if (step.ingredient.includes('chicken')) {
-            fillMain = '#F1C6A7';
-            fillAccent = '#D98E6B';
-          } else if (step.ingredient.includes('rice_cake')) {
-            fillMain = '#FBF6EC';
-            fillAccent = '#E5D5B5';
-          } else if (step.ingredient.includes('pork')) {
-            fillMain = '#D87A6F';
-            fillAccent = '#F5DFD7';
+          // Subtle wood grain on wooden cutting board
+          if (step.mode !== 'dice_soft') {
+            ctx.strokeStyle = 'rgba(139, 94, 52, 0.18)';
+            ctx.lineWidth = 1.6;
+            for (let g = 1; g <= 3; g++) {
+              const gy = by + (bh * g) / 4;
+              ctx.beginPath();
+              ctx.moveTo(bx + 14, gy);
+              ctx.lineTo(bx + bw - 14, gy);
+              ctx.stroke();
+            }
           }
 
-          // Render sliced pieces with slight separation as count progresses
-          const slices = step.targetCount + 1;
-          const segW = iw / slices;
-          for (let i = 0; i < slices; i++) {
-            const separated = i < countRef.current;
-            const offset = separated ? -6 - (countRef.current - i) * 1.5 : 0;
-            const sx = ix + i * segW + offset;
+          const ix = width * 0.16;
+          const iw = width * 0.68;
+          const iy = height * 0.24;
+          const ih = height * 0.52;
+          const cy = height * 0.5;
+          const doneCuts = countRef.current;
+
+          if (step.ingredient.includes('tomato')) {
+            // 3 plump tomatoes on left/center + ceramic egg bowl on right
+            const tomatoR = Math.min(24, ih * 0.27);
+            for (let i = 0; i < 3; i++) {
+              const tx = ix + iw * (0.14 + i * 0.22);
+              const ty = cy + (i % 2 === 0 ? -8 : 10);
+              const sliced = doneCuts > i;
+              drawTomato(ctx, tx, ty, tomatoR, sliced);
+            }
+
+            // Ceramic egg whisking bowl on right
+            const bowlX = ix + iw * 0.84;
+            const bowlR = Math.min(34, ih * 0.42);
             ctx.beginPath();
-            ctx.roundRect(sx + 1, iy, segW - 2, ih, 8);
-            ctx.fillStyle = fillMain;
+            ctx.arc(bowlX, cy, bowlR, 0, Math.PI * 2);
+            ctx.fillStyle = '#FBF5E9';
             ctx.fill();
-            ctx.lineWidth = 2.5;
+            ctx.lineWidth = 2.6;
             ctx.strokeStyle = '#23201E';
             ctx.stroke();
 
-            // Inner detail stripe
-            ctx.fillStyle = fillAccent;
-            ctx.fillRect(sx + 5, iy + ih * 0.25, Math.max(2, segW - 10), ih * 0.22);
+            if (doneCuts >= 5) {
+              // Frothy golden beaten egg liquid
+              ctx.beginPath();
+              ctx.arc(bowlX, cy, bowlR * 0.78, 0, Math.PI * 2);
+              ctx.fillStyle = '#F7C23C';
+              ctx.fill();
+              ctx.fillStyle = 'rgba(255, 250, 220, 0.8)';
+              ctx.beginPath();
+              ctx.arc(bowlX - 8, cy - 6, 4, 0, Math.PI * 2);
+              ctx.arc(bowlX + 7, cy + 5, 3, 0, Math.PI * 2);
+              ctx.arc(bowlX + 4, cy - 9, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              drawEgg(ctx, bowlX, cy, bowlR * 0.55, doneCuts >= 4);
+            }
+          } else if (step.ingredient.includes('duck')) {
+            // Carved layered willow-leaf duck slices fanned on left + whole roast duck on right
+            const duckX = ix + iw * 0.68;
+            drawRoastDuck(ctx, duckX, cy, iw * 0.48, ih * 0.82, false);
+
+            const sliceCount = Math.min(doneCuts, step.targetCount);
+            for (let i = 0; i < sliceCount; i++) {
+              const row = i % 2;
+              const col = Math.floor(i / 2);
+              const sx = ix + iw * 0.1 + col * 19;
+              const sy = cy - 16 + row * 30;
+              ctx.save();
+              ctx.translate(sx, sy);
+              ctx.rotate(-0.22);
+              drawRoastDuck(ctx, 0, 0, 26, 17, true);
+              ctx.restore();
+            }
+          } else if (step.ingredient.includes('fish')) {
+            // Authentic bighead carp fish head getting diagonal score cuts
+            drawFishHead(ctx, width / 2, cy, iw * 0.88, ih * 1.05, false, doneCuts);
+          } else if (step.mode === 'dice_soft') {
+            // Silky ivory tofu cubes separating neatly on celadon board
+            const pieces = step.targetCount + 1;
+            const cubeSize = Math.min(34, (iw / pieces) * 0.92);
+            const segW = iw / pieces;
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawTofuCube(ctx, sx, cy - cubeSize * 0.48, cubeSize, false);
+              drawTofuCube(ctx, sx, cy + cubeSize * 0.48, cubeSize, false);
+            }
+          } else if (step.ingredient.includes('chicken')) {
+            // Chicken cubes separating + dried chilies & peanuts on side
+            const pieces = step.targetCount + 1;
+            const segW = (iw * 0.78) / pieces;
+            const cubeSize = Math.min(26, segW * 0.88);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -5 - (doneCuts - i) * 1.1 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawChickenCube(ctx, sx, cy - 14, cubeSize);
+              drawChickenCube(ctx, sx, cy + 16, cubeSize);
+            }
+            // Side dried chilies & roasted peanuts
+            drawDriedChili(ctx, ix + iw * 0.89, cy - 16, 26);
+            drawPeanut(ctx, ix + iw * 0.86, cy + 14, 8);
+            drawPeanut(ctx, ix + iw * 0.94, cy + 20, 7.5);
+          } else if (step.ingredient.includes('rice_cake')) {
+            // Puffed ivory glutinous rice cake bars
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const barW = Math.max(18, segW - 5);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.3 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawRiceCakeBar(ctx, sx, cy, barW, ih * 0.78, false);
+            }
+          } else if (step.ingredient.includes('pork')) {
+            // 3-layer pork belly slices on top + curved emerald Hunan screw chilies below
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const sliceW = Math.max(20, segW - 4);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -5 - (doneCuts - i) * 1.1 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawPorkBellySlice(ctx, sx, cy - ih * 0.22, sliceW, ih * 0.36, false);
+            }
+            for (let j = 0; j < 3; j++) {
+              const cxChili = ix + iw * (0.2 + j * 0.3);
+              ctx.save();
+              ctx.translate(cxChili, cy + ih * 0.26);
+              ctx.rotate((j - 1) * 0.14);
+              drawScrewChili(ctx, 0, 0, iw * 0.24, false);
+              ctx.restore();
+            }
+          } else {
+            // Generic fallback
+            const slices = step.targetCount + 1;
+            const segW = iw / slices;
+            for (let i = 0; i < slices; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.5 : 0;
+              const sx = ix + i * segW + offset;
+              ctx.beginPath();
+              ctx.roundRect(sx + 1, iy, segW - 2, ih, 8);
+              ctx.fillStyle = '#D94E3B';
+              ctx.fill();
+              ctx.lineWidth = 2.5;
+              ctx.strokeStyle = '#23201E';
+              ctx.stroke();
+            }
           }
 
           // Active dashed cut line for the next cut
-          if (countRef.current < step.targetCount) {
-            const frac = (countRef.current + 1) / (step.targetCount + 1);
+          if (doneCuts < step.targetCount) {
+            const frac = (doneCuts + 1) / (step.targetCount + 1);
             const cutX = ix + frac * iw;
             ctx.save();
             ctx.setLineDash([6, 5]);
             ctx.beginPath();
-            ctx.moveTo(cutX, iy - 16);
-            ctx.lineTo(cutX, iy + ih + 16);
+            ctx.moveTo(cutX, iy - 12);
+            ctx.lineTo(cutX, iy + ih + 12);
             ctx.strokeStyle = '#D94E3B';
             ctx.lineWidth = 3;
             ctx.stroke();
@@ -379,7 +463,7 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
 
             // Pulsing cut marker dot
             ctx.beginPath();
-            ctx.arc(cutX, iy - 18, 5 + pulse * 2.5, 0, Math.PI * 2);
+            ctx.arc(cutX, iy - 14, 5 + pulse * 2.5, 0, Math.PI * 2);
             ctx.fillStyle = '#E8A838';
             ctx.fill();
             ctx.lineWidth = 2;

@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
+import { drawCrepeBatter, drawTangyouBaba } from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
 
@@ -162,42 +163,9 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
           ctx.strokeStyle = '#6A615B';
           ctx.stroke();
 
-          // Crepe batter expanding smoothly
-          const batterR = maxR * (0.24 + 0.72 * progress);
-          ctx.beginPath();
-          ctx.arc(cx, cy, batterR, 0, Math.PI * 2);
-          ctx.fillStyle = progress > 0.72 ? '#E8B75D' : '#F3D68F';
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = '#B87D32';
-          ctx.stroke();
-
-          // Golden egg swirl after 35%
-          if (progress > 0.35) {
-            const eggAlpha = Math.min(1, (progress - 0.35) / 0.35);
-            ctx.save();
-            ctx.globalAlpha = eggAlpha * 0.85;
-            ctx.beginPath();
-            ctx.arc(cx, cy, batterR * 0.74, 0, Math.PI * 2);
-            ctx.fillStyle = '#F5B935';
-            ctx.fill();
-            ctx.restore();
-          }
-
-          // Scallion specks after 60%
-          if (progress > 0.6) {
-            const count = Math.floor((progress - 0.6) * 45);
-            for (let i = 0; i < count; i++) {
-              const a = i * 2.39996;
-              const r = batterR * 0.68 * Math.sqrt((i + 1) / (count + 2));
-              ctx.save();
-              ctx.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-              ctx.rotate(a);
-              ctx.fillStyle = '#2E7D73';
-              ctx.fillRect(-4, -1.8, 8, 3.6);
-              ctx.restore();
-            }
-          }
+          // Realistic mung-bean crepe batter expanding with egg ribbons, scallion rings & sesame
+          const batterR = maxR * (0.26 + 0.7 * progress);
+          drawCrepeBatter(ctx, cx, cy, batterR, progress);
 
           // Dashed circular guide track
           ctx.save();
@@ -290,32 +258,20 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
           ctx.lineWidth = 4;
           ctx.stroke();
 
-          // Glutinous dough balls forming smoothly
+          // Plump glutinous rice dough balls forming smoothly
           const ballCount = 5;
           for (let i = 0; i < ballCount; i++) {
             const angle = currentAngleRef.current * 0.6 + (i * Math.PI * 2) / ballCount;
             const orbit = maxR * (0.18 + 0.34 * progress);
             const dx = cx + Math.cos(angle) * orbit;
             const dy = cy + Math.sin(angle) * orbit;
-            const roundness = 0.72 + 0.28 * progress;
-            const rx = 20;
-            const ry = 20 * roundness;
+            const scaleY = 0.78 + 0.22 * progress;
 
             ctx.save();
             ctx.translate(dx, dy);
             ctx.rotate(angle);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFF9EE';
-            ctx.fill();
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#23201E';
-            ctx.stroke();
-            // Highlight
-            ctx.beginPath();
-            ctx.arc(-5, -5, 4, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.fill();
+            ctx.scale(1, scaleY);
+            drawTangyouBaba(ctx, 0, 0, 18, false);
             ctx.restore();
           }
 

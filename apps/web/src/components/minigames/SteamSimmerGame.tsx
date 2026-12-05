@@ -4,6 +4,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MODIFIER_META, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
+import {
+  drawFishHead,
+  drawHawthorn,
+  drawNoodleBundle,
+  drawRiceCakeBar,
+  drawRoastDuck,
+  drawStinkyTofu,
+} from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
 
@@ -159,45 +167,62 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
         ctx.arc(cx, gaugeCy, gaugeR - 11, Math.PI, Math.PI * 2);
         ctx.stroke();
 
-        // Central cookware animation by mode
+        // Central cookware animation by mode with realistic dish ingredients
         const potY = gaugeCy + 16;
         const bob = Math.sin(ts / 220) * 2.5;
         ctx.save();
         if (step.mode === 'high_steam') {
-          // Bamboo steamer with billowing cloud steam
+          // Woven bamboo steamer base
           ctx.beginPath();
-          ctx.roundRect(cx - 48, potY - 22, 96, 36, 8);
+          ctx.roundRect(cx - 52, potY - 12, 104, 28, 8);
           ctx.fillStyle = '#D9B071';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
-          // Steam clouds
+
+          // Bamboo weave rim line
+          ctx.beginPath();
+          ctx.moveTo(cx - 50, potY + 2);
+          ctx.lineTo(cx + 50, potY + 2);
+          ctx.strokeStyle = '#9C7338';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Twin-chili steamed fish head inside steamer
+          drawFishHead(ctx, cx, potY - 18 + bob * 0.4, 70, 34, true, 3);
+
+          // Billowing steam clouds
           for (let i = 0; i < 3; i++) {
-            const sx = cx - 24 + i * 24;
-            const sy = potY - 34 - ((ts / 28 + i * 18) % 28);
+            const sx = cx - 26 + i * 26;
+            const sy = potY - 38 - ((ts / 28 + i * 18) % 26);
             ctx.beginPath();
-            ctx.arc(sx, sy, 9, 0, Math.PI * 2);
+            ctx.arc(sx, sy, 8.5, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(255,255,255,0.82)';
             ctx.fill();
           }
         } else if (step.mode === 'roast_glaze') {
-          // Fruitwood roast oven & glossy duck
+          // Fruitwood brick roast oven arch
           ctx.beginPath();
-          ctx.arc(cx, potY, 38, Math.PI, Math.PI * 2);
+          ctx.arc(cx, potY + 6, 44, Math.PI, Math.PI * 2);
           ctx.closePath();
           ctx.fillStyle = '#B84A39';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
+
+          // Warm glowing oven interior
           ctx.beginPath();
-          ctx.ellipse(cx, potY - 12 + bob * 0.5, 22, 13, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#8F3119';
+          ctx.arc(cx, potY + 4, 34, Math.PI, Math.PI * 2);
+          ctx.closePath();
+          ctx.fillStyle = '#4A1F16';
           ctx.fill();
-          ctx.stroke();
+
+          // Realistic lacquered whole Peking roast duck
+          drawRoastDuck(ctx, cx, potY - 10 + bob * 0.45, 52, 30, false);
         } else {
-          // Pot / wok with bubbling liquid (syrup, broth, oil, or pan sear)
+          // Pot / wok / griddle with bubbling liquid & real cooking ingredients
           const liquidColor =
             step.mode === 'syrup_simmer'
               ? '#D9822B'
@@ -205,9 +230,9 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
                 ? '#F4E4C1'
                 : step.mode === 'deep_fry'
                   ? '#E8A838'
-                  : '#C98A4B';
+                  : '#544C47';
           ctx.beginPath();
-          ctx.roundRect(cx - 50, potY - 16, 100, 32, 14);
+          ctx.roundRect(cx - 52, potY - 14, 104, 30, 14);
           ctx.fillStyle = '#3A3431';
           ctx.fill();
           ctx.lineWidth = 3;
@@ -215,20 +240,44 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.ellipse(cx, potY - 14, 44, 11, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, potY - 12, 46, 12, 0, 0, Math.PI * 2);
           ctx.fillStyle = liquidColor;
           ctx.fill();
           ctx.stroke();
 
-          // Bubbles
-          for (let i = 0; i < 5; i++) {
-            const bx = cx - 26 + i * 13;
-            const by = potY - 16 - ((ts / 35 + i * 11) % 14);
+          if (step.mode === 'boil_noodles') {
+            drawNoodleBundle(ctx, cx, potY - 14 + bob * 0.55, 20);
+          } else if (step.mode === 'pan_sear') {
+            drawRiceCakeBar(ctx, cx - 22, potY - 13 + bob * 0.25, 22, 11, true);
+            drawRiceCakeBar(ctx, cx, potY - 15 - bob * 0.25, 22, 11, true);
+            drawRiceCakeBar(ctx, cx + 22, potY - 12 + bob * 0.25, 22, 11, true);
+          } else if (step.mode === 'deep_fry') {
+            drawStinkyTofu(ctx, cx - 22, potY - 13 + bob * 0.35, 16, false, false);
+            drawStinkyTofu(ctx, cx, potY - 15 - bob * 0.35, 16, false, false);
+            drawStinkyTofu(ctx, cx + 22, potY - 12 + bob * 0.35, 16, false, false);
+          } else if (step.mode === 'syrup_simmer') {
+            // Skewer dipping hawthorn berries into bubbling amber syrup
             ctx.beginPath();
-            ctx.arc(bx, by, 3.5 + (i % 2), 0, Math.PI * 2);
+            ctx.moveTo(cx - 32, potY - 22 + bob * 0.4);
+            ctx.lineTo(cx + 32, potY - 14 + bob * 0.4);
+            ctx.strokeStyle = '#D6A45A';
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            drawHawthorn(ctx, cx - 14, potY - 20 + bob * 0.4, 8, true);
+            drawHawthorn(ctx, cx + 4, potY - 17.5 + bob * 0.4, 8, true);
+            drawHawthorn(ctx, cx + 20, potY - 15.5 + bob * 0.4, 8, true);
+          }
+
+          // Rising bubbles
+          for (let i = 0; i < 5; i++) {
+            const bx = cx - 28 + i * 14;
+            const by = potY - 18 - ((ts / 35 + i * 11) % 16);
+            ctx.beginPath();
+            ctx.arc(bx, by, 3 + (i % 2), 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(255, 250, 235, 0.85)';
             ctx.fill();
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1.4;
             ctx.strokeStyle = '#23201E';
             ctx.stroke();
           }

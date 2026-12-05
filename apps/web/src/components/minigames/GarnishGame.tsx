@@ -4,6 +4,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MODIFIER_META, UI_TEXT, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
+import {
+  drawBaocuiCracker,
+  drawChickenCube,
+  drawCrepeBatter,
+  drawDriedChili,
+  drawFishHead,
+  drawHawthorn,
+  drawNoodleBundle,
+  drawOsmanthusPetal,
+  drawPeanut,
+  drawPorkBellySlice,
+  drawRiceCakeBar,
+  drawRoastDuck,
+  drawScallionRing,
+  drawScrambledEgg,
+  drawScrewChili,
+  drawStinkyTofu,
+  drawTangyouBaba,
+  drawTofuCube,
+  drawTomato,
+} from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
 
@@ -18,7 +39,7 @@ interface GarnishParticle {
   color: string;
 }
 
-export function GarnishGame({ step, lang, modifier, onComplete }: MinigameProps<'garnish'>) {
+export function GarnishGame({ step, lang, recipeId, modifier, onComplete }: MinigameProps<'garnish'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
@@ -173,26 +194,16 @@ export function GarnishGame({ step, lang, modifier, onComplete }: MinigameProps<
         ctx.stroke();
 
         if (step.mode === 'fold_cracker') {
-          // Jianbing crepe + crispy golden cracker folding inward
-          ctx.beginPath();
-          ctx.arc(cx, cy, plateR * 0.82, 0, Math.PI * 2);
-          ctx.fillStyle = '#E8B75D';
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = '#23201E';
-          ctx.stroke();
+          // Realistic mung-bean jianbing crepe + wavy golden fried 薄脆 cracker folding inward
+          drawCrepeBatter(ctx, cx, cy, plateR * 0.82, 1);
+          drawBaocuiCracker(ctx, cx, cy, 58, 70);
 
-          // Crispy cracker in center
-          ctx.beginPath();
-          ctx.roundRect(cx - 28, cy - 34, 56, 68, 6);
-          ctx.fillStyle = '#D9822B';
-          ctx.fill();
-          ctx.stroke();
-
-          // Left & right folded flaps closing with p
+          // Left & right folded crepe flaps closing with p
           const flapW = plateR * 0.65 * p;
           if (flapW > 2) {
-            ctx.fillStyle = '#F0C770';
+            ctx.fillStyle = '#EBC16B';
+            ctx.strokeStyle = '#23201E';
+            ctx.lineWidth = 2.4;
             ctx.beginPath();
             ctx.roundRect(cx - plateR * 0.72, cy - 42, flapW, 84, 10);
             ctx.fill();
@@ -204,25 +215,43 @@ export function GarnishGame({ step, lang, modifier, onComplete }: MinigameProps<
             ctx.stroke();
           }
         } else if (step.mode === 'roll_wrap') {
-          // Lotus pancake rolling around Peking duck slices
-          const wrapW = plateR * (1.3 - 0.55 * p);
+          // Lotus pancake rolling around layered Peking duck slices, cucumber & scallion
+          const wrapW = plateR * (1.35 - 0.55 * p);
           ctx.beginPath();
-          ctx.roundRect(cx - wrapW / 2, cy - 36, wrapW, 72, 24);
-          ctx.fillStyle = '#FFF7E6';
+          ctx.roundRect(cx - wrapW / 2, cy - 38, wrapW, 76, 26);
+          ctx.fillStyle = '#FFF9EC';
           ctx.fill();
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 2.8;
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
 
-          // Duck + cucumber + scallion peeking out
-          ctx.fillStyle = '#9E391E';
-          ctx.fillRect(cx - 18, cy - 22, 36, 18);
-          ctx.fillStyle = '#4CAF50';
-          ctx.fillRect(cx - 14, cy + 2, 28, 8);
-        } else if (step.mode === 'coat_glaze') {
-          // Hawthorn skewer getting glassy amber coat
+          // Glossy sweet bean sauce smear
           ctx.beginPath();
-          ctx.roundRect(cx - plateR * 0.7, cy - 4, plateR * 1.4, 8, 4);
+          ctx.ellipse(cx, cy, wrapW * 0.24, 18, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(93, 38, 20, 0.75)';
+          ctx.fill();
+
+          // Layered willow-leaf roast duck slices
+          drawRoastDuck(ctx, cx - 10, cy - 10, 30, 18, true);
+          drawRoastDuck(ctx, cx + 10, cy + 4, 30, 18, true);
+
+          // Crisp julienned cucumber & scallion strips peeking out
+          ctx.fillStyle = '#4CAF50';
+          ctx.strokeStyle = '#23201E';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(cx - 18, cy + 12, 34, 6, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#EBF7D8';
+          ctx.beginPath();
+          ctx.roundRect(cx - 12, cy + 18, 28, 5, 2.5);
+          ctx.fill();
+          ctx.stroke();
+        } else if (step.mode === 'coat_glaze') {
+          // Bamboo hawthorn skewer getting glassy amber sugar coat
+          ctx.beginPath();
+          ctx.roundRect(cx - plateR * 0.76, cy - 3.5, plateR * 1.52, 7, 3.5);
           ctx.fillStyle = '#D6A45A';
           ctx.fill();
           ctx.strokeStyle = '#23201E';
@@ -231,64 +260,229 @@ export function GarnishGame({ step, lang, modifier, onComplete }: MinigameProps<
 
           for (let i = -2; i <= 2; i++) {
             const bx = cx + i * 26;
-            ctx.beginPath();
-            ctx.arc(bx, cy, 14, 0, Math.PI * 2);
-            ctx.fillStyle = '#D94E3B';
-            ctx.fill();
-            ctx.stroke();
-
-            if (p > 0.1) {
-              ctx.beginPath();
-              ctx.arc(bx, cy, 15.5, 0, Math.PI * 2 * p);
-              ctx.strokeStyle = 'rgba(255, 224, 130, 0.9)';
-              ctx.lineWidth = 4;
-              ctx.stroke();
-            }
+            const berryGlazed = p > 0.2 + (i + 2) * 0.14;
+            drawHawthorn(ctx, bx, cy, 13.5, berryGlazed);
           }
         } else {
-          // Dish base for sprinkle / scoop_topping / pour_hot
-          const dishColor =
-            step.mode === 'scoop_topping'
-              ? '#F4D89A'
-              : step.ingredient.includes('osmanthus')
-                ? '#C86D3B'
-                : step.ingredient.includes('broth')
-                  ? '#2B2726'
-                  : '#D94E3B';
-          ctx.beginPath();
-          ctx.arc(cx, cy, plateR * 0.72, 0, Math.PI * 2);
-          ctx.fillStyle = dishColor;
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = '#23201E';
-          ctx.stroke();
+          // Authentic dish base for sprinkle / scoop_topping / pour_hot
+          const settledCount = Math.floor(p * 18) + bonusTapsRef.current * 6;
 
-          // Glossy oil / syrup / topping sheen growing with p
-          if (p > 0.05) {
-            ctx.save();
-            ctx.globalAlpha = 0.25 + p * 0.55;
+          if (step.mode === 'scoop_topping' || recipeId === 'dandan_noodles') {
+            // Dandan noodles: crimson sesame-chili broth + wavy golden alkaline noodles
             ctx.beginPath();
-            ctx.arc(cx, cy, plateR * 0.62 * p, 0, Math.PI * 2);
-            ctx.fillStyle =
-              step.mode === 'pour_hot'
-                ? step.ingredient.includes('brown_sugar')
-                  ? '#6E2C12'
-                  : '#E8A838'
-                : '#7A3122';
+            ctx.arc(cx, cy, plateR * 0.76, 0, Math.PI * 2);
+            ctx.fillStyle = '#B83222';
             ctx.fill();
-            ctx.restore();
-          }
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = '#23201E';
+            ctx.stroke();
 
-          // Garnish dots settled on dish
-          const settledCount = Math.floor(p * 26) + bonusTapsRef.current * 10;
-          const colors = getParticleColors();
-          for (let i = 0; i < settledCount; i++) {
-            const a = i * 2.39996;
-            const r = plateR * 0.58 * Math.sqrt((i + 1) / (settledCount + 2));
+            drawNoodleBundle(ctx, cx, cy, plateR * 0.56);
+
+            // Crispy minced pork topping & scallion rings settling on top
+            for (let i = 0; i < settledCount; i++) {
+              const a = i * 2.39996;
+              const dist = plateR * 0.42 * Math.sqrt((i + 1) / (settledCount + 2));
+              const gx = cx + Math.cos(a) * dist;
+              const gy = cy + Math.sin(a) * dist;
+              if (i % 4 === 0) {
+                drawScallionRing(ctx, gx, gy, 4.5);
+              } else {
+                ctx.beginPath();
+                ctx.arc(gx, gy, 4.2, 0, Math.PI * 2);
+                ctx.fillStyle = i % 2 === 0 ? '#7A3122' : '#A64B2A';
+                ctx.fill();
+                ctx.strokeStyle = '#23201E';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+              }
+            }
+          } else if (step.ingredient.includes('brown_sugar') || recipeId === 'brown_sugar_ciba') {
+            // Brown Sugar Ciba: 4 golden seared rice cake bars + soybean flour + dark brown sugar syrup ribbons
+            const bars = [
+              [-22, -20, -0.08],
+              [22, -16, 0.08],
+              [-20, 18, 0.06],
+              [22, 20, -0.06],
+            ] as const;
+            for (const [ox, oy, rot] of bars) {
+              ctx.save();
+              ctx.translate(cx + ox, cy + oy);
+              ctx.rotate(rot);
+              drawRiceCakeBar(ctx, 0, 0, 44, 20, true);
+              ctx.restore();
+            }
+            // Glossy dark brown sugar syrup ribbons growing with p
+            if (p > 0.08) {
+              ctx.save();
+              ctx.strokeStyle = '#5C1E09';
+              ctx.lineWidth = 5 + p * 3;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(cx - 38, cy - 18);
+              ctx.bezierCurveTo(cx - 10, cy - 32, cx + 10, cy + 4, cx + 38, cy - 10);
+              ctx.stroke();
+              if (p > 0.45) {
+                ctx.beginPath();
+                ctx.moveTo(cx - 36, cy + 12);
+                ctx.bezierCurveTo(cx - 8, cy + 28, cx + 14, cy - 4, cx + 36, cy + 20);
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+          } else if (step.ingredient.includes('broth') || recipeId === 'stinky_tofu') {
+            // Changsha Stinky Tofu: 4 puffy black squares filling with crimson chili-garlic broth
+            const slots = [
+              [-24, -22],
+              [24, -22],
+              [-24, 22],
+              [24, 22],
+            ] as const;
+            const isSauced = p > 0.22;
+            for (const [ox, oy] of slots) {
+              drawStinkyTofu(ctx, cx + ox, cy + oy, 38, true, isSauced);
+            }
+          } else if (step.ingredient.includes('osmanthus') || recipeId === 'tangyou_baba') {
+            // Tangyou Baba: glossy amber glazed rice cakes in syrup + golden 4-petal osmanthus blossoms
             ctx.beginPath();
-            ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3.2, 0, Math.PI * 2);
-            ctx.fillStyle = colors[i % colors.length] ?? '#E8A838';
+            ctx.arc(cx, cy, plateR * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = '#7A2D10';
             ctx.fill();
+            const balls = [
+              [0, 0],
+              [-26, -16],
+              [26, -16],
+              [-24, 20],
+              [24, 20],
+            ] as const;
+            for (const [ox, oy] of balls) {
+              drawTangyouBaba(ctx, cx + ox, cy + oy, 17, 0.8);
+            }
+            for (let i = 0; i < settledCount; i++) {
+              const a = i * 2.39996;
+              const dist = plateR * 0.56 * Math.sqrt((i + 1) / (settledCount + 2));
+              drawOsmanthusPetal(ctx, cx + Math.cos(a) * dist, cy + Math.sin(a) * dist, 5.2);
+            }
+          } else if (step.ingredient.includes('peanut') || recipeId === 'kung_pao_chicken') {
+            // Kung Pao Chicken: caramelized chicken cubes + dried chilies + shower of roasted peanuts
+            const pieces = [
+              [-26, -16],
+              [4, -22],
+              [28, -8],
+              [-20, 14],
+              [12, 18],
+              [-2, -2],
+            ] as const;
+            for (const [ox, oy] of pieces) {
+              drawChickenCube(ctx, cx + ox, cy + oy, 20);
+            }
+            drawDriedChili(ctx, cx - 22, cy - 2, 26);
+            drawDriedChili(ctx, cx + 22, cy + 8, 26);
+            for (let i = 0; i < settledCount; i++) {
+              const a = i * 2.39996;
+              const dist = plateR * 0.54 * Math.sqrt((i + 1) / (settledCount + 2));
+              ctx.save();
+              ctx.translate(cx + Math.cos(a) * dist, cy + Math.sin(a) * dist);
+              ctx.rotate(a);
+              drawPeanut(ctx, 0, 0, 6.2);
+              ctx.restore();
+            }
+          } else if (recipeId === 'chopped_chili_fish_head') {
+            // Twin-chili steamed fish head getting sizzling golden tea oil & scallion rings
+            drawFishHead(ctx, cx, cy, plateR * 1.42, plateR * 0.88, true, 3);
+            if (p > 0.1) {
+              ctx.save();
+              ctx.globalAlpha = 0.22 + p * 0.35;
+              ctx.beginPath();
+              ctx.ellipse(cx, cy, plateR * 0.65 * p, plateR * 0.38 * p, 0, 0, Math.PI * 2);
+              ctx.fillStyle = '#F7C948';
+              ctx.fill();
+              ctx.restore();
+            }
+            for (let i = 0; i < Math.floor(settledCount * 0.6); i++) {
+              const a = i * 2.39996;
+              const dist = plateR * 0.45 * Math.sqrt((i + 1) / (settledCount + 2));
+              drawScallionRing(ctx, cx + Math.cos(a) * dist, cy + Math.sin(a) * dist, 4.5);
+            }
+          } else if (recipeId === 'chili_pork_stir_fry') {
+            // Farmhouse Chili Pork: 3-layer pork belly slices + blistered screw chilies + sizzling tea oil
+            const porkSlots = [
+              [-24, -14, -0.25],
+              [18, -18, 0.2],
+              [-16, 18, 0.15],
+              [22, 14, -0.18],
+            ] as const;
+            for (const [ox, oy, rot] of porkSlots) {
+              ctx.save();
+              ctx.translate(cx + ox, cy + oy);
+              ctx.rotate(rot);
+              drawPorkBellySlice(ctx, 0, 0, 32, 18, true);
+              ctx.restore();
+            }
+            drawScrewChili(ctx, cx - 6, cy - 4, 34, true);
+            drawScrewChili(ctx, cx + 12, cy + 4, 32, true);
+            if (p > 0.1) {
+              ctx.save();
+              ctx.globalAlpha = 0.2 + p * 0.38;
+              ctx.beginPath();
+              ctx.arc(cx, cy, plateR * 0.6 * p, 0, Math.PI * 2);
+              ctx.fillStyle = '#F5C451';
+              ctx.fill();
+              ctx.restore();
+            }
+          } else if (step.ingredient.includes('peppercorn') || recipeId === 'mapo_tofu') {
+            // Mapo Tofu: glossy crimson sauce + braised tofu cubes + peppercorn powder & scallion rings
+            ctx.beginPath();
+            ctx.arc(cx, cy, plateR * 0.74, 0, Math.PI * 2);
+            ctx.fillStyle = '#A9281D';
+            ctx.fill();
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = '#23201E';
+            ctx.stroke();
+
+            const tofuSlots = [
+              [-22, -18],
+              [12, -22],
+              [24, 2],
+              [-18, 16],
+              [8, 18],
+              [-2, -2],
+            ] as const;
+            for (const [ox, oy] of tofuSlots) {
+              drawTofuCube(ctx, cx + ox, cy + oy, 22, true);
+            }
+            for (let i = 0; i < settledCount; i++) {
+              const a = i * 2.39996;
+              const dist = plateR * 0.56 * Math.sqrt((i + 1) / (settledCount + 2));
+              const gx = cx + Math.cos(a) * dist;
+              const gy = cy + Math.sin(a) * dist;
+              if (i % 3 === 0) {
+                drawScallionRing(ctx, gx, gy, 4.5);
+              } else {
+                ctx.beginPath();
+                ctx.arc(gx, gy, 2.4, 0, Math.PI * 2);
+                ctx.fillStyle = '#5C1E14';
+                ctx.fill();
+              }
+            }
+          } else {
+            // Tomato & Egg (default sprinkle): sliced juicy tomatoes + fluffy golden scrambled eggs + scallion rings
+            ctx.beginPath();
+            ctx.arc(cx, cy, plateR * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = '#F28B6B';
+            ctx.fill();
+            drawTomato(ctx, cx - 22, cy - 12, 17, true);
+            drawTomato(ctx, cx + 20, cy + 14, 16, true);
+            drawTomato(ctx, cx + 16, cy - 18, 15, true);
+            drawScrambledEgg(ctx, cx + 2, cy + 2, 19);
+            drawScrambledEgg(ctx, cx - 18, cy + 16, 17);
+            drawScrambledEgg(ctx, cx - 2, cy - 22, 16);
+
+            for (let i = 0; i < settledCount; i++) {
+              const a = i * 2.39996;
+              const dist = plateR * 0.56 * Math.sqrt((i + 1) / (settledCount + 2));
+              drawScallionRing(ctx, cx + Math.cos(a) * dist, cy + Math.sin(a) * dist, 4.6);
+            }
           }
         }
 
@@ -320,7 +514,7 @@ export function GarnishGame({ step, lang, modifier, onComplete }: MinigameProps<
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [getParticleColors, size, step.ingredient, step.mode]);
+  }, [getParticleColors, recipeId, size, step.ingredient, step.mode]);
 
   useEffect(() => {
     return () => {

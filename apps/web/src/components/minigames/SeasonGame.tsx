@@ -10,6 +10,7 @@ import {
   type CondimentId,
 } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
+import { CondimentIcon } from './CondimentIcon';
 import type { MinigameProps } from './types';
 
 interface FloatPop {
@@ -130,12 +131,12 @@ export function SeasonGame({ step, lang, modifier, onComplete }: MinigameProps<'
               >
                 {/* Porcelain lid */}
                 <div className="h-1.5 w-8 rounded-t-full border-2 border-[#23201E] bg-[#2E7D73]" />
-                {/* Jar body with color swatch & emoji */}
+                {/* Jar body with bespoke Guochao condiment illustration */}
                 <div
-                  className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#23201E] text-xl shadow-inner"
-                  style={{ backgroundColor: meta.color }}
+                  className="mt-0.5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#23201E] bg-[#FFFDF7]"
+                  style={{ boxShadow: `inset 0 0 0 3px ${meta.color}45` }}
                 >
-                  <span className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)]">{meta.emoji}</span>
+                  <CondimentIcon condiment={condiment} className="h-8 w-8" />
                 </div>
                 <span className="mt-1.5 text-center text-[11px] font-black leading-tight text-[#23201E]">
                   {t(meta.label, lang)}

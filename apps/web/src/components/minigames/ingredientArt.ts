@@ -1,0 +1,1368 @@
+// apps/web/src/components/minigames/ingredientArt.ts
+
+const INK = '#23201E';
+
+/**
+ * Plump red tomato with 5-point green star calyx & dimple;
+ * when sliced, exposes juicy crimson cross-section with pale core & yellow seed chambers.
+ */
+export function drawTomato(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  sliced = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  if (sliced) {
+    // Outer red skin ring
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#D93B2B';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.8, r * 0.1);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Inner juicy flesh
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.84, 0, Math.PI * 2);
+    ctx.fillStyle = '#F25C4B';
+    ctx.fill();
+
+    // 4 juicy dark-crimson locules (seed chambers)
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2 + Math.PI / 4;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.ellipse(r * 0.4, 0, r * 0.25, r * 0.16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#C92A22';
+      ctx.fill();
+
+      // Tiny pale-yellow tomato seeds inside each chamber
+      ctx.fillStyle = '#FBE28A';
+      ctx.beginPath();
+      ctx.ellipse(r * 0.34, -r * 0.05, r * 0.06, r * 0.035, 0.3, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.46, r * 0.04, r * 0.06, r * 0.035, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Pale fleshy center core & radiating ribs
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+    ctx.fillStyle = '#F9A99B';
+    ctx.fill();
+
+    // Glossy juice highlight
+    ctx.beginPath();
+    ctx.arc(-r * 0.32, -r * 0.32, r * 0.12, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.fill();
+  } else {
+    // Whole slightly oblate plump red tomato
+    const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.15, 0, 0, r * 1.1);
+    grad.addColorStop(0, '#F55B45');
+    grad.addColorStop(0.65, '#D93B2B');
+    grad.addColorStop(1, '#A62317');
+
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.06, r * 1.06, r * 0.92, 0, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.1);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Top stem dimple
+    ctx.beginPath();
+    ctx.ellipse(0, -r * 0.62, r * 0.28, r * 0.1, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#9E2216';
+    ctx.fill();
+
+    // 5-point green star calyx
+    ctx.fillStyle = '#3B8B4F';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = Math.max(1.2, r * 0.06);
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const outerA = (i * Math.PI * 2) / 5 - Math.PI / 2;
+      const innerA = outerA + Math.PI / 5;
+      const ox = Math.cos(outerA) * r * 0.44;
+      const oy = -r * 0.65 + Math.sin(outerA) * r * 0.22;
+      const ix = Math.cos(innerA) * r * 0.16;
+      const iy = -r * 0.65 + Math.sin(innerA) * r * 0.09;
+      if (i === 0) ctx.moveTo(ox, oy);
+      else ctx.lineTo(ox, oy);
+      ctx.lineTo(ix, iy);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Tiny green stem
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.68);
+    ctx.quadraticCurveTo(r * 0.08, -r * 0.92, r * 0.16, -r * 0.96);
+    ctx.strokeStyle = '#2E6B3E';
+    ctx.lineWidth = Math.max(2, r * 0.1);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Specular shine
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.42, -r * 0.18, r * 0.22, r * 0.11, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.68)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Warm beige eggshell or cracked raw egg (translucent white albumen + plump glossy orange-gold yolk).
+ */
+export function drawEgg(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  cracked = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  if (cracked) {
+    // Organic translucent egg white albumen
+    ctx.beginPath();
+    ctx.moveTo(-r * 1.15, -r * 0.15);
+    ctx.bezierCurveTo(-r * 1.25, -r * 0.95, -r * 0.15, -r * 1.1, r * 0.45, -r * 0.85);
+    ctx.bezierCurveTo(r * 1.25, -r * 0.55, r * 1.2, r * 0.55, r * 0.55, r * 0.92);
+    ctx.bezierCurveTo(-r * 0.1, r * 1.18, -r * 1.05, r * 0.72, -r * 1.15, -r * 0.15);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 252, 244, 0.92)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.8, r * 0.09);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Plump glossy orange-gold yolk
+    const yolkGrad = ctx.createRadialGradient(-r * 0.15, -r * 0.15, r * 0.08, 0, 0, r * 0.56);
+    yolkGrad.addColorStop(0, '#FFD452');
+    yolkGrad.addColorStop(0.65, '#F59B1A');
+    yolkGrad.addColorStop(1, '#D96B0F');
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.54, 0, Math.PI * 2);
+    ctx.fillStyle = yolkGrad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.6, r * 0.08);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Specular yolk shine
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.18, -r * 0.18, r * 0.16, r * 0.09, -0.6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.fill();
+  } else {
+    // Whole warm beige-tan eggshell (ovoid silhouette)
+    const shellGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r * 1.2);
+    shellGrad.addColorStop(0, '#FFF5E1');
+    shellGrad.addColorStop(0.65, '#E9C99B');
+    shellGrad.addColorStop(1, '#C99B66');
+
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.15);
+    ctx.bezierCurveTo(r * 0.72, -r * 1.12, r * 0.92, -r * 0.2, r * 0.84, r * 0.42);
+    ctx.bezierCurveTo(r * 0.76, r * 0.98, -r * 0.76, r * 0.98, -r * 0.84, r * 0.42);
+    ctx.bezierCurveTo(-r * 0.92, -r * 0.2, -r * 0.72, -r * 1.12, 0, -r * 1.15);
+    ctx.closePath();
+    ctx.fillStyle = shellGrad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.1);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Soft shell highlight
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.28, -r * 0.25, r * 0.18, r * 0.34, 0.2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.52)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Fluffy golden scrambled egg curd for wok cooking & plating.
+ */
+export function drawScrambledEgg(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.95, 0);
+  ctx.bezierCurveTo(-r * 1.1, -r * 0.75, -r * 0.35, -r * 0.95, r * 0.15, -r * 0.72);
+  ctx.bezierCurveTo(r * 0.85, -r * 0.95, r * 1.15, -r * 0.25, r * 0.85, r * 0.35);
+  ctx.bezierCurveTo(r * 0.72, r * 0.92, -r * 0.25, r * 0.9, -r * 0.65, r * 0.65);
+  ctx.bezierCurveTo(-r * 1.05, r * 0.55, -r * 1.0, r * 0.22, -r * 0.95, 0);
+  ctx.closePath();
+
+  const grad = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r * 1.1);
+  grad.addColorStop(0, '#FFE47A');
+  grad.addColorStop(0.7, '#F5BD38');
+  grad.addColorStop(1, '#D88D1D');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = Math.max(1.8, r * 0.1);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Fluffy fold crease
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.45, -r * 0.12);
+  ctx.quadraticCurveTo(0, r * 0.28, r * 0.48, -r * 0.18);
+  ctx.strokeStyle = '#C97B12';
+  ctx.lineWidth = Math.max(1.2, r * 0.08);
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Gloss highlight
+  ctx.beginPath();
+  ctx.ellipse(-r * 0.3, -r * 0.35, r * 0.22, r * 0.1, -0.35, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Slightly oblate crimson hawthorn berry with tiny dark calyx pit, subtle white skin speckles,
+ * and glossy glass-like amber sugar highlight when glazed.
+ */
+export function drawHawthorn(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  glazed = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Glassy amber sugar coat halo when glazed
+  if (glazed) {
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 1.2, r * 1.12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(248, 198, 92, 0.42)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.6, r * 0.09);
+    ctx.strokeStyle = 'rgba(232, 152, 36, 0.9)';
+    ctx.stroke();
+  }
+
+  // Oblate crimson berry body
+  const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.3, r * 0.1, 0, 0, r * 1.1);
+  grad.addColorStop(0, '#EE4C3A');
+  grad.addColorStop(0.6, '#C8281D');
+  grad.addColorStop(1, '#8C1610');
+
+  ctx.beginPath();
+  ctx.ellipse(0, 0, r * 1.06, r * 0.94, 0, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = Math.max(2, r * 0.1);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Tiny dark calyx pit at bottom/side
+  ctx.beginPath();
+  ctx.ellipse(0, r * 0.72, r * 0.18, r * 0.09, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#3B1A12';
+  ctx.fill();
+
+  // Subtle white hawthorn lenticel speckles
+  ctx.fillStyle = 'rgba(255, 240, 220, 0.72)';
+  const dots: Array<[number, number]> = [
+    [-0.45, 0.2],
+    [0.35, -0.22],
+    [0.48, 0.25],
+    [-0.12, 0.38],
+    [0.12, -0.45],
+  ];
+  for (const [dx, dy] of dots) {
+    ctx.beginPath();
+    ctx.arc(dx * r, dy * r, Math.max(1, r * 0.055), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Specular highlight (sharper glassy arc when glazed)
+  ctx.beginPath();
+  ctx.ellipse(
+    -r * 0.38,
+    -r * 0.32,
+    r * (glazed ? 0.32 : 0.22),
+    r * (glazed ? 0.16 : 0.11),
+    -0.6,
+    0,
+    Math.PI * 2,
+  );
+  ctx.fillStyle = glazed ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.65)';
+  ctx.fill();
+
+  if (glazed) {
+    // Crisp sugar sparkle glint
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.lineWidth = Math.max(1.2, r * 0.07);
+    ctx.beginPath();
+    ctx.moveTo(r * 0.45, -r * 0.55);
+    ctx.lineTo(r * 0.45, -r * 0.35);
+    ctx.moveTo(r * 0.35, -r * 0.45);
+    ctx.lineTo(r * 0.55, -r * 0.45);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Whole jujube-red lacquered roast duck silhouette (curved breast, wing, drumstick, glossy sheen)
+ * OR layered willow-leaf duck slice (crispy mahogany skin top + pale fat seam + tender rosy meat).
+ */
+export function drawRoastDuck(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  sliced = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  if (sliced) {
+    const hw = w / 2;
+    const hh = h / 2;
+    // Tender rosy duck meat base
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hh, w, h, Math.min(w, h) * 0.28);
+    ctx.fillStyle = '#D98674';
+    ctx.fill();
+
+    // Pale golden-cream rendered fat seam
+    ctx.beginPath();
+    ctx.roundRect(-hw + 1, -hh + 1, w - 2, h * 0.44, Math.min(w, h) * 0.2);
+    ctx.fillStyle = '#F7DFBE';
+    ctx.fill();
+
+    // Crispy jujube-mahogany lacquered skin cap
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hh, w, h * 0.28, [
+      Math.min(w, h) * 0.28,
+      Math.min(w, h) * 0.28,
+      2,
+      2,
+    ]);
+    ctx.fillStyle = '#9C3116';
+    ctx.fill();
+
+    // Glossy lacquer shine line along skin
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.65, -hh + h * 0.13);
+    ctx.lineTo(hw * 0.55, -hh + h * 0.13);
+    ctx.strokeStyle = 'rgba(255, 224, 178, 0.72)';
+    ctx.lineWidth = Math.max(1.2, h * 0.07);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Ink outline
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hh, w, h, Math.min(w, h) * 0.28);
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+  } else {
+    const hw = w / 2;
+    const hh = h / 2;
+    // Plump lacquered roast duck body
+    const bodyGrad = ctx.createRadialGradient(-hw * 0.2, -hh * 0.3, hw * 0.1, 0, 0, hw * 1.1);
+    bodyGrad.addColorStop(0, '#CF5325');
+    bodyGrad.addColorStop(0.55, '#9F2F14');
+    bodyGrad.addColorStop(1, '#6B1C0A');
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, hw * 0.88, hh * 0.74, 0, 0, Math.PI * 2);
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Tucked wing contour on upper back
+    ctx.beginPath();
+    ctx.ellipse(-hw * 0.18, -hh * 0.1, hw * 0.36, hh * 0.24, -0.25, 0, Math.PI * 2);
+    ctx.fillStyle = '#B83D19';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Plump drumstick on right-bottom
+    ctx.beginPath();
+    ctx.ellipse(hw * 0.36, hh * 0.24, hw * 0.32, hh * 0.25, 0.3, 0, Math.PI * 2);
+    ctx.fillStyle = '#8F2910';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Drumstick bone tip
+    ctx.beginPath();
+    ctx.roundRect(hw * 0.62, hh * 0.22, hw * 0.22, hh * 0.16, 4);
+    ctx.fillStyle = '#F7EFE0';
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Glossy fruitwood lacquer highlights
+    ctx.beginPath();
+    ctx.ellipse(-hw * 0.28, -hh * 0.34, hw * 0.28, hh * 0.1, -0.22, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 224, 178, 0.58)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Silky ivory-white tofu block with subtle bevel & moisture sheen;
+ * when braised in Mapo Tofu, coated in glossy red chili oil, ground pork bits, & peppercorn speckles.
+ */
+export function drawTofuCube(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  braised = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const h = size / 2;
+  const r = Math.max(2.5, size * 0.16);
+
+  // Chili oil aura underneath when braised
+  if (braised) {
+    ctx.beginPath();
+    ctx.roundRect(-h - 2, -h - 2, size + 4, size + 4, r + 2);
+    ctx.fillStyle = 'rgba(196, 40, 26, 0.45)';
+    ctx.fill();
+  }
+
+  // Main silky tofu body
+  ctx.beginPath();
+  ctx.roundRect(-h, -h, size, size, r);
+  ctx.fillStyle = braised ? '#FFF4E0' : '#FFFDF8';
+  ctx.fill();
+
+  // Subtle 3D bevel bottom-right shadow
+  ctx.beginPath();
+  ctx.moveTo(-h + r, h - 2);
+  ctx.lineTo(h - 2, h - 2);
+  ctx.lineTo(h - 2, -h + r);
+  ctx.strokeStyle = braised ? 'rgba(217, 78, 59, 0.45)' : 'rgba(212, 200, 178, 0.75)';
+  ctx.lineWidth = Math.max(2, size * 0.12);
+  ctx.stroke();
+
+  // Crisp ink border
+  ctx.beginPath();
+  ctx.roundRect(-h, -h, size, size, r);
+  ctx.lineWidth = Math.max(1.8, size * 0.09);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  if (braised) {
+    // Glossy red chili oil glaze corner
+    ctx.beginPath();
+    ctx.ellipse(h * 0.25, h * 0.25, size * 0.34, size * 0.24, -0.4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(217, 56, 36, 0.55)';
+    ctx.fill();
+
+    // Ground beef/pork bits & dark Sichuan peppercorn speckles
+    ctx.fillStyle = '#5C2415';
+    ctx.beginPath();
+    ctx.arc(-h * 0.35, h * 0.25, Math.max(1.2, size * 0.09), 0, Math.PI * 2);
+    ctx.arc(h * 0.32, -h * 0.28, Math.max(1.1, size * 0.08), 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tiny emerald scallion speck
+    ctx.fillStyle = '#2E7D73';
+    ctx.fillRect(-h * 0.1, -h * 0.45, Math.max(2.5, size * 0.2), Math.max(1.8, size * 0.12));
+  }
+
+  // Silky moisture sheen top-left
+  ctx.beginPath();
+  ctx.roundRect(-h * 0.65, -h * 0.65, size * 0.36, size * 0.15, 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Unmistakable 3-layer pork belly strip (golden/caramelized skin, creamy fat layer, rich red/brown lean meat).
+ */
+export function drawPorkBellySlice(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  cooked = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+  const rad = Math.min(w, h) * 0.24;
+
+  // Clip to slightly curled slice contour
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(-hw, -hh, w, h, rad);
+  ctx.clip();
+
+  // Layer 1 (top 22%): skin
+  ctx.fillStyle = cooked ? '#A65423' : '#E6B88A';
+  ctx.fillRect(-hw, -hh, w, h * 0.24);
+
+  // Layer 2 (middle 34%): creamy white fat
+  ctx.fillStyle = cooked ? '#F6E2C4' : '#FFF7EE';
+  ctx.fillRect(-hw, -hh + h * 0.24, w, h * 0.34);
+
+  // Layer 3 (bottom 42%): rich lean meat
+  ctx.fillStyle = cooked ? '#8C3321' : '#C94B43';
+  ctx.fillRect(-hw, -hh + h * 0.58, w, h * 0.44);
+
+  // Thin marbled fat vein inside lean meat
+  ctx.fillStyle = cooked ? 'rgba(246, 226, 196, 0.55)' : 'rgba(255, 240, 230, 0.55)';
+  ctx.fillRect(-hw, -hh + h * 0.74, w, h * 0.09);
+
+  // Sizzling oil sheen when cooked
+  if (cooked) {
+    ctx.fillStyle = 'rgba(255, 230, 175, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(-hw * 0.2, -hh * 0.1, hw * 0.55, hh * 0.18, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Ink outline
+  ctx.beginPath();
+  ctx.roundRect(-hw, -hh, w, h, rad);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Curved wrinkled emerald Hunan screw chili pepper with stem and optional dark charred "tiger-skin" blisters (虎皮纹).
+ */
+export function drawScrewChili(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  len: number,
+  blistered = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hl = len / 2;
+  const thick = Math.max(5, len * 0.24);
+
+  // Curved tapered chili pod
+  ctx.beginPath();
+  ctx.moveTo(-hl * 0.85, -thick * 0.45);
+  ctx.quadraticCurveTo(0, -thick * 1.15, hl * 0.95, thick * 0.12);
+  ctx.quadraticCurveTo(0, thick * 0.65, -hl * 0.85, thick * 0.52);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(-hl, -thick, hl, thick);
+  grad.addColorStop(0, blistered ? '#2F7A43' : '#3CA357');
+  grad.addColorStop(1, blistered ? '#1F5930' : '#25753C');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 1.9;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Signature screw-chili spiral wrinkle ridges
+  ctx.strokeStyle = 'rgba(20, 62, 32, 0.55)';
+  ctx.lineWidth = 1.2;
+  for (let i = -2; i <= 2; i++) {
+    const rx = i * (len * 0.14);
+    ctx.beginPath();
+    ctx.moveTo(rx - 2, -thick * 0.42);
+    ctx.quadraticCurveTo(rx + 2, 0, rx - 1, thick * 0.38);
+    ctx.stroke();
+  }
+
+  // Dark charred "tiger-skin" blisters (虎皮纹)
+  if (blistered) {
+    ctx.fillStyle = '#3B2314';
+    ctx.beginPath();
+    ctx.ellipse(-hl * 0.25, -thick * 0.15, len * 0.12, thick * 0.22, 0.2, 0, Math.PI * 2);
+    ctx.ellipse(hl * 0.22, -thick * 0.05, len * 0.1, thick * 0.18, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Green stem at base
+  ctx.beginPath();
+  ctx.moveTo(-hl * 0.85, 0);
+  ctx.quadraticCurveTo(-hl * 1.12, -thick * 0.2, -hl * 1.18, -thick * 0.52);
+  ctx.strokeStyle = '#2B6E3A';
+  ctx.lineWidth = Math.max(2, thick * 0.24);
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Crisp highlight
+  ctx.beginPath();
+  ctx.moveTo(-hl * 0.45, -thick * 0.32);
+  ctx.quadraticCurveTo(0, -thick * 0.62, hl * 0.42, -thick * 0.18);
+  ctx.strokeStyle = 'rgba(210, 255, 210, 0.55)';
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Tender caramelized Kung Pao chicken cube.
+ */
+export function drawChickenCube(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const h = size / 2;
+  const r = Math.max(3, size * 0.26);
+
+  const grad = ctx.createRadialGradient(-h * 0.3, -h * 0.3, size * 0.1, 0, 0, size * 0.9);
+  grad.addColorStop(0, '#F5C487');
+  grad.addColorStop(0.65, '#CF7D3B');
+  grad.addColorStop(1, '#9E4C1B');
+
+  ctx.beginPath();
+  ctx.roundRect(-h, -h, size, size, r);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Subtle glaze shine
+  ctx.beginPath();
+  ctx.ellipse(-h * 0.28, -h * 0.32, size * 0.2, size * 0.09, -0.4, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 245, 220, 0.72)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Curved shiny crimson dried chili pod.
+ */
+export function drawDriedChili(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  len: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hl = len / 2;
+  const t = Math.max(3.5, len * 0.22);
+
+  ctx.beginPath();
+  ctx.moveTo(-hl * 0.85, -t * 0.3);
+  ctx.quadraticCurveTo(0, -t * 1.15, hl * 0.92, t * 0.25);
+  ctx.quadraticCurveTo(0, t * 0.38, -hl * 0.85, t * 0.45);
+  ctx.closePath();
+  ctx.fillStyle = '#B82118';
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Shiny crimson highlight
+  ctx.beginPath();
+  ctx.moveTo(-hl * 0.45, -t * 0.22);
+  ctx.quadraticCurveTo(0, -t * 0.55, hl * 0.42, -t * 0.05);
+  ctx.strokeStyle = 'rgba(255, 200, 170, 0.7)';
+  ctx.lineWidth = 1.2;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Plump roasted peanut half with golden skin & center seam.
+ */
+export function drawPeanut(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  ctx.beginPath();
+  ctx.ellipse(0, 0, r * 1.18, r * 0.78, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#E5B263';
+  ctx.fill();
+  ctx.lineWidth = 1.7;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Center roasted seam
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.85, 0);
+  ctx.quadraticCurveTo(0, r * 0.14, r * 0.85, 0);
+  ctx.strokeStyle = '#9C6222';
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  // Specular dot
+  ctx.beginPath();
+  ctx.ellipse(-r * 0.35, -r * 0.28, r * 0.26, r * 0.12, -0.25, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Puffy, crispy charcoal-black Changsha stinky tofu square with golden-brown fried blister spots;
+ * when poked, shows a cratered center exposing creamy-white porous interior;
+ * when sauced, overflowing with glistening crimson chili-garlic broth & green cilantro specks.
+ */
+export function drawStinkyTofu(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  poked = false,
+  sauced = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const h = size / 2;
+  const r = Math.max(4, size * 0.18);
+
+  // Puffy charcoal-black square body
+  const grad = ctx.createRadialGradient(-h * 0.25, -h * 0.25, size * 0.1, 0, 0, size * 0.85);
+  grad.addColorStop(0, '#3D3734');
+  grad.addColorStop(0.65, '#25211F');
+  grad.addColorStop(1, '#141211');
+
+  ctx.beginPath();
+  ctx.roundRect(-h, -h, size, size, r);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = Math.max(2.2, size * 0.06);
+  ctx.strokeStyle = '#0E0C0B';
+  ctx.stroke();
+
+  // Crispy golden-brown fried blister spots
+  const blisters: Array<[number, number, number]> = [
+    [-0.48, -0.42, 0.11],
+    [0.44, -0.36, 0.09],
+    [-0.38, 0.44, 0.085],
+    [0.45, 0.42, 0.1],
+  ];
+  for (const [bx, by, br] of blisters) {
+    ctx.beginPath();
+    ctx.arc(bx * h, by * h, size * br, 0, Math.PI * 2);
+    ctx.fillStyle = '#8F6235';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(bx * h - 1, by * h - 1, size * br * 0.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#C99552';
+    ctx.fill();
+  }
+
+  if (poked) {
+    // Cratered jagged center exposing creamy-white porous interior
+    ctx.beginPath();
+    ctx.arc(0, 0, size * 0.26, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7EBD0';
+    ctx.fill();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#B87E3B';
+    ctx.stroke();
+
+    // Porous tofu honeycomb dimples inside crater
+    ctx.fillStyle = '#D9C398';
+    ctx.beginPath();
+    ctx.arc(-size * 0.07, -size * 0.05, size * 0.045, 0, Math.PI * 2);
+    ctx.arc(size * 0.08, size * 0.04, size * 0.04, 0, Math.PI * 2);
+    ctx.arc(-size * 0.02, size * 0.09, size * 0.035, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (sauced) {
+    // Glistening crimson chili-garlic broth overflowing crater
+    ctx.beginPath();
+    ctx.arc(0, 0, size * 0.28, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(204, 38, 28, 0.9)';
+    ctx.fill();
+
+    // White minced garlic & red chili flakes
+    ctx.fillStyle = '#FFF6DC';
+    ctx.beginPath();
+    ctx.arc(-size * 0.08, -size * 0.04, size * 0.05, 0, Math.PI * 2);
+    ctx.arc(size * 0.07, size * 0.07, size * 0.045, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Green cilantro specks
+    ctx.fillStyle = '#38A169';
+    ctx.fillRect(-size * 0.02, -size * 0.14, size * 0.14, size * 0.07);
+    ctx.fillRect(-size * 0.16, size * 0.05, size * 0.12, size * 0.06);
+
+    // Broth gloss highlight
+    ctx.beginPath();
+    ctx.arc(-size * 0.08, -size * 0.1, size * 0.05, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Puffed ivory glutinous rice cake bar with optional golden seared spots (Brown Sugar Ciba).
+ */
+export function drawRiceCakeBar(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  seared = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+  const rad = Math.min(w, h) * 0.34;
+
+  const grad = ctx.createLinearGradient(0, -hh, 0, hh);
+  if (seared) {
+    grad.addColorStop(0, '#FFE4A8');
+    grad.addColorStop(0.55, '#F5C469');
+    grad.addColorStop(1, '#D68D36');
+  } else {
+    grad.addColorStop(0, '#FFFDF7');
+    grad.addColorStop(0.7, '#F7EEDB');
+    grad.addColorStop(1, '#E5D5B5');
+  }
+
+  ctx.beginPath();
+  ctx.roundRect(-hw, -hh, w, h, rad);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  if (seared) {
+    // Crispy golden-brown pan-seared puff spots
+    ctx.fillStyle = 'rgba(181, 95, 24, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(-hw * 0.35, -hh * 0.1, w * 0.16, h * 0.24, 0.15, 0, Math.PI * 2);
+    ctx.ellipse(hw * 0.25, hh * 0.12, w * 0.14, h * 0.22, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Soft puffy highlight
+  ctx.beginPath();
+  ctx.roundRect(-hw * 0.65, -hh * 0.58, w * 0.5, h * 0.22, 4);
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Plump round glutinous rice cake (Tangyou Baba);
+ * turns glossy mahogany-amber in brown sugar glaze with golden osmanthus petals when glazed.
+ */
+export function drawTangyouBaba(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  glazed: boolean | number = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const glazeAmt = typeof glazed === 'number' ? Math.max(0, Math.min(1, glazed)) : glazed ? 1 : 0;
+
+  // Interpolate from ivory raw dough to glossy mahogany-amber
+  const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r * 1.05);
+  if (glazeAmt > 0.55) {
+    grad.addColorStop(0, '#E38A35');
+    grad.addColorStop(0.55, '#B04A1A');
+    grad.addColorStop(1, '#6E260A');
+  } else if (glazeAmt > 0.15) {
+    grad.addColorStop(0, '#F7D28B');
+    grad.addColorStop(0.6, '#D98E3E');
+    grad.addColorStop(1, '#A6541C');
+  } else {
+    grad.addColorStop(0, '#FFFDF8');
+    grad.addColorStop(0.7, '#F6ECD8');
+    grad.addColorStop(1, '#E2D0B0');
+  }
+
+  ctx.beginPath();
+  ctx.ellipse(0, 0, r * 1.08, r * 0.92, 0, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = Math.max(2, r * 0.1);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Specular syrup gloss
+  ctx.beginPath();
+  ctx.ellipse(-r * 0.35, -r * 0.32, r * 0.28, r * 0.13, -0.5, 0, Math.PI * 2);
+  ctx.fillStyle = glazeAmt > 0.2 ? 'rgba(255, 244, 210, 0.85)' : 'rgba(255, 255, 255, 0.72)';
+  ctx.fill();
+
+  // Golden osmanthus petals when fully glazed
+  if (glazeAmt >= 0.85) {
+    drawOsmanthusPetal(ctx, r * 0.28, -r * 0.18, r * 0.16);
+    drawOsmanthusPetal(ctx, -r * 0.18, r * 0.26, r * 0.14);
+    drawOsmanthusPetal(ctx, r * 0.08, r * 0.05, r * 0.13);
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Tiny 4-petal golden osmanthus blossom.
+ */
+export function drawOsmanthusPetal(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = '#F7C948';
+  for (let i = 0; i < 4; i++) {
+    ctx.rotate(Math.PI / 2);
+    ctx.beginPath();
+    ctx.ellipse(r * 0.55, 0, r * 0.55, r * 0.32, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+  ctx.fillStyle = '#D9822B';
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * Authentic oval steamed bighead carp fish head contour (gill plate, mouth, round fish eye, fin,
+ * scored diagonal knife cuts on cheek); when seasoned, half blanketed in bright red chopped chilies
+ * and half in golden yellow chilies!
+ */
+export function drawFishHead(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  seasoned = false,
+  scoreCuts = 3,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+
+  // Pectoral fin at bottom-right
+  ctx.beginPath();
+  ctx.moveTo(hw * 0.2, hh * 0.55);
+  ctx.quadraticCurveTo(hw * 0.72, hh * 0.98, hw * 0.88, hh * 0.42);
+  ctx.quadraticCurveTo(hw * 0.55, hh * 0.42, hw * 0.2, hh * 0.55);
+  ctx.fillStyle = '#B8C4C2';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Main fish head contour (tapered snout on left, flared collar on right)
+  const bodyGrad = ctx.createLinearGradient(0, -hh, 0, hh);
+  bodyGrad.addColorStop(0, '#9DAFB0');
+  bodyGrad.addColorStop(0.5, '#D7E0DF');
+  bodyGrad.addColorStop(1, '#EEF2EE');
+
+  ctx.beginPath();
+  ctx.moveTo(-hw * 0.95, 0);
+  ctx.bezierCurveTo(-hw * 0.82, -hh * 0.9, hw * 0.25, -hh * 0.98, hw * 0.88, -hh * 0.62);
+  ctx.quadraticCurveTo(hw * 1.0, 0, hw * 0.88, hh * 0.62);
+  ctx.bezierCurveTo(hw * 0.25, hh * 0.98, -hw * 0.82, hh * 0.9, -hw * 0.95, 0);
+  ctx.closePath();
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Curved gill plate arc
+  ctx.beginPath();
+  ctx.arc(hw * 0.02, 0, hh * 0.68, -Math.PI * 0.42, Math.PI * 0.42);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Fish mouth line
+  ctx.beginPath();
+  ctx.moveTo(-hw * 0.94, hh * 0.04);
+  ctx.quadraticCurveTo(-hw * 0.72, hh * 0.16, -hw * 0.58, hh * 0.08);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Round glossy fish eye
+  ctx.beginPath();
+  ctx.arc(-hw * 0.48, -hh * 0.22, Math.max(4, hh * 0.18), 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFDF9';
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(-hw * 0.5, -hh * 0.22, Math.max(2.2, hh * 0.095), 0, Math.PI * 2);
+  ctx.fillStyle = INK;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(-hw * 0.53, -hh * 0.26, Math.max(1, hh * 0.035), 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+
+  // Diagonal score cuts on fish cheek
+  const cutsToShow = Math.max(0, Math.min(6, scoreCuts));
+  for (let i = 0; i < cutsToShow; i++) {
+    const cx = hw * 0.12 + i * (hw * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(cx - hw * 0.05, -hh * 0.34);
+    ctx.lineTo(cx + hw * 0.07, hh * 0.32);
+    ctx.strokeStyle = '#7A3024';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+
+  // Twin-color chopped chili blanket (red top half, golden yellow bottom half)
+  if (seasoned) {
+    // Red chopped chilies (upper half)
+    const redDots: Array<[number, number]> = [
+      [-0.18, -0.42],
+      [0.05, -0.48],
+      [0.28, -0.44],
+      [0.52, -0.38],
+      [-0.06, -0.22],
+      [0.18, -0.24],
+      [0.42, -0.2],
+      [0.64, -0.18],
+    ];
+    for (const [rx, ry] of redDots) {
+      ctx.save();
+      ctx.translate(rx * hw, ry * hh);
+      ctx.rotate(rx * 2);
+      ctx.fillStyle = '#D93223';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(-hw * 0.08, -hh * 0.08, hw * 0.16, hh * 0.15, 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Golden yellow chopped chilies (lower half)
+    const yellowDots: Array<[number, number]> = [
+      [-0.15, 0.24],
+      [0.08, 0.28],
+      [0.32, 0.24],
+      [0.56, 0.2],
+      [-0.02, 0.48],
+      [0.22, 0.46],
+      [0.46, 0.42],
+    ];
+    for (const [yx, yy] of yellowDots) {
+      ctx.save();
+      ctx.translate(yx * hw, yy * hh);
+      ctx.rotate(-yx * 2);
+      ctx.fillStyle = '#F2B929';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(-hw * 0.08, -hh * 0.08, hw * 0.16, hh * 0.15, 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Authentic wavy-edged golden fried crispy 薄脆 cracker sheet with air bubbles.
+ */
+export function drawBaocuiCracker(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+
+  const grad = ctx.createLinearGradient(-hw, -hh, hw, hh);
+  grad.addColorStop(0, '#F5C156');
+  grad.addColorStop(0.55, '#DC8C2C');
+  grad.addColorStop(1, '#B8661A');
+
+  // Wavy fried dough edges
+  ctx.beginPath();
+  ctx.moveTo(-hw, -hh + 4);
+  ctx.quadraticCurveTo(-hw * 0.4, -hh - 4, 0, -hh + 2);
+  ctx.quadraticCurveTo(hw * 0.45, -hh + 6, hw, -hh + 2);
+  ctx.quadraticCurveTo(hw + 4, 0, hw - 2, hh - 3);
+  ctx.quadraticCurveTo(hw * 0.35, hh + 4, 0, hh - 2);
+  ctx.quadraticCurveTo(-hw * 0.45, hh - 5, -hw + 2, hh - 2);
+  ctx.quadraticCurveTo(-hw - 4, 0, -hw, -hh + 4);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Crispy blister air bubbles across surface
+  const bubbles: Array<[number, number, number, number]> = [
+    [-0.36, -0.32, 0.18, 0.12],
+    [0.25, -0.22, 0.2, 0.14],
+    [-0.18, 0.12, 0.22, 0.13],
+    [0.32, 0.34, 0.16, 0.11],
+    [-0.38, 0.38, 0.14, 0.1],
+  ];
+  for (const [bx, by, rx, ry] of bubbles) {
+    ctx.beginPath();
+    ctx.ellipse(bx * hw, by * hh, w * rx * 0.5, h * ry * 0.5, 0.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#FCE09B';
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = '#9C5514';
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Realistic mung-bean crepe texture with cracked egg spread, scallions, and black sesame seeds.
+ */
+export function drawCrepeBatter(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  r: number,
+  progress: number,
+): void {
+  const p = Math.max(0, Math.min(1, progress));
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // Mung-bean crepe base disc
+  const crepeGrad = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
+  crepeGrad.addColorStop(0, p > 0.65 ? '#EBC16B' : '#F4DF9F');
+  crepeGrad.addColorStop(0.8, p > 0.65 ? '#DFAC50' : '#ECD082');
+  crepeGrad.addColorStop(1, '#BE8634');
+
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = crepeGrad;
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#8F5D1E';
+  ctx.stroke();
+
+  // Subtle concentric wooden spreader swirl grooves
+  ctx.strokeStyle = 'rgba(168, 114, 42, 0.28)';
+  ctx.lineWidth = 1.5;
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.arc(0, 0, r * (i * 0.26), 0, Math.PI * 1.65);
+    ctx.stroke();
+  }
+
+  // Cracked egg spread (albumen + golden yolk ribbons) after 30%
+  if (p > 0.3) {
+    const eggAlpha = Math.min(1, (p - 0.3) / 0.32);
+    ctx.save();
+    ctx.globalAlpha = eggAlpha * 0.88;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+    ctx.fillStyle = '#F7C23C';
+    ctx.fill();
+
+    // Ribbons of set egg white
+    ctx.strokeStyle = 'rgba(255, 251, 232, 0.78)';
+    ctx.lineWidth = Math.max(3, r * 0.08);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.46, 0.2, Math.PI * 1.1);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.62, Math.PI * 1.2, Math.PI * 1.85);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Crisp green scallion rings & roasted black sesame seeds after 55%
+  if (p > 0.55) {
+    const density = (p - 0.55) / 0.45;
+    const scallionCount = Math.floor(density * 14);
+    for (let i = 0; i < scallionCount; i++) {
+      const a = i * 2.39996;
+      const dist = r * 0.68 * Math.sqrt((i + 1) / (scallionCount + 2));
+      drawScallionRing(ctx, Math.cos(a) * dist, Math.sin(a) * dist, Math.max(3.2, r * 0.065));
+    }
+
+    const sesameCount = Math.floor(density * 18);
+    ctx.fillStyle = '#23201E';
+    for (let i = 0; i < sesameCount; i++) {
+      const a = i * 2.39996 + 0.9;
+      const dist = r * 0.72 * Math.sqrt((i + 1) / (sesameCount + 2));
+      ctx.save();
+      ctx.translate(Math.cos(a) * dist, Math.sin(a) * dist);
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 2.4, 1.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Wavy golden alkaline wheat noodle strands bundled neatly.
+ */
+export function drawNoodleBundle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Soft noodle nest backing
+  ctx.beginPath();
+  ctx.ellipse(0, 0, r * 1.05, r * 0.76, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#F7DF9C';
+  ctx.fill();
+  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Layered wavy golden alkaline noodle strands
+  for (let row = -3; row <= 3; row++) {
+    const ry = row * (r * 0.2);
+    const halfSpan = Math.sqrt(Math.max(0.1, 1 - (ry / (r * 0.78)) ** 2)) * r * 0.92;
+    ctx.beginPath();
+    ctx.moveTo(-halfSpan, ry);
+    ctx.bezierCurveTo(
+      -halfSpan * 0.45,
+      ry - r * 0.16,
+      halfSpan * 0.45,
+      ry + r * 0.16,
+      halfSpan,
+      ry,
+    );
+    ctx.strokeStyle = row % 2 === 0 ? '#D99E38' : '#EBC364';
+    ctx.lineWidth = Math.max(2.4, r * 0.11);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(35, 32, 30, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Crisp concentric green-white scallion ring.
+ */
+export function drawScallionRing(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#2E8B57';
+  ctx.fill();
+  ctx.lineWidth = Math.max(1.2, r * 0.18);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Pale tender inner ring
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+  ctx.fillStyle = '#EBF7D8';
+  ctx.fill();
+
+  // Hollow center dot
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+  ctx.fillStyle = '#2E8B57';
+  ctx.fill();
+
+  ctx.restore();
+}

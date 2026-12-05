@@ -4,8 +4,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MODIFIER_META, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
+import {
+  drawChickenCube,
+  drawDriedChili,
+  drawPeanut,
+  drawPorkBellySlice,
+  drawScallionRing,
+  drawScrambledEgg,
+  drawScrewChili,
+  drawTangyouBaba,
+  drawTofuCube,
+  drawTomato,
+} from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
+
+type WokIngredientKind =
+  | 'tomato_slice'
+  | 'scrambled_egg'
+  | 'scallion'
+  | 'chicken'
+  | 'dried_chili'
+  | 'peanut'
+  | 'pork_belly'
+  | 'screw_chili'
+  | 'black_bean'
+  | 'tofu'
+  | 'tangyou_baba';
 
 interface WokPiece {
   x: number;
@@ -15,8 +40,7 @@ interface WokPiece {
   rot: number;
   vrot: number;
   size: number;
-  color: string;
-  shape: 'cube' | 'oval' | 'strip';
+  kind: WokIngredientKind;
 }
 
 interface FlamePuff {
@@ -29,7 +53,7 @@ interface FlamePuff {
   color: string;
 }
 
-export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<'stir_fry'>) {
+export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: MinigameProps<'stir_fry'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
@@ -58,27 +82,43 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
 
   const isWokToss = step.mode === 'wok_toss';
 
-  // Initialize ingredients inside wok
+  // Initialize realistic dish ingredients inside wok
   useEffect(() => {
-    const palette = isWokToss
-      ? ['#D94E3B', '#F5C147', '#3E8E5A', '#C86D3B', '#E8A838']
-      : ['#FFFBF2', '#FFF4DC', '#E8A838', '#D94E3B'];
     const items: WokPiece[] = [];
-    for (let i = 0; i < 12; i++) {
+    const getKinds = (): WokIngredientKind[] => {
+      if (recipeId === 'kung_pao_chicken') {
+        return ['chicken', 'chicken', 'dried_chili', 'peanut', 'chicken', 'scallion'];
+      }
+      if (recipeId === 'chili_pork_stir_fry') {
+        return ['pork_belly', 'screw_chili', 'pork_belly', 'screw_chili', 'black_bean', 'pork_belly'];
+      }
+      if (recipeId === 'tangyou_baba') {
+        return ['tangyou_baba'];
+      }
+      if (recipeId === 'mapo_tofu' || !isWokToss) {
+        return ['tofu'];
+      }
+      // Default wok_toss: tomato_egg
+      return ['tomato_slice', 'scrambled_egg', 'scrambled_egg', 'tomato_slice', 'scallion'];
+    };
+
+    const kinds = getKinds();
+    const count = recipeId === 'tangyou_baba' ? 7 : isWokToss ? 12 : 10;
+    for (let i = 0; i < count; i++) {
+      const kind = kinds[i % kinds.length] ?? 'tofu';
       items.push({
-        x: (Math.random() - 0.5) * 90,
-        y: (Math.random() - 0.5) * 20,
+        x: (Math.random() - 0.5) * 96,
+        y: (Math.random() - 0.5) * 18,
         vx: 0,
         vy: 0,
         rot: Math.random() * Math.PI * 2,
         vrot: 0,
-        size: isWokToss ? 10 + (i % 3) * 3 : 13,
-        color: palette[i % palette.length] ?? '#E8A838',
-        shape: isWokToss ? (i % 3 === 0 ? 'oval' : i % 3 === 1 ? 'cube' : 'strip') : 'cube',
+        size: recipeId === 'tangyou_baba' ? 14 : isWokToss ? 11 + (i % 3) * 2.5 : 14,
+        kind,
       });
     }
     piecesRef.current = items;
-  }, [isWokToss]);
+  }, [isWokToss, recipeId]);
 
   const finishStep = useCallback(() => {
     if (completedRef.current) return;
@@ -272,13 +312,20 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
         // Wok inner rim & sauce base
         ctx.beginPath();
         ctx.ellipse(wx, wy + 8, wokRx, wokRy * 0.45, 0, 0, Math.PI * 2);
-        ctx.fillStyle = isWokToss ? '#4A433F' : '#A93226';
+        ctx.fillStyle = isWokToss
+          ? '#4A433F'
+          : recipeId === 'tangyou_baba'
+            ? '#8B3A14'
+            : '#A93226';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#23201E';
         ctx.stroke();
 
-        // Update & draw flying / gliding ingredient pieces
+        const cookProgress = Math.min(1, progressRef.current / step.targetProgress);
+        const isBlistered = cookProgress > 0.35 || wokHeiRef.current > 35;
+
+        // Update & draw flying / gliding realistic ingredient pieces
         for (const p of piecesRef.current) {
           p.x += p.vx;
           p.y += p.vy;
@@ -304,24 +351,47 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
           ctx.save();
           ctx.translate(wx + p.x, wy + p.y);
           ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.strokeStyle = '#23201E';
-          ctx.lineWidth = 2;
-          if (p.shape === 'oval') {
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.size * 0.75, p.size * 0.52, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-          } else if (p.shape === 'strip') {
-            ctx.beginPath();
-            ctx.roundRect(-p.size * 0.7, -3.5, p.size * 1.4, 7, 3);
-            ctx.fill();
-            ctx.stroke();
-          } else {
-            ctx.beginPath();
-            ctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size, 3);
-            ctx.fill();
-            ctx.stroke();
+          switch (p.kind) {
+            case 'tomato_slice':
+              drawTomato(ctx, 0, 0, p.size * 0.85, true);
+              break;
+            case 'scrambled_egg':
+              drawScrambledEgg(ctx, 0, 0, p.size * 0.92);
+              break;
+            case 'scallion':
+              drawScallionRing(ctx, 0, 0, p.size * 0.46);
+              break;
+            case 'chicken':
+              drawChickenCube(ctx, 0, 0, p.size * 1.15);
+              break;
+            case 'dried_chili':
+              drawDriedChili(ctx, 0, 0, p.size * 1.5);
+              break;
+            case 'peanut':
+              drawPeanut(ctx, 0, 0, p.size * 0.56);
+              break;
+            case 'pork_belly':
+              drawPorkBellySlice(ctx, 0, 0, p.size * 1.65, p.size * 0.95, true);
+              break;
+            case 'screw_chili':
+              drawScrewChili(ctx, 0, 0, p.size * 1.8, isBlistered);
+              break;
+            case 'black_bean':
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.size * 0.4, p.size * 0.28, 0, 0, Math.PI * 2);
+              ctx.fillStyle = '#231D1B';
+              ctx.fill();
+              ctx.strokeStyle = '#23201E';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              break;
+            case 'tangyou_baba':
+              drawTangyouBaba(ctx, 0, 0, p.size, cookProgress);
+              break;
+            case 'tofu':
+            default:
+              drawTofuCube(ctx, 0, 0, p.size * 1.15, true);
+              break;
           }
           ctx.restore();
         }
@@ -341,7 +411,7 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [isWokToss, size]);
+  }, [isWokToss, recipeId, size, step.targetProgress]);
 
   useEffect(() => {
     return () => {
