@@ -13,6 +13,7 @@ import { StirFryGame } from '@/components/minigames/StirFryGame';
 import type { MinigameCompletePayload } from '@/components/minigames/types';
 
 interface KitchenBoardProps {
+  runNonce: number;
   levelId: number;
   orderIndex: number;
   stepIndex: number;
@@ -38,6 +39,7 @@ const COOKWARE_LABEL: Record<RecipeConfig['cookware'], { zh: string; en: string 
 };
 
 export function KitchenBoard({
+  runNonce,
   levelId,
   orderIndex,
   stepIndex,
@@ -47,7 +49,7 @@ export function KitchenBoard({
   onStepComplete,
 }: KitchenBoardProps) {
   const step = recipe.steps[stepIndex] ?? recipe.steps[0];
-  const stepKey = `${levelId}-${orderIndex}-${stepIndex}`;
+  const stepKey = `${runNonce}-${levelId}-${orderIndex}-${stepIndex}`;
   const isFamous = recipe.category === 'famous_dish';
 
   return (

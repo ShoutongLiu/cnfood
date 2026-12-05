@@ -1,7 +1,7 @@
 // apps/web/src/components/stage/GameStage.tsx
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   CHAPTER_REGISTRY,
   CUSTOMERS,
@@ -44,8 +44,10 @@ export function GameStage() {
   const toggleMute = useGameStore((s) => s.toggleMute);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
 
-  // Snapshot passport entry before finishing a dish so DishResultCard knows if it's newly unlocked or upgraded
-  const preDishPassportRef = useRef<PassportEntry | undefined>(undefined);
+  // State snapshot of passport entry captured right before completing the final step of a dish
+  const [preDishSnapshot, setPreDishSnapshot] = useState<PassportEntry | undefined>(undefined);
+  // Incremented on explicit level start or order retry to guarantee clean canvas remount
+  const [runNonce, setRunNonce] = useState(0);
 
   useEffect(() => {
     void initGame();
@@ -66,11 +68,28 @@ export function GameStage() {
   const recipe = PLAYABLE_RECIPES[order.recipeId];
   const customer = CUSTOMERS[order.customerId];
 
-  useEffect(() => {
-    if (phase === 'cooking') {
-      preDishPassportRef.current = save.passport[recipe.id];
-    }
-  }, [phase, recipe.id, save.passport]);
+  const handleStartLevel = useCallback(
+    (levelId: number) => {
+      setRunNonce((n) => n + 1);
+      startLevel(levelId);
+    },
+    [startLevel],
+  );
+
+  const handleRetryOrder = useCallback(() => {
+    setRunNonce((n) => n + 1);
+    retryCurrentOrder();
+  }, [retryCurrentOrder]);
+
+  const handleStepComplete = useCallback(
+    (payload: { stepScore: number; modifierMatched?: boolean }) => {
+      if (currentStepIndex + 1 >= recipe.steps.length) {
+        setPreDishSnapshot(save.passport[recipe.id]);
+      }
+      void completeCurrentStep(payload);
+    },
+    [completeCurrentStep, currentStepIndex, recipe.id, recipe.steps.length, save.passport],
+  );
 
   const passportCount = PLAYABLE_RECIPE_LIST.filter(
     (r) => save.passport[r.id]?.unlocked,
@@ -79,14 +98,13 @@ export function GameStage() {
   const isNewPassportStamp =
     Boolean(lastDishOutcome) &&
     lastDishOutcome?.grade !== 'F' &&
-    !preDishPassportRef.current?.unlocked;
+    !preDishSnapshot?.unlocked;
 
   const isUpgradedGrade =
     Boolean(lastDishOutcome) &&
     lastDishOutcome?.grade !== 'F' &&
-    Boolean(preDishPassportRef.current?.unlocked) &&
-    GRADE_RANK[lastDishOutcome!.grade] >
-      GRADE_RANK[preDishPassportRef.current!.bestGrade];
+    Boolean(preDishSnapshot?.unlocked) &&
+    GRADE_RANK[lastDishOutcome!.grade] > GRADE_RANK[preDishSnapshot!.bestGrade];
 
   return (
     <ArcadeFrame chapter={chapter} lang={save.lang} onFirstInteract={handleFirstInteract}>
@@ -132,13 +150,14 @@ export function GameStage() {
             />
 
             <KitchenBoard
+              runNonce={runNonce}
               levelId={level.levelId}
               orderIndex={currentOrderIndex}
               stepIndex={currentStepIndex}
               recipe={recipe}
               modifier={order.modifier}
               lang={save.lang}
-              onStepComplete={(payload) => void completeCurrentStep(payload)}
+              onStepComplete={handleStepComplete}
             />
           </div>
 
@@ -153,7 +172,7 @@ export function GameStage() {
               isLastOrder={currentOrderIndex + 1 >= level.orders.length}
               isNewPassportStamp={isNewPassportStamp}
               isUpgradedGrade={isUpgradedGrade}
-              onRetry={retryCurrentOrder}
+              onRetry={handleRetryOrder}
               onNext={() => void nextOrderOrSettleLevel()}
             />
           )}
@@ -165,8 +184,8 @@ export function GameStage() {
               summary={lastLevelSummary}
               lang={save.lang}
               hasNextLevel={level.levelId < LEVELS.length}
-              onNextLevel={() => startLevel(level.levelId + 1)}
-              onRetryLevel={() => startLevel(level.levelId)}
+              onNextLevel={() => handleStartLevel(level.levelId + 1)}
+              onRetryLevel={() => handleStartLevel(level.levelId)}
               onOpenPassport={() => setActiveModal('passport')}
               onOpenMap={() => setActiveModal('map')}
             />
@@ -177,7 +196,7 @@ export function GameStage() {
               save={save}
               currentLevelId={level.levelId}
               lang={save.lang}
-              onSelectLevel={(lvlId) => startLevel(lvlId)}
+              onSelectLevel={handleStartLevel}
               onClose={() => setActiveModal('none')}
             />
           )}
