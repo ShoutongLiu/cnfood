@@ -1,7 +1,9 @@
 # .gitignore
 node_modules/
 .next/
+out/
 dist/
 coverage/
+.wrangler/
 *.tsbuildinfo
 .DS_Store

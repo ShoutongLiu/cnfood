@@ -1,0 +1,13 @@
+# Cloudflare Workers Static Assets 部署配置（兼容 Cloudflare 后台默认 `npx wrangler deploy`）
+name = "wok-and-wander"
+compatibility_date = "2026-12-05"
+
+[assets]
+directory = "apps/web/out"
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
