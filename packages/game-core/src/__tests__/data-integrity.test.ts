@@ -46,6 +46,11 @@ describe('game-core static data integrity', () => {
       expect(() => RecipeConfigSchema.parse(recipe)).not.toThrow();
       const weightSum = recipe.steps.reduce((sum, s) => sum + s.weight, 0);
       expect(Math.abs(weightSum - 1)).toBeLessThan(1e-6);
+
+      for (const field of ['era', 'history', 'influence', 'flavorNotes'] as const) {
+        expect(recipe.postcard[field].zh.trim().length, `${recipe.id}.postcard.${field}.zh`).toBeGreaterThan(0);
+        expect(recipe.postcard[field].en.trim().length, `${recipe.id}.postcard.${field}.en`).toBeGreaterThan(0);
+      }
     }
   });
 

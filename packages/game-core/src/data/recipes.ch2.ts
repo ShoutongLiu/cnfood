@@ -39,10 +39,20 @@ export const CH2_RECIPES: RecipeConfig[] = [
     ],
     postcard: {
       origin: { zh: '成都 · 万福桥陈麻婆', en: 'Chengdu · Chen Mapo\'s Restaurant' },
+      era: { zh: '清同治年间', en: 'Late Qing Dynasty (1862)' },
       story: {
         zh: '清同治年间，成都万福桥边陈氏老板娘以豆腐、牛肉末和豆瓣烧成此菜，因脸有麻点被称作“陈麻婆”，麻、辣、烫、香、酥、嫩、鲜、活是其八字真诀。',
         en: 'In the Qing dynasty, the pockmarked Mrs. Chen of Chengdu simmered tofu, minced beef and doubanjiang into this dish. Its creed: numbing, hot, fresh, tender — eight qualities in one pot.',
       },
+      history: {
+        zh: '清同治元年（1862年），成都北门外万福桥边的“陈兴盛饭铺”常有挑油脚夫歇脚，老板娘陈刘氏就地取材，将嫩豆腐、牛肉臊子、郫县豆瓣与汉源花椒同烧，烧出红亮滚烫的招牌菜。因其脸上微有麻点，食客亲切唤作“陈麻婆豆腐”，并被清末《锦城竹枝词》咏叹流传。',
+        en: 'In 1862 by Chengdu\'s Wanfu Bridge, Mrs. Chen of Chen Xingsheng Eatery cooked fresh tofu, minced beef, Pixian doubanjiang, and Sichuan peppercorns for passing oil porters. Affectionately nicknamed "Pockmarked Mrs. Chen", her bubbling crimson tofu earned praise in late-Qing bamboo-branch ballads and became a Chengdu legend.',
+      },
+      influence: {
+        zh: '作为川菜“麻辣味型”的开山图腾，麻婆豆腐被列入国家级非遗代表性川菜名录，更经由名厨陈建民传入日本并风靡欧美，成为世界认知川菜的首席符号。它以最朴素的豆腐演绎出“八字真诀”，证明了中餐化平凡为神奇的调味高度。',
+        en: 'As the foundational icon of Sichuan\'s "mala" (numbing-spicy) profile, Mapo Tofu was popularized in Japan by chef Chen Kenmin and went on to captivate diners worldwide. Turning humble tofu into an eight-dimension symphony of flavor, it embodies the pinnacle of Sichuan seasoning craft.',
+      },
+      flavorNotes: { zh: '麻辣鲜烫 · 嫩滑酥香', en: 'Numbing-spicy · Silky tofu & crispy beef' },
       homeTips: {
         zh: ['豆腐先用淡盐水焯一下，更不易碎', '豆瓣酱小火炒出红油再下水', '勾芡分三次，推而不炒'],
         en: ['Blanch tofu in salted water so it holds shape', 'Fry doubanjiang on low heat until the oil turns red', 'Thicken in three stages, push rather than stir'],
@@ -83,10 +93,20 @@ export const CH2_RECIPES: RecipeConfig[] = [
     ],
     postcard: {
       origin: { zh: '自贡 · 成都街头', en: 'Zigong · Chengdu Streets' },
+      era: { zh: '清道光年间', en: 'Mid-Qing Dynasty (1840s)' },
       story: {
         zh: '清末自贡小贩陈包包挑着扁担走街串巷叫卖，“担担”二字由此而来，一碗红油浓香的小面，装着蜀地的江湖气。',
         en: 'A late-Qing Zigong peddler carried the noodles on a shoulder pole — the "dandan". A bowl of red-oil noodles holds Sichuan\'s street-wise spirit.',
       },
+      history: {
+        zh: '清道光二十一年（1841年），四川自贡小贩陈包包在扁担一头挂炭炉铜锅，另一头置面条、红油、芽菜与肉臊，走街串巷叫卖，“担担面”由此得名。后来传入成都，在青石板巷与茶馆门口落地生根，发展出“干拌红油、一两一口”的精致市井风味。',
+        en: 'In 1841, Zigong vendor Chen Baobao balanced a charcoal-heated copper pot on one end of a shoulder pole and noodles, chili oil, preserved yacai, and crispy pork on the other—giving "dandan" (carrying pole) noodles their name. After reaching Chengdu\'s teahouse lanes, it evolved into a punchy, saucy bowl celebrated across Sichuan.',
+      },
+      influence: {
+        zh: '担担面入选“中国十大名面”，不仅是巴蜀市井文化的缩影，更在海外衍生出日式担担面（Tantanmen）等风靡亚洲的变体。它用一碗小面展示了川菜“复配碗底”的精妙——油辣子、麻酱、陈醋与芽菜交织出层次分明的味觉交响。',
+        en: 'Named one of China\'s Top Ten Famous Noodles, Dandan Noodles inspired Japan\'s beloved tantanmen and countless modern noodle bars worldwide. Its layered bowl-base technique—blending chili oil, sesame paste, black vinegar, and savory pork—showcases Sichuan\'s genius for complex seasoning.',
+      },
+      flavorNotes: { zh: '红油浓香 · 咸鲜微麻', en: 'Fragrant chili oil · Nutty sesame & crispy pork' },
       homeTips: {
         zh: ['红油先备好，香味更浓', '面条煮七分熟，过水后更爽滑', '肉臊小火炒到干香，加芽菜提鲜'],
         en: ['Prepare the chili oil in advance for deeper aroma', 'Cook noodles al dente for a slippery bite', 'Fry the pork slowly until dry and fragrant; add yacai for umami'],
@@ -132,10 +152,20 @@ export const CH2_RECIPES: RecipeConfig[] = [
     ],
     postcard: {
       origin: { zh: '四川 · 丁宝桢宫保府', en: 'Sichuan · Governor Ding Baozhen\'s Household' },
+      era: { zh: '清咸丰光绪年间', en: 'Late Qing Dynasty (1870s)' },
       story: {
         zh: '清代四川总督丁宝桢被封“太子少保”，人称“丁宫保”，他家厨子用鸡丁、花生与干辣椒炒出此菜，糊辣荔枝味风靡全国。',
         en: 'Qing Governor Ding Baozhen, titled "Gongbao", had a cook stir-fry chicken, peanuts and dried chilies — a lychee-flavored classic that conquered China.',
       },
+      history: {
+        zh: '清代名臣丁宝桢原籍贵州，先后任山东巡抚与四川总督，因治水有功获封“太子少保”，尊称“丁宫保”。他将贵州的辣子鸡与鲁菜爆炒技法带入巴蜀，由府厨改良加入干辣椒、花椒与脆花生，创出“糊辣小荔枝口”的宫保鸡丁，自官府宴席流传至大江南北。',
+        en: 'Guizhou-born Qing official Ding Baozhen—honored as "Gongbao" (Palace Guardian) while serving as Governor of Shandong and Sichuan—blended Guizhou spicy chicken with Shandong flash-frying. In Chengdu, his household chefs added dried chilies, peppercorns, and crunchy peanuts to create the iconic sweet-sour-spicy "lychee flavor" that swept across China.',
+      },
+      influence: {
+        zh: '宫保鸡丁是川菜、鲁菜与黔菜交融的经典杰作，也是全球中餐馆点单率最高的名菜之一，甚至曾入选中国航天员太空食谱。它让世界领略到中式急火快炒的“锅气”与酸甜咸辣的黄金平衡。',
+        en: 'A brilliant bridge between Sichuan, Shandong, and Guizhou cuisines, Kung Pao Chicken is among the most ordered Chinese dishes on Earth—and has even flown aboard Chinese space missions. It introduces diners everywhere to high-heat wok hei and the golden balance of sweet, tangy, savory, and spicy.',
+      },
+      flavorNotes: { zh: '糊辣荔枝 · 嫩丁脆花生', en: 'Toasted-chili lychee tang · Tender chicken & peanuts' },
       homeTips: {
         zh: ['鸡丁先上浆，滑油更嫩', '辣椒花椒小火炸香，别炸糊', '碗芡一次倒入，大火快炒'],
         en: ['Marinate chicken so it stays tender', 'Fry chilies and peppercorns gently — don\'t scorch', 'Pour in the sauce at once and toss quickly'],
@@ -167,10 +197,20 @@ export const CH2_RECIPES: RecipeConfig[] = [
     ],
     postcard: {
       origin: { zh: '成都 · 锦里夜市', en: 'Chengdu · Jinli Night Market' },
+      era: { zh: '春秋战国 · 巴蜀民俗', en: 'Warring States · Bashu Folk Tradition' },
       story: {
         zh: '糍粑是巴蜀人解辣的甜蜜后盾，热乎乎的糯米裹着黄豆粉与红糖，一口下去外脆内糯。',
         en: 'Ciba is Sichuan\'s sweet relief after fiery meals: hot sticky rice coated in soybean flour and brown sugar, crisp outside and chewy within.',
       },
+      history: {
+        zh: '巴蜀地区打糍粑的习俗可追溯至先秦农耕祭祀与冬腊年节，古人将蒸熟的糯米置于石臼中木杵捶打成团，寓意团圆丰收。清代以来成都茶馆与火锅席间兴起将糍粑切条慢煎，撒炒香黄豆粉并淋古法甘蔗红糖浆，成就了热辣席间的甜蜜绝配。',
+        en: 'Pounding steamed glutinous rice in stone mortars dates back to ancient Bashu harvest rituals and winter festivals symbolizing family unity. In Chengdu\'s teahouses and hotpot halls since the Qing era, cooks sliced the rice cakes into strips, pan-seared them crisp, and finished them with toasted soybean flour and molten cane-sugar syrup.',
+      },
+      influence: {
+        zh: '红糖糍粑是川渝火锅不可或缺的“灵魂解辣搭档”，随着川式火锅风靡全国与海外，这道古法甜点也成为年轻人打卡夜市的必点美味。它保留了巴蜀非遗“打糍粑”的温暖记忆，让火辣川菜多了一抹柔甜余韵。',
+        en: 'Indispensable as the sweet cooldown alongside fiery Sichuan hotpot, Brown Sugar Ciba has rode the global wave of hotpot culture into cities worldwide. It preserves the warmth of traditional rice-cake pounding while adding a comforting, caramelized counterpoint to Sichuan heat.',
+      },
+      flavorNotes: { zh: '外酥内糯 · 焦香红糖韵', en: 'Crisp-chewy rice cake · Toasted soy & molasses' },
       homeTips: {
         zh: ['糯米粉用热水和面更软糯', '平底锅少油慢煎，两面金黄', '红糖加少许水熬到浓稠'],
         en: ['Use hot water for the glutinous flour for a softer dough', 'Pan-fry with little oil on low heat until both sides are golden', 'Simmer brown sugar with a splash of water until thick'],

@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, BookOpen, ChefHat, Lock, MapPin, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChefHat, Globe2, History, Lock, MapPin, Sparkles, X } from 'lucide-react';
 import type { ChapterId, Language, PlayableRecipeId, PlayerSave } from '@repo/game-core';
 import { CHAPTER_REGISTRY, PLAYABLE_RECIPES, PLAYABLE_RECIPE_LIST, UI_TEXT, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
@@ -124,6 +124,10 @@ export function PassportModal({ save, lang, onClose }: PassportModalProps) {
 
               <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-black">
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#23201E] bg-[#FBF5E9] px-2 py-0.5 text-[#23201E]">
+                  <History className="h-3 w-3 text-[#2E7D73]" />
+                  {t(selectedRecipe.postcard.era, lang)}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#23201E] bg-[#FBF5E9] px-2 py-0.5 text-[#23201E]">
                   <MapPin className="h-3 w-3 text-[#D94E3B]" />
                   {t(selectedRecipe.postcard.origin, lang)}
                 </span>
@@ -139,6 +143,33 @@ export function PassportModal({ save, lang, onClose }: PassportModalProps) {
                   {t(UI_TEXT.passport.cookedCount, lang)}: {selectedEntry.cookedCount}
                 </span>
               </div>
+
+              <div className="mt-2 inline-flex items-center gap-1 rounded-lg border border-[#23201E]/60 bg-[#FFF3C4] px-2.5 py-0.5 text-[10.5px] font-black text-[#23201E]">
+                <Sparkles className="h-3 w-3 text-[#D94E3B]" />
+                <span>{t(selectedRecipe.postcard.flavorNotes, lang)}</span>
+              </div>
+            </div>
+
+            {/* Historical Origin */}
+            <div className="border-b-2 border-dashed border-[#23201E]/25 p-3.5">
+              <div className="mb-1 flex items-center gap-1.5 text-[11px] font-black tracking-wider text-[#D94E3B] uppercase">
+                <History className="h-3.5 w-3.5" />
+                <span>{lang === 'zh' ? '历史渊源' : 'HISTORICAL ORIGIN'}</span>
+              </div>
+              <p className="text-xs leading-relaxed font-medium text-[#23201E]/90">
+                {t(selectedRecipe.postcard.history, lang)}
+              </p>
+            </div>
+
+            {/* Cultural Influence */}
+            <div className="border-b-2 border-dashed border-[#23201E]/25 bg-[#FFFBF0] p-3.5">
+              <div className="mb-1 flex items-center gap-1.5 text-[11px] font-black tracking-wider text-[#2E7D73] uppercase">
+                <Globe2 className="h-3.5 w-3.5" />
+                <span>{lang === 'zh' ? '文化影响' : 'CULTURAL INFLUENCE'}</span>
+              </div>
+              <p className="text-xs leading-relaxed font-medium text-[#23201E]/90">
+                {t(selectedRecipe.postcard.influence, lang)}
+              </p>
             </div>
 
             {/* Cultural Story */}

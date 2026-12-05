@@ -85,7 +85,11 @@ export const RecipeConfigSchema = z.object({
   steps: z.array(RecipeStepSchema).min(3),
   postcard: z.object({
     origin: LocalizedTextSchema,
+    era: LocalizedTextSchema,
     story: LocalizedTextSchema,
+    history: LocalizedTextSchema,
+    influence: LocalizedTextSchema,
+    flavorNotes: LocalizedTextSchema,
     homeTips: z.object({
       zh: z.tuple([z.string(), z.string(), z.string()]),
       en: z.tuple([z.string(), z.string(), z.string()]),

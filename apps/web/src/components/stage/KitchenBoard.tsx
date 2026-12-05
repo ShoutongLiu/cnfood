@@ -1,9 +1,12 @@
 // apps/web/src/components/stage/KitchenBoard.tsx
 'use client';
 
-import { Check, Flame, Utensils } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BookOpen, Check, ChevronRight, Flame, ScrollText, Utensils } from 'lucide-react';
 import type { Language, OrderModifier, RecipeConfig, RecipeStep } from '@repo/game-core';
 import { t } from '@repo/game-core';
+import { soundEngine } from '@/audio/synthAudio';
+import { FoodLoreSheet } from '@/components/modals/FoodLoreSheet';
 import { ChopGame } from '@/components/minigames/ChopGame';
 import { GarnishGame } from '@/components/minigames/GarnishGame';
 import { SeasonGame } from '@/components/minigames/SeasonGame';
@@ -48,15 +51,21 @@ export function KitchenBoard({
   lang,
   onStepComplete,
 }: KitchenBoardProps) {
+  const [loreOpen, setLoreOpen] = useState(false);
+
+  useEffect(() => {
+    setLoreOpen(false);
+  }, [levelId, orderIndex]);
+
   const step = recipe.steps[stepIndex] ?? recipe.steps[0];
   const stepKey = `${runNonce}-${levelId}-${orderIndex}-${stepIndex}`;
   const isFamous = recipe.category === 'famous_dish';
 
   return (
     <section className="flex h-[60%] min-h-0 flex-col overflow-hidden bg-xuan-paper px-2.5 pt-2 pb-2.5">
-      {/* Top kitchen bar: dish badge + cookware + step progress pills */}
-      <div className="mb-1.5 flex shrink-0 flex-col gap-1.5">
-        <div className="flex items-center justify-between gap-2">
+      {/* Top kitchen bar: dish badge + lore button + cookware + teaser ribbon + step progress pills */}
+      <div className="mb-1.5 flex shrink-0 flex-col gap-1">
+        <div className="flex items-center justify-between gap-1.5">
           <div className="flex min-w-0 items-center gap-1.5">
             <span
               className={`shrink-0 rounded-md border border-[#23201E] px-1.5 py-0.5 text-[10px] font-black text-[#FBF5E9] ${
@@ -76,15 +85,52 @@ export function KitchenBoard({
             </h2>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#23201E]/40 bg-[#FFF8E7] px-2 py-0.5 text-[10px] font-bold text-[#23201E]/80">
-            {recipe.cookware === 'wok' ? (
-              <Flame className="h-3 w-3 text-[#D94E3B]" />
-            ) : (
-              <Utensils className="h-3 w-3 text-[#2E7D73]" />
-            )}
-            <span>{COOKWARE_LABEL[recipe.cookware][lang]}</span>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.unlock();
+                setLoreOpen(true);
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-[#23201E] bg-[#FFF3C4] px-2 py-0.5 text-[10px] font-black text-[#23201E] shadow-[1.5px_1.5px_0_#23201E] transition-transform hover:bg-[#FFE89A] active:translate-y-0.5"
+              aria-label={lang === 'zh' ? '查看美食典故' : 'View dish lore'}
+            >
+              <BookOpen className="h-3 w-3 text-[#D94E3B]" />
+              <span>{lang === 'zh' ? '典故' : 'Lore'}</span>
+            </button>
+
+            <div className="flex shrink-0 items-center gap-1 rounded-full border border-[#23201E]/40 bg-[#FFF8E7] px-2 py-0.5 text-[10px] font-bold text-[#23201E]/80">
+              {recipe.cookware === 'wok' ? (
+                <Flame className="h-3 w-3 text-[#D94E3B]" />
+              ) : (
+                <Utensils className="h-3 w-3 text-[#2E7D73]" />
+              )}
+              <span>{COOKWARE_LABEL[recipe.cookware][lang]}</span>
+            </div>
           </div>
         </div>
+
+        {/* Sleek 1-line clickable cultural teaser ribbon */}
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.unlock();
+            setLoreOpen(true);
+          }}
+          className="flex w-full items-center gap-1.5 rounded-lg border border-[#23201E]/25 bg-[#FFF8E7]/90 px-2 py-0.5 text-left text-[10px] text-[#23201E]/85 transition-colors hover:border-[#23201E]/60 hover:bg-[#FFF3C4]"
+        >
+          <ScrollText className="h-3 w-3 shrink-0 text-[#D94E3B]" />
+          <span className="shrink-0 rounded bg-[#D94E3B]/15 px-1 font-black text-[#D94E3B]">
+            {t(recipe.postcard.era, lang)}
+          </span>
+          <span className="min-w-0 flex-1 truncate font-medium">
+            {t(recipe.postcard.history, lang)}
+          </span>
+          <span className="inline-flex shrink-0 items-center font-black text-[#2E7D73]">
+            {lang === 'zh' ? '详情' : 'More'}
+            <ChevronRight className="h-3 w-3" />
+          </span>
+        </button>
 
         {/* Step progress pills */}
         <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
@@ -159,6 +205,10 @@ export function KitchenBoard({
           />
         )}
       </div>
+      {/* Overlay sibling: Food Lore Sheet (does not unmount active minigame) */}
+      {loreOpen && (
+        <FoodLoreSheet recipe={recipe} lang={lang} onClose={() => setLoreOpen(false)} />
+      )}
     </section>
   );
 }

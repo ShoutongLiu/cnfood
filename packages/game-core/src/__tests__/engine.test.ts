@@ -59,7 +59,17 @@ const mockTomatoEgg: RecipeConfig = {
   ],
   postcard: {
     origin: { zh: '国民家常菜', en: 'Home-Style Classic' },
+    era: { zh: '民国新派', en: 'Republican Era' },
     story: { zh: '甜咸皆宜的国民第一菜。', en: 'Beloved sweet-or-savory classic.' },
+    history: {
+      zh: '民国时期海派西餐馆率先将番茄与滑蛋合炒，迅速风靡全国餐桌。',
+      en: 'Republican-era Shanghai eateries first paired tangy tomatoes with fluffy eggs before it swept homes nationwide.',
+    },
+    influence: {
+      zh: '作为国人厨艺启蒙第一菜，红黄配色承载着浓浓的家的味道。',
+      en: 'As the first dish most Chinese cooks learn, its red-and-gold colors carry the warmth of home.',
+    },
+    flavorNotes: { zh: '酸甜开胃 · 嫩滑出沙', en: 'Tangy-sweet · Silky egg' },
     homeTips: {
       zh: ['鸡蛋加少许水更滑嫩', '番茄炒出红沙汁', '出锅前合炒锁汁'],
       en: ['Whisk water into eggs', 'Cook tomatoes until jammy', 'Toss together briefly'],
