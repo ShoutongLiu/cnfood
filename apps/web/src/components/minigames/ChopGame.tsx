@@ -5,17 +5,24 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
+  drawCharSiuSlice,
   drawChickenCube,
+  drawDongpoPork,
   drawDriedChili,
   drawEgg,
   drawFishHead,
+  drawGuobaorouSlice,
   drawHawthorn,
+  drawHazelMushroom,
+  drawLotusRootSlice,
+  drawMandarinFish,
   drawPeanut,
   drawPorkBellySlice,
   drawRiceCakeBar,
   drawRoastDuck,
   drawScrewChili,
   drawStinkyTofu,
+  drawSweetPotatoChunk,
   drawTofuCube,
   drawTomato,
 } from './ingredientArt';
@@ -42,7 +49,7 @@ interface CrumbParticle {
   color: string;
 }
 
-export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
+export function ChopGame({ step, lang, recipeId, onComplete }: MinigameProps<'chop'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
@@ -230,9 +237,13 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
             const { x, y, boxSize } = getTofuSlotCenter(i, width, height);
             const poked = pokedSlotsRef.current[i];
 
-            // Realistic puffy charcoal-black Changsha stinky tofu square
             ctx.save();
-            drawStinkyTofu(ctx, x, y, boxSize, poked, false);
+            if (recipeId === 'osmanthus_lotus_root' || step.ingredient.includes('lotus')) {
+              drawLotusRootSlice(ctx, x, y, boxSize * 0.5, false, poked);
+            } else {
+              // Realistic puffy charcoal-black Changsha stinky tofu square
+              drawStinkyTofu(ctx, x, y, boxSize, poked, false);
+            }
 
             if (!poked) {
               // Pulsing golden target ring
@@ -368,11 +379,96 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
               drawRoastDuck(ctx, 0, 0, 26, 17, true);
               ctx.restore();
             }
+          } else if (recipeId === 'squirrel_mandarin_fish' || step.ingredient.includes('mandarin_fish')) {
+            // Squirrel-shaped Mandarin fish getting crisscross diamond score cuts
+            drawMandarinFish(ctx, width / 2, cy, iw * 0.88, ih * 0.92, 'squirrel', doneCuts);
+          } else if (recipeId === 'kaili_sour_soup_fish' || step.ingredient.includes('river_fish')) {
+            // Tender river fish fillet getting clean diagonal slices
+            drawMandarinFish(ctx, width / 2, cy, iw * 0.88, ih * 0.86, 'sour_soup', doneCuts);
           } else if (step.ingredient.includes('fish')) {
             // Authentic bighead carp fish head getting diagonal score cuts
             drawFishHead(ctx, width / 2, cy, iw * 0.88, ih * 1.05, false, doneCuts);
+          } else if (recipeId === 'candied_sweet_potato' || step.ingredient.includes('sweet_potato')) {
+            // Hob-cut golden sweet potato chunks separating cleanly
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const chunkSize = Math.min(34, segW * 0.94);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawSweetPotatoChunk(ctx, sx, cy, chunkSize, false);
+            }
+          } else if (recipeId === 'osmanthus_lotus_root' || step.ingredient.includes('lotus')) {
+            // Candied stuffed lotus root slices separating neatly
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const r = Math.min(24, segW * 0.52);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawLotusRootSlice(ctx, sx, cy, r, true, true);
+            }
+          } else if (recipeId === 'dongpo_pork' || step.ingredient.includes('pork_belly_square')) {
+            // Square grass-tied Hangzhou Dongpo pork blocks
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const sq = Math.min(38, segW * 0.9);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawDongpoPork(ctx, sx, cy, sq, false);
+            }
+          } else if (recipeId === 'char_siu_claypot' || step.ingredient.includes('char_siu')) {
+            // Honey-lacquered ruby Cantonese Char Siu slices
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const sliceW = Math.max(20, segW - 4);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawCharSiuSlice(ctx, sx, cy, sliceW, ih * 0.64);
+            }
+          } else if (recipeId === 'guobaorou' || step.ingredient.includes('pork_loin')) {
+            // Thin crispy-ready pork loin slices for Guobaorou
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const sliceW = Math.max(22, segW - 3);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawGuobaorouSlice(ctx, sx, cy, sliceW, ih * 0.58, false);
+            }
+          } else if (recipeId === 'chicken_mushroom_stew' || step.ingredient.includes('mushroom')) {
+            // Free-range chicken cubes + Northeast hazel mushrooms
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const cubeSize = Math.min(26, segW * 0.88);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -5 - (doneCuts - i) * 1.1 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawChickenCube(ctx, sx, cy - 16, cubeSize);
+              drawHazelMushroom(ctx, sx, cy + 18, Math.min(14, cubeSize * 0.55));
+            }
+          } else if (recipeId === 'big_plate_chicken' || step.ingredient.includes('potato')) {
+            // Big Plate Chicken: chicken chunks + golden potato chunks + green peppers
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const cubeSize = Math.min(26, segW * 0.88);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -5 - (doneCuts - i) * 1.1 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawChickenCube(ctx, sx, cy - 16, cubeSize);
+              drawSweetPotatoChunk(ctx, sx, cy + 16, cubeSize, false);
+            }
           } else if (step.mode === 'dice_soft') {
-            // Silky ivory tofu cubes separating neatly on celadon board
+            // Silky ivory tofu / shrimp-bamboo / crab-roe cubes separating neatly on celadon board
             const pieces = step.targetCount + 1;
             const cubeSize = Math.min(34, (iw / pieces) * 0.92);
             const segW = iw / pieces;
@@ -380,8 +476,8 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
               const separated = i < doneCuts;
               const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
               const sx = ix + segW * (i + 0.5) + offset;
-              drawTofuCube(ctx, sx, cy - cubeSize * 0.48, cubeSize, false);
-              drawTofuCube(ctx, sx, cy + cubeSize * 0.48, cubeSize, false);
+              drawTofuCube(ctx, sx, cy - cubeSize * 0.48, cubeSize, recipeId === 'crab_xiaolongbao');
+              drawTofuCube(ctx, sx, cy + cubeSize * 0.48, cubeSize, recipeId === 'har_gow');
             }
           } else if (step.ingredient.includes('chicken')) {
             // Chicken cubes separating + dried chilies & peanuts on side
@@ -522,7 +618,7 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [getTofuSlotCenter, size, step.ingredient, step.mode, step.targetCount]);
+  }, [getTofuSlotCenter, recipeId, size, step.ingredient, step.mode, step.targetCount]);
 
   useEffect(() => {
     return () => {

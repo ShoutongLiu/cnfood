@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="ne-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141C33"/>
+      <stop offset="52%" stop-color="#223254"/>
+      <stop offset="100%" stop-color="#3C547A"/>
+    </linearGradient>
+    <radialGradient id="ne-lantern-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD875" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#E65238" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ne-lantern-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B82419"/>
+      <stop offset="40%" stop-color="#EE563B"/>
+      <stop offset="70%" stop-color="#F77B4A"/>
+      <stop offset="100%" stop-color="#9E1E14"/>
+    </linearGradient>
+    <linearGradient id="ne-snow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D6E6F2"/>
+    </linearGradient>
+    <linearGradient id="ne-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B422C"/>
+      <stop offset="100%" stop-color="#382014"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Indigo Winter Night Sky -->
+  <rect width="640" height="360" fill="url(#ne-sky)"/>
+
+  <!-- Distant Harbin / Shenyang Snowy Night Market Silhouettes -->
+  <g stroke="#182032" stroke-width="2" stroke-linejoin="round">
+    <!-- Left Snowy Roof Silhouette -->
+    <rect x="44" y="192" width="142" height="120" fill="#2A3B59"/>
+    <path d="M36 196 L115 152 L194 196 Z" fill="#1F2D45"/>
+    <path d="M38 194 L115 152 L192 194 Q115 182 38 194 Z" fill="url(#ne-snow)"/>
+    <!-- Warm Glowing Night Market Stall Window -->
+    <rect x="74" y="216" width="82" height="52" rx="4" fill="#F8C864"/>
+    <line x1="115" y1="216" x2="115" y2="268" stroke="#4A2E1E" stroke-width="2.5"/>
+
+    <!-- Center Onion-Dome / Winter Tower Hint -->
+    <path d="M294 230 L294 176 Q320 132 346 176 L346 230 Z" fill="#283854"/>
+    <line x1="320" y1="138" x2="320" y2="122" stroke="#E8A838" stroke-width="2.5"/>
+    <rect x="272" y="226" width="96" height="84" fill="#22314A"/>
+    <rect x="292" y="246" width="56" height="40" rx="4" fill="#F5B84E"/>
+
+    <!-- Right Snowy Roof Silhouette -->
+    <rect x="454" y="186" width="142" height="126" fill="#2A3B59"/>
+    <path d="M446 190 L525 148 L604 190 Z" fill="#1F2D45"/>
+    <path d="M448 188 L525 148 L602 188 Q525 176 448 188 Z" fill="url(#ne-snow)"/>
+    <rect x="484" y="214" width="82" height="52" rx="4" fill="#F8C864"/>
+    <line x1="525" y1="214" x2="525" y2="266" stroke="#4A2E1E" stroke-width="2.5"/>
+  </g>
+
+  <!-- Snowy Street & Glowing Warm Reflection -->
+  <path d="M0 302 Q320 286 640 302 L640 360 L0 360 Z" fill="url(#ne-snow)" stroke="#23201E" stroke-width="2.5"/>
+  <ellipse cx="320" cy="330" rx="160" ry="18" fill="#F8C864" opacity="0.28"/>
+
+  <!-- Rising Hot Night-Market Steam Clouds -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.5">
+    <path d="M250 310 Q236 280 256 254 Q272 232 252 210"/>
+    <path d="M320 304 Q336 274 316 246 Q300 224 322 198"/>
+    <path d="M390 312 Q404 282 384 256 Q368 234 388 212"/>
+  </g>
+
+  <!-- Foreground Frosted Wooden Eaves & Side Posts -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <rect x="0" y="0" width="38" height="360" fill="url(#ne-wood)"/>
+    <rect x="602" y="0" width="38" height="360" fill="url(#ne-wood)"/>
+    <path d="M0 0 L640 0 L640 30 Q320 48 0 30 Z" fill="#2E1C14"/>
+    <!-- Thick Frosted Snow Cap & Icicles on Eave -->
+    <path d="M0 24 Q160 36 320 38 Q480 36 640 24 L640 38 Q610 46 588 38 Q566 52 544 40 Q480 48 440 42 Q380 54 320 44 Q260 54 200 42 Q140 50 96 40 Q68 50 44 38 L0 38 Z" fill="url(#ne-snow)"/>
+  </g>
+
+  <!-- Warm Glowing Red Winter Lanterns -->
+  <g>
+    <!-- Left Lantern -->
+    <circle cx="152" cy="118" r="64" fill="url(#ne-lantern-glow)"/>
+    <line x1="152" y1="36" x2="152" y2="76" stroke="#23201E" stroke-width="3"/>
+    <rect x="138" y="74" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <ellipse cx="152" cy="114" rx="34" ry="32" fill="url(#ne-lantern-body)" stroke="#23201E" stroke-width="3"/>
+    <ellipse cx="152" cy="114" rx="18" ry="31" fill="none" stroke="#8C1D14" stroke-width="2"/>
+    <ellipse cx="142" cy="104" rx="6" ry="12" fill="#FFE08C" opacity="0.5"/>
+    <rect x="138" y="144" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M152 152 L152 182 M147 156 L145 178 M157 156 L159 178" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Right Lantern -->
+    <circle cx="488" cy="118" r="64" fill="url(#ne-lantern-glow)"/>
+    <line x1="488" y1="36" x2="488" y2="76" stroke="#23201E" stroke-width="3"/>
+    <rect x="474" y="74" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <ellipse cx="488" cy="114" rx="34" ry="32" fill="url(#ne-lantern-body)" stroke="#23201E" stroke-width="3"/>
+    <ellipse cx="488" cy="114" rx="18" ry="31" fill="none" stroke="#8C1D14" stroke-width="2"/>
+    <ellipse cx="478" cy="104" rx="6" ry="12" fill="#FFE08C" opacity="0.5"/>
+    <rect x="474" y="144" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M488 152 L488 182 M483 156 L481 178 M493 156 L495 178" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Falling Snowflakes -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <circle cx="88" cy="92" r="3.5"/>
+    <circle cx="224" cy="72" r="4"/>
+    <circle cx="274" cy="128" r="2.8"/>
+    <circle cx="356" cy="84" r="3.8"/>
+    <circle cx="412" cy="142" r="3"/>
+    <circle cx="554" cy="96" r="3.5"/>
+    <circle cx="118" cy="212" r="3"/>
+    <circle cx="204" cy="186" r="3.8"/>
+    <circle cx="314" cy="176" r="2.5"/>
+    <circle cx="436" cy="210" r="3.5"/>
+    <circle cx="548" cy="194" r="2.8"/>
+    <circle cx="242" cy="252" r="3"/>
+    <circle cx="388" cy="258" r="3.5"/>
+  </g>
+</svg>

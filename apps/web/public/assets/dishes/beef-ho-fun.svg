@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bhf-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="bhf-plate" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3E464D"/>
+      <stop offset="100%" stop-color="#22272B"/>
+    </radialGradient>
+    <linearGradient id="bhf-noodle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C98A42"/>
+      <stop offset="55%" stop-color="#9E5E24"/>
+      <stop offset="100%" stop-color="#703C12"/>
+    </linearGradient>
+    <linearGradient id="bhf-beef" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A3D26"/>
+      <stop offset="100%" stop-color="#4F1E10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#bhf-bg)" stroke="#2E7D73" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#D94E3B" opacity="0.1"/>
+
+  <!-- Rising Wok-Hei Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M144 126 Q130 100 148 80 Q160 64 146 48"/>
+    <path d="M202 114 Q218 88 200 68 Q186 52 204 34"/>
+    <path d="M258 128 Q272 104 256 84 Q244 68 258 52"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="316" rx="134" ry="22" fill="#23201E" opacity="0.18"/>
+
+  <!-- Dark Glazed Ceramic Plate -->
+  <ellipse cx="200" cy="242" rx="142" ry="74" fill="url(#bhf-plate)" stroke="#23201E" stroke-width="5"/>
+  <ellipse cx="200" cy="240" rx="116" ry="56" fill="#2D3338" stroke="#525C66" stroke-width="2"/>
+
+  <!-- Wide Glossy Soy-Seared Ho Fun Rice Noodles Mound -->
+  <g stroke="#23201E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 242 C112 192, 288 192, 296 242 C280 282, 120 282, 104 242 Z" fill="#8C4F1C"/>
+    <!-- Overlapping Wide Ribbon Noodles -->
+    <path d="M114 238 Q154 202 204 224 Q246 244 286 226" fill="none" stroke="url(#bhf-noodle)" stroke-width="18"/>
+    <path d="M114 238 Q154 202 204 224 Q246 244 286 226" fill="none" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M124 256 Q174 228 222 252 Q256 266 284 246" fill="none" stroke="#B87432" stroke-width="16"/>
+    <path d="M124 256 Q174 228 222 252 Q256 266 284 246" fill="none" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M136 212 Q184 182 234 206 Q262 218 282 206" fill="none" stroke="#C98A42" stroke-width="16"/>
+    <path d="M136 212 Q184 182 234 206 Q262 218 282 206" fill="none" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M150 268 Q202 246 254 266" fill="none" stroke="#A66428" stroke-width="15"/>
+  </g>
+
+  <!-- Tender Velvety Seared Beef Slices -->
+  <g fill="url(#bhf-beef)" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M138 206 C146 184, 186 184, 192 204 C188 222, 146 224, 138 206 Z"/>
+    <path d="M214 198 C226 180, 266 184, 270 204 C264 222, 224 220, 214 198 Z"/>
+    <path d="M178 232 C188 214, 232 216, 236 236 C230 254, 186 254, 178 232 Z"/>
+    <path d="M124 238 C134 222, 168 226, 170 244 C164 258, 130 256, 124 238 Z"/>
+  </g>
+
+  <!-- Wok-Hei Glossy Specular Highlights on Beef & Noodles -->
+  <g fill="none" stroke="#FFE3B3" stroke-width="3.5" stroke-linecap="round" opacity="0.72">
+    <path d="M152 198 Q166 192 178 198"/>
+    <path d="M228 194 Q244 190 256 196"/>
+    <path d="M192 228 Q208 224 220 230"/>
+    <path d="M148 216 Q172 208 194 216"/>
+  </g>
+
+  <!-- Crisp White Bean Sprouts & Yellow/Green Chives -->
+  <g stroke-linecap="round">
+    <!-- Bean Sprouts -->
+    <path d="M156 222 Q170 206 184 218" fill="none" stroke="#FFFDF5" stroke-width="4.5"/>
+    <path d="M236 224 Q252 212 266 226" fill="none" stroke="#FFFDF5" stroke-width="4.5"/>
+    <path d="M188 258 Q204 246 220 258" fill="none" stroke="#FFFDF5" stroke-width="4.5"/>
+    <circle cx="184" cy="218" r="3.5" fill="#F5D372" stroke="#23201E" stroke-width="1.2"/>
+    <circle cx="266" cy="226" r="3.5" fill="#F5D372" stroke="#23201E" stroke-width="1.2"/>
+    <!-- Fresh Green Chive Segments -->
+    <path d="M132 226 L160 218" stroke="#4BA64F" stroke-width="5"/>
+    <path d="M204 206 L236 198" stroke="#4BA64F" stroke-width="5"/>
+    <path d="M242 246 L274 236" stroke="#4BA64F" stroke-width="5"/>
+    <path d="M168 250 L196 244" stroke="#5EBA62" stroke-width="4.5"/>
+  </g>
+
+  <!-- Toasted White Sesame Seeds -->
+  <g fill="#FFFDF5" stroke="#23201E" stroke-width="1">
+    <ellipse cx="170" cy="202" rx="3" ry="1.6" transform="rotate(20 170 202)"/>
+    <ellipse cx="212" cy="216" rx="3" ry="1.6" transform="rotate(-18 212 216)"/>
+    <ellipse cx="248" cy="208" rx="3" ry="1.6" transform="rotate(14 248 208)"/>
+    <ellipse cx="196" cy="240" rx="3" ry="1.6" transform="rotate(-24 196 240)"/>
+    <ellipse cx="148" cy="246" rx="3" ry="1.6" transform="rotate(28 148 246)"/>
+  </g>
+</svg>

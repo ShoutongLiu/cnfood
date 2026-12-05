@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="csp-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="csp-chunk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD452"/>
+      <stop offset="50%" stop-color="#E68F1E"/>
+      <stop offset="100%" stop-color="#A64B0C"/>
+    </linearGradient>
+    <linearGradient id="csp-thread" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF3B8"/>
+      <stop offset="50%" stop-color="#F5B841"/>
+      <stop offset="100%" stop-color="#FFF3B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#csp-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.13"/>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="316" rx="136" ry="22" fill="#23201E" opacity="0.17"/>
+
+  <!-- White & Cobalt-Blue Porcelain Plate -->
+  <ellipse cx="200" cy="244" rx="146" ry="74" fill="#FFFFFF" stroke="#23201E" stroke-width="5"/>
+  <ellipse cx="200" cy="244" rx="132" ry="64" fill="none" stroke="#2B5B84" stroke-width="3.5"/>
+  <ellipse cx="200" cy="244" rx="122" ry="56" fill="#FAF6EE"/>
+
+  <!-- Glossy Amber Caramelized Sweet Potato Chunks (Basi Digua) -->
+  <g fill="url(#csp-chunk)" stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <!-- Bottom Layer Chunks -->
+    <polygon points="108,244 134,218 168,232 152,262 116,260"/>
+    <polygon points="164,254 198,232 232,248 214,274 174,272"/>
+    <polygon points="232,238 268,218 292,242 276,266 238,262"/>
+    <!-- Mid Layer Chunks -->
+    <polygon points="136,216 172,190 202,212 182,238 144,234"/>
+    <polygon points="204,212 242,190 268,216 244,240 208,236"/>
+    <!-- Hero Top Chunk (Being Lifted Slightly with Sugar Threads) -->
+    <polygon points="172,158 214,136 240,162 216,188 178,184"/>
+  </g>
+
+  <!-- Mirror-Like Glossy Caramel Highlights on Every Chunk -->
+  <g fill="none" stroke="#FFF9D6" stroke-width="4" stroke-linecap="round" opacity="0.88">
+    <path d="M184 156 L208 146"/>
+    <path d="M150 210 L172 198"/>
+    <path d="M218 206 L242 198"/>
+    <path d="M122 238 L142 228"/>
+    <path d="M182 252 L206 244"/>
+    <path d="M248 234 L270 226"/>
+  </g>
+
+  <!-- Shimmering Spun-Sugar Threads (Basi) Connecting Chunks -->
+  <g fill="none" stroke="url(#csp-thread)" stroke-width="3" stroke-linecap="round">
+    <path d="M186 184 Q174 202 162 214"/>
+    <path d="M204 186 Q200 208 194 234"/>
+    <path d="M222 184 Q236 196 246 210"/>
+    <path d="M174 172 Q138 196 126 226"/>
+    <path d="M234 166 Q266 192 274 226"/>
+    <path d="M198 142 Q226 112 256 102"/>
+    <path d="M208 140 Q232 122 264 114"/>
+  </g>
+  <!-- Crisp White Sugar Thread Sparkles -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="196" cy="204" r="3"/>
+    <circle cx="236" cy="196" r="2.5"/>
+    <circle cx="152" cy="196" r="2.5"/>
+    <circle cx="242" cy="112" r="3"/>
+  </g>
+
+  <!-- Toasted White Sesame Seeds -->
+  <g fill="#FFFDF5" stroke="#23201E" stroke-width="1">
+    <ellipse cx="198" cy="164" rx="3" ry="1.6" transform="rotate(20 198 164)"/>
+    <ellipse cx="168" cy="214" rx="3" ry="1.6" transform="rotate(-18 168 214)"/>
+    <ellipse cx="234" cy="216" rx="3" ry="1.6" transform="rotate(14 234 216)"/>
+    <ellipse cx="196" cy="256" rx="3" ry="1.6" transform="rotate(-24 196 256)"/>
+    <ellipse cx="134" cy="244" rx="3" ry="1.6" transform="rotate(28 134 244)"/>
+    <ellipse cx="264" cy="244" rx="3" ry="1.6" transform="rotate(-12 264 244)"/>
+  </g>
+</svg>

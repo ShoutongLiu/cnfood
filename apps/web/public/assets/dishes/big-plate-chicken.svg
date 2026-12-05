@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bpc-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="bpc-chicken" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D95226"/>
+      <stop offset="60%" stop-color="#A62D14"/>
+      <stop offset="100%" stop-color="#6B1808"/>
+    </linearGradient>
+    <linearGradient id="bpc-potato" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAD46B"/>
+      <stop offset="100%" stop-color="#D4942A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#bpc-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#D94E3B" opacity="0.1"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M144 114 Q132 90 148 70 Q160 54 146 40"/>
+    <path d="M200 102 Q216 78 200 58 Q186 42 202 28"/>
+    <path d="M256 116 Q270 92 254 72 Q242 58 256 44"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="316" rx="142" ry="22" fill="#23201E" opacity="0.18"/>
+
+  <!-- Grand Retro Enamel Platter (White with Blue Rim) -->
+  <ellipse cx="200" cy="240" rx="150" ry="78" fill="#FFFFFF" stroke="#23201E" stroke-width="5"/>
+  <ellipse cx="200" cy="240" rx="138" ry="68" fill="none" stroke="#2B5B84" stroke-width="5"/>
+  <ellipse cx="200" cy="242" rx="128" ry="60" fill="#B83B1A" opacity="0.85"/>
+
+  <!-- Wide Belt Noodles (Pidai Mian) Peeking Underneath -->
+  <g fill="#FBF0D2" stroke="#23201E" stroke-width="3">
+    <path d="M90 246 Q130 274 182 284 L196 268 Q144 260 104 236 Z"/>
+    <path d="M214 282 Q266 276 310 246 L296 236 Q256 262 206 268 Z"/>
+  </g>
+
+  <!-- Golden Braised Potato Chunks -->
+  <g fill="url(#bpc-potato)" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M112 222 L144 206 L158 230 L128 246 Z"/>
+    <path d="M242 214 L276 202 L288 228 L254 242 Z"/>
+    <path d="M182 246 L218 238 L226 266 L190 272 Z"/>
+  </g>
+
+  <!-- Glossy Red-Braised Chicken Chunks -->
+  <g fill="url(#bpc-chicken)" stroke="#23201E" stroke-width="3.8" stroke-linejoin="round">
+    <path d="M144 196 C154 174, 194 174, 202 196 C196 216, 152 218, 144 196 Z"/>
+    <path d="M198 186 C212 166, 252 170, 258 192 C250 212, 208 212, 198 186 Z"/>
+    <path d="M150 232 C164 214, 204 216, 210 238 C200 256, 158 254, 150 232 Z"/>
+    <path d="M214 226 C228 208, 268 212, 272 234 C262 252, 222 250, 214 226 Z"/>
+    <path d="M114 242 C126 226, 156 230, 160 250 C150 264, 120 262, 114 242 Z"/>
+  </g>
+
+  <!-- Emerald Green & Crimson Red Bell Pepper Diamond Pieces -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <polygon points="178,208 202,196 214,218 190,230" fill="#4BA64F"/>
+    <polygon points="248,194 272,184 282,204 258,214" fill="#4BA64F"/>
+    <polygon points="124,200 148,190 158,210 134,220" fill="#E63E2E"/>
+    <polygon points="222,248 246,238 256,258 232,268" fill="#E63E2E"/>
+  </g>
+
+  <!-- Glossy Braising Glaze Highlights & Whole Dried Chili -->
+  <g fill="none" stroke="#FFE0B2" stroke-width="3.5" stroke-linecap="round" opacity="0.82">
+    <path d="M158 188 Q174 182 188 188"/>
+    <path d="M212 182 Q228 178 242 186"/>
+    <path d="M166 228 Q182 222 196 230"/>
+  </g>
+  <path d="M196 174 Q212 162 230 168" fill="none" stroke="#C92418" stroke-width="6" stroke-linecap="round"/>
+  <path d="M196 174 Q212 162 230 168" fill="none" stroke="#23201E" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

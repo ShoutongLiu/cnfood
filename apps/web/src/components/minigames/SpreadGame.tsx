@@ -4,7 +4,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
-import { drawCrepeBatter, drawTangyouBaba } from './ingredientArt';
+import {
+  drawCrepeBatter,
+  drawPleatedDumpling,
+  drawRosePastry,
+  drawTangyouBaba,
+  drawWideNoodles,
+} from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
 
@@ -19,7 +25,7 @@ interface SparkParticle {
   color: string;
 }
 
-export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) {
+export function SpreadGame({ step, lang, recipeId, onComplete }: MinigameProps<'spread'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
@@ -163,9 +169,19 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
           ctx.strokeStyle = '#6A615B';
           ctx.stroke();
 
-          // Realistic mung-bean crepe batter expanding with egg ribbons, scallion rings & sesame
-          const batterR = maxR * (0.26 + 0.7 * progress);
-          drawCrepeBatter(ctx, cx, cy, batterR, progress);
+          // Realistic mung-bean crepe / Cheung Fun rice sheet / grilled cold noodle sheet
+          if (recipeId === 'rice_noodle_roll') {
+            const sheetW = maxR * (0.65 + 0.95 * progress);
+            const sheetH = maxR * (0.45 + 0.55 * progress);
+            drawWideNoodles(ctx, cx, cy, sheetW, sheetH, 'rice_roll');
+          } else if (recipeId === 'grilled_cold_noodles') {
+            const sheetW = maxR * (0.7 + 0.85 * progress);
+            const sheetH = maxR * (0.55 + 0.55 * progress);
+            drawWideNoodles(ctx, cx, cy, sheetW, sheetH, 'cold_noodle');
+          } else {
+            const batterR = maxR * (0.26 + 0.7 * progress);
+            drawCrepeBatter(ctx, cx, cy, batterR, progress);
+          }
 
           // Dashed circular guide track
           ctx.save();
@@ -258,7 +274,7 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
           ctx.lineWidth = 4;
           ctx.stroke();
 
-          // Plump glutinous rice dough balls forming smoothly
+          // Regional dough shapes forming smoothly along circular track
           const ballCount = 5;
           for (let i = 0; i < ballCount; i++) {
             const angle = currentAngleRef.current * 0.6 + (i * Math.PI * 2) / ballCount;
@@ -271,7 +287,17 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
             ctx.translate(dx, dy);
             ctx.rotate(angle);
             ctx.scale(1, scaleY);
-            drawTangyouBaba(ctx, 0, 0, 18, false);
+            if (recipeId === 'har_gow') {
+              drawPleatedDumpling(ctx, 0, 0, 18, 'har_gow');
+            } else if (recipeId === 'crab_xiaolongbao') {
+              drawPleatedDumpling(ctx, 0, 0, 18, 'xiaolongbao');
+            } else if (recipeId === 'rose_flower_cake') {
+              drawRosePastry(ctx, 0, 0, 18, false);
+            } else if (recipeId === 'lanzhou_beef_noodles' || recipeId === 'biangbiang_noodles') {
+              drawWideNoodles(ctx, 0, 0, 34, 18, 'belt');
+            } else {
+              drawTangyouBaba(ctx, 0, 0, 18, false);
+            }
             ctx.restore();
           }
 
@@ -316,7 +342,7 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [advanceRadians, isCrepe, size, targetRadians]);
+  }, [advanceRadians, isCrepe, recipeId, size, targetRadians]);
 
   useEffect(() => {
     return () => {

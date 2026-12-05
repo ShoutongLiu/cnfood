@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="yg-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E6E78"/>
+      <stop offset="42%" stop-color="#87B8A8"/>
+      <stop offset="78%" stop-color="#F2D7A6"/>
+      <stop offset="100%" stop-color="#FBF5E9"/>
+    </linearGradient>
+    <linearGradient id="yg-hill1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E7D73"/>
+      <stop offset="100%" stop-color="#1E524C"/>
+    </linearGradient>
+    <linearGradient id="yg-hill2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A9B76"/>
+      <stop offset="100%" stop-color="#286650"/>
+    </linearGradient>
+    <linearGradient id="yg-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7D4C32"/>
+      <stop offset="100%" stop-color="#472818"/>
+    </linearGradient>
+    <radialGradient id="yg-lantern-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE082" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#E8A838" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Colorful Mountain Sky -->
+  <rect width="640" height="360" fill="url(#yg-sky)"/>
+
+  <!-- Distant Colorful Yunnan/Guizhou Mountain Peaks -->
+  <path d="M0 198 L90 124 L184 184 L292 104 L406 176 L526 112 L640 182 L640 270 L0 270 Z" fill="#467E7D" opacity="0.72"/>
+  <!-- Floating Mountain Mist Ribbons -->
+  <g fill="#FFFDF7" opacity="0.62">
+    <path d="M-10 188 Q120 168 260 190 Q410 212 650 176 L650 214 Q410 232 250 212 Q110 194 -10 212 Z"/>
+  </g>
+
+  <!-- Terraced Rice Hills (Midground) -->
+  <g stroke="#23201E" stroke-width="2">
+    <path d="M0 242 Q170 202 340 238 Q500 206 640 234 L640 360 L0 360 Z" fill="url(#yg-hill1)"/>
+    <path d="M0 276 Q190 238 360 272 Q520 242 640 268 L640 360 L0 360 Z" fill="url(#yg-hill2)"/>
+    <!-- Terrace Contour Lines -->
+    <g fill="none" stroke="#A6D9B8" stroke-width="2" opacity="0.65">
+      <path d="M36 252 Q170 222 310 250"/>
+      <path d="M290 258 Q460 226 610 252"/>
+      <path d="M24 294 Q190 262 350 292"/>
+      <path d="M320 296 Q490 268 626 290"/>
+      <path d="M60 326 Q240 300 420 328"/>
+    </g>
+  </g>
+
+  <!-- Left Wooden Stilted Miao/Dai House Eave -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <!-- Stilts -->
+    <rect x="24" y="254" width="12" height="106" fill="#472818"/>
+    <rect x="136" y="254" width="12" height="106" fill="#472818"/>
+    <!-- House Body -->
+    <rect x="0" y="168" width="166" height="94" fill="url(#yg-wood)"/>
+    <!-- Carved Wooden Balcony -->
+    <rect x="0" y="248" width="176" height="16" fill="#9E6240"/>
+    <!-- Warm Glowing Window -->
+    <rect x="34" y="192" width="76" height="44" rx="3" fill="#F8CA64"/>
+    <line x1="72" y1="192" x2="72" y2="236" stroke="#472818" stroke-width="2.5"/>
+    <line x1="34" y1="214" x2="110" y2="214" stroke="#472818" stroke-width="2.5"/>
+    <!-- Upturned Multi-Tier Eave -->
+    <path d="M-12 168 Q96 154 202 132 L180 172 L-12 178 Z" fill="#2E363E"/>
+    <path d="M-12 138 Q86 124 172 104 L154 142 L-12 148 Z" fill="#3B454F"/>
+  </g>
+
+  <!-- Right Wooden Stilted House Eave -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <rect x="492" y="254" width="12" height="106" fill="#472818"/>
+    <rect x="604" y="254" width="12" height="106" fill="#472818"/>
+    <rect x="474" y="168" width="166" height="94" fill="url(#yg-wood)"/>
+    <rect x="464" y="248" width="176" height="16" fill="#9E6240"/>
+    <rect x="530" y="192" width="76" height="44" rx="3" fill="#F8CA64"/>
+    <line x1="568" y1="192" x2="568" y2="236" stroke="#472818" stroke-width="2.5"/>
+    <line x1="530" y1="214" x2="606" y2="214" stroke="#472818" stroke-width="2.5"/>
+    <path d="M438 132 Q544 154 652 168 L652 178 L460 172 Z" fill="#2E363E"/>
+    <path d="M468 104 Q554 124 652 138 L652 148 L486 142 Z" fill="#3B454F"/>
+  </g>
+
+  <!-- Overhead Eave & Festive String of Warm Market Lanterns -->
+  <path d="M0 0 L640 0 L640 22 Q320 38 0 22 Z" fill="#2E2622" stroke="#23201E" stroke-width="3"/>
+  <path d="M120 26 Q320 92 520 26" fill="none" stroke="#23201E" stroke-width="2.5"/>
+
+  <!-- Hanging Market Lanterns -->
+  <g>
+    <circle cx="212" cy="76" r="34" fill="url(#yg-lantern-glow)"/>
+    <ellipse cx="212" cy="76" rx="16" ry="19" fill="#D94E3B" stroke="#23201E" stroke-width="2.5"/>
+    <ellipse cx="208" cy="72" rx="4" ry="8" fill="#FFE08C" opacity="0.6"/>
+    <line x1="212" y1="95" x2="212" y2="112" stroke="#E8A838" stroke-width="2.5"/>
+
+    <circle cx="320" cy="92" r="40" fill="url(#yg-lantern-glow)"/>
+    <ellipse cx="320" cy="92" rx="19" ry="22" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <ellipse cx="315" cy="87" rx="5" ry="9" fill="#FFF7D6" opacity="0.65"/>
+    <line x1="320" y1="114" x2="320" y2="132" stroke="#D94E3B" stroke-width="2.5"/>
+
+    <circle cx="428" cy="76" r="34" fill="url(#yg-lantern-glow)"/>
+    <ellipse cx="428" cy="76" rx="16" ry="19" fill="#D94E3B" stroke="#23201E" stroke-width="2.5"/>
+    <ellipse cx="424" cy="72" rx="4" ry="8" fill="#FFE08C" opacity="0.6"/>
+    <line x1="428" y1="95" x2="428" y2="112" stroke="#E8A838" stroke-width="2.5"/>
+  </g>
+
+  <!-- Vibrant Yunnan Blossoms in Foreground Corners -->
+  <g stroke="#23201E" stroke-width="2">
+    <!-- Left Blossom Cluster -->
+    <circle cx="52" cy="316" r="14" fill="#E65C7B"/>
+    <circle cx="52" cy="316" r="5" fill="#F8D264"/>
+    <circle cx="84" cy="336" r="12" fill="#F28599"/>
+    <circle cx="84" cy="336" r="4" fill="#F8D264"/>
+    <circle cx="34" cy="344" r="11" fill="#D94E3B"/>
+    <circle cx="34" cy="344" r="4" fill="#F8D264"/>
+    <!-- Right Blossom Cluster -->
+    <circle cx="588" cy="316" r="14" fill="#E65C7B"/>
+    <circle cx="588" cy="316" r="5" fill="#F8D264"/>
+    <circle cx="556" cy="336" r="12" fill="#F28599"/>
+    <circle cx="556" cy="336" r="4" fill="#F8D264"/>
+    <circle cx="606" cy="344" r="11" fill="#D94E3B"/>
+    <circle cx="606" cy="344" r="4" fill="#F8D264"/>
+  </g>
+</svg>

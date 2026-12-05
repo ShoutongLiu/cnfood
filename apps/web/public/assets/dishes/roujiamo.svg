@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="rjm-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="rjm-bun" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FBF0D4"/>
+      <stop offset="68%" stop-color="#E8C27C"/>
+      <stop offset="100%" stop-color="#C99242"/>
+    </radialGradient>
+    <linearGradient id="rjm-pork" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B84B28"/>
+      <stop offset="55%" stop-color="#872D14"/>
+      <stop offset="100%" stop-color="#52190A"/>
+    </linearGradient>
+    <linearGradient id="rjm-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF5E9"/>
+      <stop offset="100%" stop-color="#E6D5B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#rjm-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.12"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M152 108 Q140 84 156 66 Q168 50 154 36"/>
+    <path d="M204 96 Q218 72 202 54 Q188 38 204 24"/>
+    <path d="M254 110 Q266 86 252 68 Q240 54 254 40"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="322" rx="116" ry="18" fill="#23201E" opacity="0.17"/>
+
+  <!-- Baijimo Flatbread Split Open & Overflowing with Juicy Braised Pork -->
+  <g transform="translate(200 208) rotate(-4) translate(-200 -208)">
+    <!-- Back Half of Baijimo Bun -->
+    <ellipse cx="200" cy="202" rx="112" ry="76" fill="#D9A85B" stroke="#23201E" stroke-width="5"/>
+
+    <!-- Overflowing Juicy Chopped Braised Pork Belly Filling -->
+    <path d="M92 182 C106 132, 166 116, 204 120 C248 124, 296 142, 308 182 C292 214, 112 214, 92 182 Z" fill="url(#rjm-pork)" stroke="#23201E" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Chopped Meat Chunks & Juicy Fat Bits -->
+    <g stroke="#23201E" stroke-width="2.5">
+      <ellipse cx="144" cy="162" rx="18" ry="11" fill="#A63E1E" transform="rotate(-14 144 162)"/>
+      <ellipse cx="186" cy="148" rx="20" ry="12" fill="#C25632" transform="rotate(8 186 148)"/>
+      <ellipse cx="234" cy="154" rx="19" ry="11" fill="#9E371A" transform="rotate(-10 234 154)"/>
+      <ellipse cx="268" cy="170" rx="16" ry="10" fill="#B84B28" transform="rotate(16 268 170)"/>
+      <ellipse cx="164" cy="176" rx="14" ry="8" fill="#F2D0B6"/>
+      <ellipse cx="216" cy="172" rx="14" ry="8" fill="#F2D0B6"/>
+    </g>
+    <!-- Green Pepper & Cilantro Bits in Filling -->
+    <g fill="#4BA64F" stroke="#23201E" stroke-width="2">
+      <rect x="130" y="168" width="12" height="9" rx="2" transform="rotate(-18 136 172)"/>
+      <rect x="196" y="156" width="13" height="9" rx="2" transform="rotate(14 202 160)"/>
+      <rect x="244" y="166" width="12" height="9" rx="2" transform="rotate(-12 250 170)"/>
+      <rect x="174" y="142" width="11" height="8" rx="2" transform="rotate(22 179 146)"/>
+    </g>
+    <!-- Glossy Braising Juice Dripping -->
+    <path d="M150 154 Q176 144 202 150" fill="none" stroke="#FFD6A8" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>
+    <path d="M224 152 Q246 148 262 158" fill="none" stroke="#FFE6C2" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Front Half of Golden Tiger-Stripe Baked Baijimo Flatbread -->
+    <path d="M88 192 C104 176, 296 176, 312 192 C316 254, 266 292, 200 292 C134 292, 84 254, 88 192 Z" fill="url(#rjm-bun)" stroke="#23201E" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Iconic Tiger-Stripe Golden Char Ring (Tiequan Hubeiju) -->
+    <ellipse cx="200" cy="236" rx="76" ry="34" fill="none" stroke="#A65E1E" stroke-width="7" stroke-dasharray="22 12" opacity="0.75"/>
+    <ellipse cx="200" cy="236" rx="44" ry="18" fill="#C9832B" opacity="0.4"/>
+    <path d="M122 204 Q166 192 214 196" fill="none" stroke="#FFFDF2" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Classic Xi'an Paper Wrapper Sleeve at Bottom -->
+    <path d="M114 242 L286 242 L268 322 C266 330 258 334 250 334 L150 334 C142 334 134 330 132 322 Z" fill="url(#rjm-paper)" stroke="#23201E" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M118 258 L282 258" stroke="#D94E3B" stroke-width="4"/>
+    <circle cx="200" cy="294" r="22" fill="#D94E3B" stroke="#23201E" stroke-width="3"/>
+    <circle cx="200" cy="294" r="15" fill="none" stroke="#FBF5E9" stroke-width="2"/>
+    <circle cx="200" cy="294" r="5" fill="#FBF5E9"/>
+  </g>
+</svg>

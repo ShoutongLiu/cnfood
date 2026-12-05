@@ -8,14 +8,18 @@ import { soundEngine } from '@/audio/synthAudio';
 import {
   drawChickenCube,
   drawDriedChili,
+  drawGuobaorouSlice,
+  drawHazelMushroom,
   drawPeanut,
   drawPorkBellySlice,
   drawScallionRing,
   drawScrambledEgg,
   drawScrewChili,
+  drawSweetPotatoChunk,
   drawTangyouBaba,
   drawTofuCube,
   drawTomato,
+  drawWideNoodles,
 } from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
@@ -31,7 +35,11 @@ type WokIngredientKind =
   | 'screw_chili'
   | 'black_bean'
   | 'tofu'
-  | 'tangyou_baba';
+  | 'tangyou_baba'
+  | 'ho_fun'
+  | 'guobaorou'
+  | 'sweet_potato'
+  | 'hazel_mushroom';
 
 interface WokPiece {
   x: number;
@@ -104,6 +112,18 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
   useEffect(() => {
     const items: WokPiece[] = [];
     const getKinds = (): WokIngredientKind[] => {
+      if (recipeId === 'beef_ho_fun') {
+        return ['ho_fun', 'pork_belly', 'ho_fun', 'scallion', 'pork_belly', 'ho_fun'];
+      }
+      if (recipeId === 'guobaorou') {
+        return ['guobaorou', 'guobaorou', 'scallion', 'guobaorou'];
+      }
+      if (recipeId === 'big_plate_chicken') {
+        return ['chicken', 'sweet_potato', 'screw_chili', 'dried_chili', 'chicken', 'sweet_potato'];
+      }
+      if (recipeId === 'chicken_mushroom_stew') {
+        return ['chicken', 'hazel_mushroom', 'chicken', 'hazel_mushroom', 'scallion'];
+      }
       if (recipeId === 'kung_pao_chicken') {
         return ['chicken', 'chicken', 'dried_chili', 'peanut', 'chicken', 'scallion'];
       }
@@ -477,6 +497,18 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
               break;
             case 'tangyou_baba':
               drawTangyouBaba(ctx, 0, 0, p.size, cookVisual);
+              break;
+            case 'ho_fun':
+              drawWideNoodles(ctx, 0, 0, p.size * 2.1, p.size * 1.15, 'ho_fun');
+              break;
+            case 'guobaorou':
+              drawGuobaorouSlice(ctx, 0, 0, p.size * 1.85, p.size * 1.1, cookVisual >= 0.45);
+              break;
+            case 'sweet_potato':
+              drawSweetPotatoChunk(ctx, 0, 0, p.size * 1.25, false);
+              break;
+            case 'hazel_mushroom':
+              drawHazelMushroom(ctx, 0, 0, p.size * 0.88);
               break;
             case 'tofu':
             default:

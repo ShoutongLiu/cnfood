@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="ksf-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="ksf-pot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B2E2A"/>
+      <stop offset="50%" stop-color="#5E4A44"/>
+      <stop offset="100%" stop-color="#29201D"/>
+    </linearGradient>
+    <radialGradient id="ksf-soup" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FF5938"/>
+      <stop offset="65%" stop-color="#D93223"/>
+      <stop offset="100%" stop-color="#991B12"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#ksf-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#D94E3B" opacity="0.11"/>
+
+  <!-- Bubbling Hot Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M148 110 Q134 86 150 66 Q162 50 148 36"/>
+    <path d="M202 98 Q218 74 202 54 Q188 38 204 24"/>
+    <path d="M254 112 Q268 88 252 68 Q240 54 254 40"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="322" rx="122" ry="18" fill="#23201E" opacity="0.18"/>
+
+  <!-- Guizhou Earthen Hotpot with Side Ears -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M62 214 C46 214 46 244 68 244" fill="none" stroke="#3B2E2A" stroke-width="10"/>
+    <path d="M338 214 C354 214 354 244 332 244" fill="none" stroke="#3B2E2A" stroke-width="10"/>
+    <path d="M74 206 C76 292, 128 314, 200 314 C272 314, 324 292, 326 206 Z" fill="url(#ksf-pot)"/>
+    <ellipse cx="200" cy="206" rx="126" ry="62" fill="#6E564E"/>
+    <!-- Vibrant Red Fermented Tomato Sour Soup -->
+    <ellipse cx="200" cy="208" rx="114" ry="54" fill="url(#ksf-soup)"/>
+  </g>
+
+  <!-- Bubbling Soup Ripples -->
+  <g fill="none" stroke="#FF9B7A" stroke-width="2.5" opacity="0.7">
+    <circle cx="130" cy="228" r="7"/>
+    <circle cx="272" cy="222" r="8"/>
+    <circle cx="194" cy="246" r="6"/>
+  </g>
+
+  <!-- Tender Snow-White Fish Fillets Simmering in Sour Soup -->
+  <g fill="#FFFBF2" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M126 202 C142 178, 194 176, 204 198 C196 218, 140 220, 126 202 Z"/>
+    <path d="M196 196 C214 176, 268 180, 274 202 C264 222, 210 220, 196 196 Z"/>
+    <path d="M154 228 C174 210, 232 212, 240 234 C228 250, 168 250, 154 228 Z"/>
+  </g>
+  <!-- Delicate Fish Flake Lines -->
+  <g fill="none" stroke="#E0CFC0" stroke-width="2" stroke-linecap="round">
+    <path d="M148 194 Q164 198 178 194"/>
+    <path d="M218 194 Q236 198 252 194"/>
+    <path d="M178 228 Q198 232 218 228"/>
+  </g>
+
+  <!-- Red Fermented Tomato Wedges & Whole Red Chilies -->
+  <path d="M114 218 Q128 206 144 216" fill="none" stroke="#B81D14" stroke-width="6" stroke-linecap="round"/>
+  <path d="M242 224 Q262 214 280 224" fill="none" stroke="#B81D14" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Litsea Cubeba (Mujiangzi) Little Green Berries & Scallions -->
+  <g fill="#52B856" stroke="#23201E" stroke-width="1.8">
+    <circle cx="176" cy="208" r="4.5"/>
+    <circle cx="186" cy="204" r="4.5"/>
+    <circle cx="230" cy="212" r="4.5"/>
+    <circle cx="240" cy="206" r="4.5"/>
+    <rect x="150" y="188" width="14" height="5.5" rx="2.5" transform="rotate(-16 157 190)"/>
+    <rect x="212" y="232" width="14" height="5.5" rx="2.5" transform="rotate(14 219 234)"/>
+    <rect x="174" y="238" width="13" height="5.5" rx="2.5" transform="rotate(-10 180 240)"/>
+  </g>
+</svg>

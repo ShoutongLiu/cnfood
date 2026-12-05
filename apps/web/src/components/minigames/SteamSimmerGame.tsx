@@ -6,12 +6,22 @@ import { Flame, Timer } from 'lucide-react';
 import { MODIFIER_META, evaluateCookTiming, t, type LocalizedText } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
+  drawCharSiuSlice,
+  drawChickenCube,
+  drawDongpoPork,
   drawFishHead,
+  drawGuobaorouSlice,
   drawHawthorn,
+  drawLotusRootSlice,
+  drawMandarinFish,
   drawNoodleBundle,
+  drawPleatedDumpling,
   drawRiceCakeBar,
   drawRoastDuck,
+  drawRosePastry,
   drawStinkyTofu,
+  drawSweetPotatoChunk,
+  drawWideNoodles,
 } from './ingredientArt';
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
@@ -28,7 +38,7 @@ const STEAM_STEP_LABELS: Record<
   high_steam: { zh: '猛火清蒸', en: 'High-Heat Steaming' },
 };
 
-export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigameProps<'steam'>) {
+export function SteamSimmerGame({ step, lang, recipeId, modifier, onComplete }: MinigameProps<'steam'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
@@ -194,7 +204,23 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          drawFishHead(ctx, cx, potY - 16 + bob * 0.4, 78, 38, true, 3);
+          if (recipeId === 'har_gow') {
+            drawPleatedDumpling(ctx, cx - 26, potY - 14 + bob * 0.4, 15, 'har_gow');
+            drawPleatedDumpling(ctx, cx, potY - 18 + bob * 0.4, 15, 'har_gow');
+            drawPleatedDumpling(ctx, cx + 26, potY - 14 + bob * 0.4, 15, 'har_gow');
+          } else if (recipeId === 'crab_xiaolongbao') {
+            drawPleatedDumpling(ctx, cx - 26, potY - 14 + bob * 0.4, 15, 'xiaolongbao');
+            drawPleatedDumpling(ctx, cx, potY - 18 + bob * 0.4, 15, 'xiaolongbao');
+            drawPleatedDumpling(ctx, cx + 26, potY - 14 + bob * 0.4, 15, 'xiaolongbao');
+          } else if (recipeId === 'rice_noodle_roll') {
+            drawWideNoodles(ctx, cx, potY - 15 + bob * 0.4, 76, 32, 'rice_roll');
+          } else if (recipeId === 'steam_pot_chicken') {
+            drawChickenCube(ctx, cx - 20, potY - 15 + bob * 0.4, 20);
+            drawChickenCube(ctx, cx + 4, potY - 18 + bob * 0.4, 20);
+            drawChickenCube(ctx, cx + 24, potY - 14 + bob * 0.4, 18);
+          } else {
+            drawFishHead(ctx, cx, potY - 16 + bob * 0.4, 78, 38, true, 3);
+          }
 
           // Steam intensifies as time climbs
           const steamCount = isOverdone ? 6 : isAromatic ? 5 : 3;
@@ -223,7 +249,17 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           ctx.fillStyle = isOverdone ? '#2D0F0A' : '#4A1F16';
           ctx.fill();
 
-          drawRoastDuck(ctx, cx, potY - 6 + bob * 0.45, 62, 34, false);
+          if (recipeId === 'char_siu_claypot') {
+            drawCharSiuSlice(ctx, cx - 16, potY - 8 + bob * 0.45, 36, 18);
+            drawCharSiuSlice(ctx, cx + 16, potY - 4 + bob * 0.45, 36, 18);
+          } else if (recipeId === 'rose_flower_cake') {
+            const baked = isAromatic || isOverdone;
+            drawRosePastry(ctx, cx - 22, potY - 6 + bob * 0.4, 14, baked);
+            drawRosePastry(ctx, cx, potY - 10 + bob * 0.4, 15, baked);
+            drawRosePastry(ctx, cx + 22, potY - 6 + bob * 0.4, 14, baked);
+          } else {
+            drawRoastDuck(ctx, cx, potY - 6 + bob * 0.45, 62, 34, false);
+          }
 
           // Skin browning overlay: pale raw -> glossy jujube-red -> dark char
           ctx.save();
@@ -272,27 +308,66 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           ctx.stroke();
 
           if (step.mode === 'boil_noodles') {
-            drawNoodleBundle(ctx, cx, potY - 12 + bob * 0.55, 22);
+            if (recipeId === 'biangbiang_noodles') {
+              drawWideNoodles(ctx, cx, potY - 12 + bob * 0.55, 66, 26, 'belt');
+            } else {
+              drawNoodleBundle(ctx, cx, potY - 12 + bob * 0.55, 22);
+            }
           } else if (step.mode === 'pan_sear') {
             const golden = doneness >= 0.65;
-            drawRiceCakeBar(ctx, cx - 24, potY - 11 + bob * 0.25, 24, 12, golden);
-            drawRiceCakeBar(ctx, cx, potY - 13 - bob * 0.25, 24, 12, golden);
-            drawRiceCakeBar(ctx, cx + 24, potY - 10 + bob * 0.25, 24, 12, golden);
+            if (recipeId === 'grilled_cold_noodles') {
+              drawWideNoodles(ctx, cx, potY - 12 + bob * 0.25, 70, 26, 'cold_noodle');
+            } else if (recipeId === 'roujiamo') {
+              drawRosePastry(ctx, cx - 22, potY - 11 + bob * 0.25, 13, golden);
+              drawRosePastry(ctx, cx + 2, potY - 13 - bob * 0.25, 13, golden);
+              drawRosePastry(ctx, cx + 24, potY - 10 + bob * 0.25, 13, golden);
+            } else {
+              drawRiceCakeBar(ctx, cx - 24, potY - 11 + bob * 0.25, 24, 12, golden);
+              drawRiceCakeBar(ctx, cx, potY - 13 - bob * 0.25, 24, 12, golden);
+              drawRiceCakeBar(ctx, cx + 24, potY - 10 + bob * 0.25, 24, 12, golden);
+            }
           } else if (step.mode === 'deep_fry') {
-            drawStinkyTofu(ctx, cx - 24, potY - 11 + bob * 0.35, 18, false, false);
-            drawStinkyTofu(ctx, cx, potY - 13 - bob * 0.35, 18, false, false);
-            drawStinkyTofu(ctx, cx + 24, potY - 10 + bob * 0.35, 18, false, false);
+            if (recipeId === 'squirrel_mandarin_fish') {
+              drawMandarinFish(ctx, cx, potY - 12 + bob * 0.35, 76, 30, 'squirrel', 4);
+            } else if (recipeId === 'guobaorou') {
+              drawGuobaorouSlice(ctx, cx - 22, potY - 11 + bob * 0.35, 26, 15, isAromatic);
+              drawGuobaorouSlice(ctx, cx + 2, potY - 14 - bob * 0.35, 26, 15, isAromatic);
+              drawGuobaorouSlice(ctx, cx + 24, potY - 10 + bob * 0.35, 26, 15, isAromatic);
+            } else if (recipeId === 'candied_sweet_potato') {
+              drawSweetPotatoChunk(ctx, cx - 22, potY - 11 + bob * 0.35, 19, false);
+              drawSweetPotatoChunk(ctx, cx, potY - 14 - bob * 0.35, 20, false);
+              drawSweetPotatoChunk(ctx, cx + 22, potY - 10 + bob * 0.35, 19, false);
+            } else {
+              drawStinkyTofu(ctx, cx - 24, potY - 11 + bob * 0.35, 18, false, false);
+              drawStinkyTofu(ctx, cx, potY - 13 - bob * 0.35, 18, false, false);
+              drawStinkyTofu(ctx, cx + 24, potY - 10 + bob * 0.35, 18, false, false);
+            }
           } else if (step.mode === 'syrup_simmer') {
-            ctx.beginPath();
-            ctx.moveTo(cx - 34, potY - 22 + bob * 0.4);
-            ctx.lineTo(cx + 34, potY - 14 + bob * 0.4);
-            ctx.strokeStyle = '#D6A45A';
-            ctx.lineWidth = 3.5;
-            ctx.lineCap = 'round';
-            ctx.stroke();
-            drawHawthorn(ctx, cx - 15, potY - 20 + bob * 0.4, 8.5, isAromatic || isOverdone);
-            drawHawthorn(ctx, cx + 4, potY - 17.5 + bob * 0.4, 8.5, isAromatic || isOverdone);
-            drawHawthorn(ctx, cx + 21, potY - 15.5 + bob * 0.4, 8.5, isAromatic || isOverdone);
+            if (recipeId === 'dongpo_pork') {
+              drawDongpoPork(ctx, cx - 20, potY - 12 + bob * 0.35, 24, true);
+              drawDongpoPork(ctx, cx + 18, potY - 11 - bob * 0.35, 24, true);
+            } else if (recipeId === 'osmanthus_lotus_root') {
+              drawLotusRootSlice(ctx, cx - 22, potY - 12 + bob * 0.35, 14, true, true);
+              drawLotusRootSlice(ctx, cx + 2, potY - 14 - bob * 0.35, 14, true, true);
+              drawLotusRootSlice(ctx, cx + 24, potY - 11 + bob * 0.35, 14, true, true);
+            } else if (recipeId === 'kaili_sour_soup_fish') {
+              drawMandarinFish(ctx, cx, potY - 12 + bob * 0.35, 74, 28, 'sour_soup', 3);
+            } else if (recipeId === 'candied_sweet_potato') {
+              drawSweetPotatoChunk(ctx, cx - 22, potY - 12 + bob * 0.35, 19, isAromatic || isOverdone);
+              drawSweetPotatoChunk(ctx, cx + 2, potY - 14 - bob * 0.35, 20, isAromatic || isOverdone);
+              drawSweetPotatoChunk(ctx, cx + 24, potY - 11 + bob * 0.35, 19, isAromatic || isOverdone);
+            } else {
+              ctx.beginPath();
+              ctx.moveTo(cx - 34, potY - 22 + bob * 0.4);
+              ctx.lineTo(cx + 34, potY - 14 + bob * 0.4);
+              ctx.strokeStyle = '#D6A45A';
+              ctx.lineWidth = 3.5;
+              ctx.lineCap = 'round';
+              ctx.stroke();
+              drawHawthorn(ctx, cx - 15, potY - 20 + bob * 0.4, 8.5, isAromatic || isOverdone);
+              drawHawthorn(ctx, cx + 4, potY - 17.5 + bob * 0.4, 8.5, isAromatic || isOverdone);
+              drawHawthorn(ctx, cx + 21, potY - 15.5 + bob * 0.4, 8.5, isAromatic || isOverdone);
+            }
           }
 
           if (isOverdone) {
@@ -328,7 +403,7 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [maxIdealSec, minIdealSec, size, step.mode]);
+  }, [maxIdealSec, minIdealSec, recipeId, size, step.mode]);
 
   useEffect(() => {
     return () => {

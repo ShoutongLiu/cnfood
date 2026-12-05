@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="ct-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE6A3"/>
+      <stop offset="45%" stop-color="#F8C46B"/>
+      <stop offset="100%" stop-color="#FBF5E9"/>
+    </linearGradient>
+    <radialGradient id="ct-sun" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFBE8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#F7C86A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#E8A838" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ct-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4E2C1"/>
+      <stop offset="100%" stop-color="#D9BC8C"/>
+    </linearGradient>
+    <linearGradient id="ct-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B3A26"/>
+      <stop offset="100%" stop-color="#3E1E12"/>
+    </linearGradient>
+    <linearGradient id="ct-steamer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C49354"/>
+      <stop offset="50%" stop-color="#E8BE7B"/>
+      <stop offset="100%" stop-color="#B07D3E"/>
+    </linearGradient>
+    <linearGradient id="ct-pillar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E6CFA8"/>
+      <stop offset="50%" stop-color="#FBF5E9"/>
+      <stop offset="100%" stop-color="#C9AC7C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Golden Morning Sky -->
+  <rect width="640" height="360" fill="url(#ct-sky)"/>
+  <circle cx="320" cy="145" r="140" fill="url(#ct-sun)"/>
+  <circle cx="320" cy="145" r="46" fill="#FFFDF2" opacity="0.88"/>
+
+  <!-- Guochao Morning Clouds -->
+  <g fill="#FFF7E2" opacity="0.7" stroke="#E8A838" stroke-width="1.5" stroke-linecap="round">
+    <path d="M90 88 C102 74, 128 74, 140 86 C154 80, 174 86, 178 96 C158 100, 106 100, 90 88 Z"/>
+    <path d="M448 76 C462 62, 488 62, 502 74 C518 68, 540 74, 544 86 C524 90, 468 90, 448 76 Z"/>
+  </g>
+
+  <!-- Distant Xiguan Qilou (Arcade) Street Silhouette -->
+  <g stroke="#23201E" stroke-width="2" stroke-linejoin="round">
+    <!-- Left Arcade Building -->
+    <rect x="65" y="156" width="140" height="170" fill="#E9CFA2"/>
+    <path d="M60 156 Q135 128 210 156 Z" fill="#D94E3B"/>
+    <circle cx="135" cy="144" r="7" fill="#E8A838"/>
+    <!-- Arcade Arches -->
+    <path d="M84 326 L84 246 A20 20 0 0 1 124 246 L124 326 Z" fill="#4A2E20" opacity="0.75"/>
+    <path d="M144 326 L144 246 A20 20 0 0 1 184 246 L184 326 Z" fill="#4A2E20" opacity="0.75"/>
+    <!-- Upper Windows -->
+    <rect x="86" y="176" width="34" height="44" rx="2" fill="#2E7D73"/>
+    <rect x="148" y="176" width="34" height="44" rx="2" fill="#2E7D73"/>
+
+    <!-- Right Arcade Building -->
+    <rect x="435" y="150" width="140" height="176" fill="#E9CFA2"/>
+    <path d="M430 150 Q505 122 580 150 Z" fill="#2E7D73"/>
+    <circle cx="505" cy="138" r="7" fill="#E8A838"/>
+    <path d="M454 326 L454 246 A20 20 0 0 1 494 246 L494 326 Z" fill="#4A2E20" opacity="0.75"/>
+    <path d="M514 326 L514 246 A20 20 0 0 1 554 246 L554 326 Z" fill="#4A2E20" opacity="0.75"/>
+    <rect x="456" y="172" width="34" height="44" rx="2" fill="#D94E3B"/>
+    <rect x="518" y="172" width="34" height="44" rx="2" fill="#D94E3B"/>
+  </g>
+
+  <!-- Hanging Cantonese Signboard in Street -->
+  <g stroke="#23201E" stroke-width="2">
+    <rect x="242" y="172" width="28" height="72" rx="4" fill="#D94E3B"/>
+    <rect x="247" y="178" width="18" height="60" rx="2" fill="none" stroke="#E8A838" stroke-width="1.5"/>
+    <circle cx="256" cy="196" r="5" fill="#E8A838" stroke="none"/>
+    <circle cx="256" cy="218" r="5" fill="#E8A838" stroke="none"/>
+    <rect x="374" y="182" width="26" height="64" rx="4" fill="#2E7D73"/>
+    <rect x="379" y="188" width="16" height="52" rx="2" fill="none" stroke="#FBF5E9" stroke-width="1.5"/>
+  </g>
+
+  <!-- Foreground Teahouse Window Frame & Stained Manchurian Glass (Manzhou Window) -->
+  <!-- Left Stained Glass Shutter -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <rect x="0" y="0" width="96" height="360" fill="url(#ct-wood)"/>
+    <!-- Colored Glass Panes (Red, Gold, Teal, Blue) -->
+    <rect x="14" y="24" width="32" height="52" fill="#D94E3B" opacity="0.9"/>
+    <rect x="50" y="24" width="32" height="52" fill="#E8A838" opacity="0.9"/>
+    <rect x="14" y="82" width="32" height="56" fill="#2E7D73" opacity="0.9"/>
+    <rect x="50" y="82" width="32" height="56" fill="#2B5B84" opacity="0.9"/>
+    <rect x="14" y="144" width="68" height="58" fill="#E8A838" opacity="0.88"/>
+    <polygon points="48,150 74,173 48,196 22,173" fill="#D94E3B"/>
+    <rect x="14" y="208" width="32" height="54" fill="#2B5B84" opacity="0.9"/>
+    <rect x="50" y="208" width="32" height="54" fill="#2E7D73" opacity="0.9"/>
+    <rect x="14" y="268" width="68" height="68" fill="#522B1B"/>
+  </g>
+
+  <!-- Right Stained Glass Shutter -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <rect x="544" y="0" width="96" height="360" fill="url(#ct-wood)"/>
+    <rect x="558" y="24" width="32" height="52" fill="#E8A838" opacity="0.9"/>
+    <rect x="594" y="24" width="32" height="52" fill="#D94E3B" opacity="0.9"/>
+    <rect x="558" y="82" width="32" height="56" fill="#2B5B84" opacity="0.9"/>
+    <rect x="594" y="82" width="32" height="56" fill="#2E7D73" opacity="0.9"/>
+    <rect x="558" y="144" width="68" height="58" fill="#2E7D73" opacity="0.88"/>
+    <polygon points="592,150 618,173 592,196 566,173" fill="#E8A838"/>
+    <rect x="558" y="208" width="32" height="54" fill="#D94E3B" opacity="0.9"/>
+    <rect x="594" y="208" width="32" height="54" fill="#2B5B84" opacity="0.9"/>
+    <rect x="558" y="268" width="68" height="68" fill="#522B1B"/>
+  </g>
+
+  <!-- Top Transom Stained Glass Arch -->
+  <g stroke="#23201E" stroke-width="3">
+    <rect x="96" y="0" width="448" height="44" fill="url(#ct-wood)"/>
+    <rect x="112" y="10" width="54" height="24" fill="#D94E3B"/>
+    <rect x="172" y="10" width="54" height="24" fill="#E8A838"/>
+    <rect x="232" y="10" width="54" height="24" fill="#2E7D73"/>
+    <rect x="292" y="10" width="56" height="24" fill="#2B5B84"/>
+    <rect x="354" y="10" width="54" height="24" fill="#2E7D73"/>
+    <rect x="414" y="10" width="54" height="24" fill="#E8A838"/>
+    <rect x="474" y="10" width="54" height="24" fill="#D94E3B"/>
+  </g>
+
+  <!-- Hanging Bamboo Birdcage (Morning Yum Cha Classic) -->
+  <g stroke="#23201E" stroke-width="2.2" stroke-linecap="round">
+    <line x1="176" y1="44" x2="176" y2="82"/>
+    <path d="M170 84 Q176 74 182 84" fill="none"/>
+    <path d="M144 128 C144 92, 208 92, 208 128 L208 176 L144 176 Z" fill="#FBF5E9" fill-opacity="0.35"/>
+    <line x1="156" y1="102" x2="156" y2="176"/>
+    <line x1="168" y1="96" x2="168" y2="176"/>
+    <line x1="184" y1="96" x2="184" y2="176"/>
+    <line x1="196" y1="102" x2="196" y2="176"/>
+    <line x1="144" y1="138" x2="208" y2="138"/>
+    <!-- Little Songbird Silhouette Inside -->
+    <path d="M168 150 Q176 140 186 148 Q192 152 184 158 Q174 162 164 156 Z" fill="#E8A838"/>
+    <rect x="140" y="174" width="72" height="10" rx="3" fill="#B87A3D"/>
+    <path d="M176 184 L176 204 M172 188 L170 202 M180 188 L182 202" stroke="#D94E3B" stroke-width="2"/>
+  </g>
+
+  <!-- Foreground Wooden Window Sill & Stacked Bamboo Steamers -->
+  <rect x="96" y="316" width="448" height="44" fill="url(#ct-wood)" stroke="#23201E" stroke-width="3"/>
+  <rect x="96" y="316" width="448" height="10" fill="#8C5238" stroke="#23201E" stroke-width="2.5"/>
+
+  <!-- Stacked Dim Sum Steamers on Right Sill -->
+  <g stroke="#23201E" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="424" y="290" width="84" height="26" rx="4" fill="url(#ct-steamer)"/>
+    <line x1="424" y1="302" x2="508" y2="302" stroke-width="1.5"/>
+    <rect x="426" y="264" width="80" height="26" rx="4" fill="url(#ct-steamer)"/>
+    <line x1="426" y1="276" x2="506" y2="276" stroke-width="1.5"/>
+    <path d="M424 264 Q466 244 508 264 Z" fill="#D9A862"/>
+    <rect x="458" y="246" width="16" height="6" rx="3" fill="#9E6A2E"/>
+  </g>
+  <!-- Rising Morning Tea Steam -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72">
+    <path d="M450 242 Q442 224 454 208 Q462 196 452 184"/>
+    <path d="M480 244 Q490 228 478 212 Q470 200 480 188"/>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bbn-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="bbn-bowl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B442A"/>
+      <stop offset="50%" stop-color="#9E6A44"/>
+      <stop offset="100%" stop-color="#52311C"/>
+    </linearGradient>
+    <linearGradient id="bbn-belt" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBF2D8"/>
+      <stop offset="55%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#E8D6B2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#bbn-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#D94E3B" opacity="0.1"/>
+
+  <!-- Sizzling Hot Oil Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M148 110 Q134 86 150 66 Q162 50 148 36"/>
+    <path d="M202 98 Q218 74 202 54 Q188 38 204 24"/>
+    <path d="M254 112 Q268 88 252 68 Q240 54 254 40"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="322" rx="124" ry="20" fill="#23201E" opacity="0.18"/>
+
+  <!-- Wide Rustic Shaanxi "Laowan" Earthen Bowl -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M144 308 L256 308 L246 322 L154 322 Z" fill="#4A2B18"/>
+    <path d="M68 204 C70 288, 124 312, 200 312 C276 312, 330 288, 332 204 Z" fill="url(#bbn-bowl)"/>
+    <ellipse cx="200" cy="204" rx="132" ry="64" fill="#F2E4CC"/>
+    <ellipse cx="200" cy="206" rx="120" ry="56" fill="#C94B26" opacity="0.24"/>
+  </g>
+
+  <!-- Broad Belt-Like Biangbiang Wheat Noodles -->
+  <g stroke="#23201E" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M92 214 Q142 174 202 202 Q252 226 306 196 L300 220 Q250 248 196 226 Q142 200 98 234 Z" fill="url(#bbn-belt)"/>
+    <path d="M104 236 Q158 208 214 234 Q258 252 296 230 L288 250 Q248 268 206 254 Q156 230 116 252 Z" fill="url(#bbn-belt)"/>
+    <path d="M114 186 Q168 158 228 182 Q264 196 292 184 L284 202 Q252 212 218 198 Q166 178 122 202 Z" fill="url(#bbn-belt)"/>
+  </g>
+
+  <!-- Fresh Green Bok Choy Leaves Tucked on Left -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <path d="M102 192 Q118 160 152 174 Q144 198 116 206 Z" fill="#4BA64F"/>
+    <path d="M128 176 Q142 188 134 200" fill="none" stroke="#E0F5D0" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Vibrant Red Chili Flake Mound & Sizzling Oil Pool in Center -->
+  <g>
+    <ellipse cx="202" cy="204" rx="48" ry="26" fill="#D93223" opacity="0.92" stroke="#23201E" stroke-width="3"/>
+    <!-- Coarse Chili Flakes Texture -->
+    <g fill="#FF6B4A">
+      <circle cx="182" cy="196" r="4"/>
+      <circle cx="212" cy="192" r="4.5"/>
+      <circle cx="196" cy="212" r="4"/>
+      <circle cx="224" cy="208" r="3.5"/>
+      <circle cx="174" cy="208" r="3.5"/>
+    </g>
+    <!-- Minced Garlic & Golden Sizzling Oil Shine -->
+    <ellipse cx="202" cy="200" rx="16" ry="9" fill="#FFF2CC" stroke="#23201E" stroke-width="2"/>
+    <path d="M170 190 Q198 176 232 190" fill="none" stroke="#FFE09E" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Chopped Green Scallions & Chili Oil Droplets -->
+  <g fill="#419B4A" stroke="#23201E" stroke-width="1.8">
+    <rect x="174" y="182" width="12" height="6" rx="3" transform="rotate(-16 180 185)"/>
+    <rect x="218" y="184" width="13" height="6" rx="3" transform="rotate(18 224 187)"/>
+    <rect x="188" y="218" width="13" height="6" rx="3" transform="rotate(-10 194 221)"/>
+    <rect x="234" y="214" width="12" height="6" rx="3" transform="rotate(24 240 217)"/>
+  </g>
+  <g fill="#E63928">
+    <circle cx="136" cy="222" r="5"/>
+    <circle cx="268" cy="220" r="6"/>
+    <circle cx="164" cy="244" r="4.5"/>
+    <circle cx="238" cy="246" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="spc-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="spc-clay" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5C2E2E"/>
+      <stop offset="50%" stop-color="#8F4A44"/>
+      <stop offset="100%" stop-color="#452020"/>
+    </linearGradient>
+    <radialGradient id="spc-broth" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="70%" stop-color="#E8BC52"/>
+      <stop offset="100%" stop-color="#C48F28"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#spc-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.12"/>
+
+  <!-- Rising Steam Wisps Specifically Pouring From Center Chimney -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity="0.85">
+    <path d="M200 132 Q186 106 202 82 Q216 62 198 38"/>
+    <path d="M188 138 Q166 112 178 88 Q188 70 174 52"/>
+    <path d="M214 138 Q236 114 224 90 Q214 72 228 54"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="322" rx="118" ry="18" fill="#23201E" opacity="0.18"/>
+
+  <!-- Iconic Jianshui Purple-Clay Yunnan Steam Pot (Qiguo) -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <!-- Side Loop Handles -->
+    <path d="M74 220 C52 220 52 256 78 256" fill="none" stroke="#6E3834" stroke-width="10"/>
+    <path d="M326 220 C348 220 348 256 322 256" fill="none" stroke="#6E3834" stroke-width="10"/>
+    <!-- Rounded Purple-Clay Pot Body -->
+    <path d="M76 210 C72 288, 122 316, 200 316 C278 316, 328 288, 324 210 Z" fill="url(#spc-clay)"/>
+    <!-- Carved Gold-Inlaid Decorative Band -->
+    <path d="M88 262 Q144 282 200 282 Q256 282 312 262" fill="none" stroke="#E8C27A" stroke-width="3" stroke-dasharray="10 6" opacity="0.7"/>
+    <!-- Rim & Clear Golden Chicken Broth -->
+    <ellipse cx="200" cy="210" rx="124" ry="58" fill="#7D403A"/>
+    <ellipse cx="200" cy="212" rx="110" ry="50" fill="url(#spc-broth)"/>
+  </g>
+
+  <!-- Tender Steamed Chicken Pieces Floating Around Chimney -->
+  <g fill="#F2D49B" stroke="#23201E" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M116 212 C124 190, 162 190, 168 210 C162 226, 124 228, 116 212 Z"/>
+    <path d="M232 208 C242 188, 280 190, 284 210 C276 226, 240 226, 232 208 Z"/>
+    <path d="M138 238 C150 222, 186 224, 190 242 C182 254, 146 254, 138 238 Z"/>
+    <path d="M214 236 C226 220, 262 222, 266 240 C258 252, 222 252, 214 236 Z"/>
+  </g>
+
+  <!-- Iconic Center Purple-Clay Steam Chimney Spout -->
+  <g stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <path d="M178 214 L184 156 L216 156 L222 214 C214 224 186 224 178 214 Z" fill="url(#spc-clay)"/>
+    <ellipse cx="200" cy="156" rx="16" ry="7" fill="#3A1A1A"/>
+  </g>
+
+  <!-- Red Goji Berries, Ginger Slices & Green Scallions -->
+  <g fill="#E63928" stroke="#23201E" stroke-width="1.5">
+    <ellipse cx="152" cy="196" rx="6" ry="3.5" transform="rotate(-18 152 196)"/>
+    <ellipse cx="248" cy="196" rx="6" ry="3.5" transform="rotate(20 248 196)"/>
+    <ellipse cx="176" cy="244" rx="6" ry="3.5" transform="rotate(10 176 244)"/>
+    <ellipse cx="230" cy="242" rx="6" ry="3.5" transform="rotate(-14 230 242)"/>
+  </g>
+  <g fill="#F8E29E" stroke="#23201E" stroke-width="2">
+    <ellipse cx="128" cy="228" rx="10" ry="6" transform="rotate(-15 128 228)"/>
+    <ellipse cx="272" cy="226" rx="10" ry="6" transform="rotate(18 272 226)"/>
+  </g>
+  <g fill="#419B4A" stroke="#23201E" stroke-width="1.5">
+    <circle cx="164" cy="220" r="4"/>
+    <circle cx="236" cy="222" r="4"/>
+    <circle cx="202" cy="246" r="4"/>
+  </g>
+</svg>

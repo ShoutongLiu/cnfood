@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="rnr-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="rnr-roll" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F7F2E8"/>
+      <stop offset="100%" stop-color="#E6DCCB"/>
+    </linearGradient>
+    <linearGradient id="rnr-soy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E4A16"/>
+      <stop offset="100%" stop-color="#522008"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#rnr-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#2E7D73" opacity="0.1"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M154 128 Q142 104 158 84 Q170 68 156 54"/>
+    <path d="M204 118 Q218 94 202 74 Q188 58 204 42"/>
+    <path d="M254 130 Q266 108 252 88 Q240 72 254 58"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="312" rx="134" ry="22" fill="#23201E" opacity="0.16"/>
+
+  <!-- Oval Cantonese Porcelain Plate with Blue-Teal Rim -->
+  <ellipse cx="200" cy="238" rx="146" ry="76" fill="#FFFFFF" stroke="#23201E" stroke-width="5"/>
+  <ellipse cx="200" cy="238" rx="134" ry="66" fill="none" stroke="#2E7D73" stroke-width="3.5"/>
+  <ellipse cx="200" cy="238" rx="124" ry="58" fill="#F9F6EE"/>
+
+  <!-- Amber Sweet Soy Sauce Pool -->
+  <ellipse cx="200" cy="244" rx="110" ry="48" fill="url(#rnr-soy)" opacity="0.88"/>
+  <path d="M126 248 Q166 266 218 264" fill="none" stroke="#E8A838" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- 3 Silky White Rolled Cantonese Rice Noodle Sheets (Changfen) -->
+  <!-- Back Roll -->
+  <g transform="translate(198 196) rotate(-5)">
+    <rect x="-82" y="-18" width="164" height="36" rx="18" fill="url(#rnr-roll)" stroke="#23201E" stroke-width="4"/>
+    <ellipse cx="-78" cy="0" rx="10" ry="16" fill="#F0E6D6" stroke="#23201E" stroke-width="3"/>
+    <!-- Rosy Shrimp Peeking Out -->
+    <circle cx="-78" cy="1" r="7" fill="#F07259" stroke="#23201E" stroke-width="2"/>
+    <!-- Translucent Shrimp Hint Inside -->
+    <ellipse cx="-24" cy="0" rx="18" ry="8" fill="#F2856D" opacity="0.45"/>
+    <ellipse cx="32" cy="0" rx="18" ry="8" fill="#F2856D" opacity="0.45"/>
+    <!-- Silky Gloss Highlight -->
+    <path d="M-56 -8 L58 -8" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <!-- Middle Roll -->
+  <g transform="translate(202 228) rotate(-5)">
+    <rect x="-88" y="-19" width="176" height="38" rx="19" fill="url(#rnr-roll)" stroke="#23201E" stroke-width="4"/>
+    <ellipse cx="-84" cy="0" rx="10" ry="17" fill="#F0E6D6" stroke="#23201E" stroke-width="3"/>
+    <circle cx="-84" cy="1" r="7.5" fill="#F07259" stroke="#23201E" stroke-width="2"/>
+    <ellipse cx="-30" cy="0" rx="19" ry="8" fill="#F2856D" opacity="0.48"/>
+    <ellipse cx="28" cy="0" rx="19" ry="8" fill="#F2856D" opacity="0.48"/>
+    <path d="M-60 -8 L64 -8" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.92"/>
+  </g>
+
+  <!-- Front Roll -->
+  <g transform="translate(204 260) rotate(-5)">
+    <rect x="-82" y="-18" width="164" height="36" rx="18" fill="url(#rnr-roll)" stroke="#23201E" stroke-width="4"/>
+    <ellipse cx="-78" cy="0" rx="10" ry="16" fill="#F0E6D6" stroke="#23201E" stroke-width="3"/>
+    <circle cx="-78" cy="1" r="7" fill="#F07259" stroke="#23201E" stroke-width="2"/>
+    <ellipse cx="-22" cy="0" rx="18" ry="8" fill="#F2856D" opacity="0.48"/>
+    <ellipse cx="34" cy="0" rx="18" ry="8" fill="#F2856D" opacity="0.48"/>
+    <path d="M-54 -8 L56 -8" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <!-- Drizzle of Sweet Soy Glaze Across Rolls -->
+  <g fill="none" stroke="#6E2E0C" stroke-width="4.5" stroke-linecap="round" opacity="0.72">
+    <path d="M158 184 Q170 218 164 268"/>
+    <path d="M222 180 Q234 218 228 264"/>
+  </g>
+
+  <!-- Chopped Green Scallions & White Sesame -->
+  <g fill="#419B4A" stroke="#23201E" stroke-width="1.8">
+    <rect x="162" y="196" width="12" height="6" rx="3" transform="rotate(-18 168 199)"/>
+    <rect x="218" y="216" width="13" height="6" rx="3" transform="rotate(14 224 219)"/>
+    <rect x="184" y="232" width="12" height="6" rx="3" transform="rotate(-10 190 235)"/>
+    <rect x="242" y="246" width="12" height="6" rx="3" transform="rotate(22 248 249)"/>
+    <rect x="154" y="256" width="11" height="6" rx="3" transform="rotate(-15 159 259)"/>
+  </g>
+  <g fill="#FFFDF5" stroke="#23201E" stroke-width="1">
+    <ellipse cx="196" cy="196" rx="3" ry="1.6" transform="rotate(15 196 196)"/>
+    <ellipse cx="174" cy="222" rx="3" ry="1.6" transform="rotate(-20 174 222)"/>
+    <ellipse cx="236" cy="230" rx="3" ry="1.6" transform="rotate(10 236 230)"/>
+    <ellipse cx="206" cy="256" rx="3" ry="1.6" transform="rotate(-15 206 256)"/>
+  </g>
+</svg>

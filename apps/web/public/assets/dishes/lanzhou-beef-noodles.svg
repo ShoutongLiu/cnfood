@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="lbn-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="lbn-bowl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#225E56"/>
+      <stop offset="50%" stop-color="#2E7D73"/>
+      <stop offset="100%" stop-color="#1A4A44"/>
+    </linearGradient>
+    <radialGradient id="lbn-broth" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F7DF9C"/>
+      <stop offset="70%" stop-color="#DFB256"/>
+      <stop offset="100%" stop-color="#B8832E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#lbn-bg)" stroke="#2E7D73" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.11"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M148 112 Q134 88 150 68 Q162 52 148 38"/>
+    <path d="M202 100 Q218 76 202 56 Q188 40 204 26"/>
+    <path d="M254 114 Q268 90 252 70 Q240 56 254 42"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="324" rx="116" ry="18" fill="#23201E" opacity="0.18"/>
+
+  <!-- Blue-Teal Ceramic Noodle Bowl -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M150 310 L250 310 L242 324 L158 324 Z" fill="#1A4A44"/>
+    <path d="M74 206 C74 294, 128 314, 200 314 C272 314, 326 294, 326 206 Z" fill="url(#lbn-bowl)"/>
+    <!-- Guochao Wave Stripe on Bowl -->
+    <path d="M92 254 Q124 242 156 254 Q188 266 220 254 Q252 242 284 254 Q300 260 310 254" fill="none" stroke="#FBF5E9" stroke-width="3" opacity="0.65"/>
+    <ellipse cx="200" cy="206" rx="126" ry="62" fill="#FBF5E9"/>
+    <!-- Clear Golden Beef Broth ("Yi Qing") -->
+    <ellipse cx="200" cy="208" rx="114" ry="54" fill="url(#lbn-broth)"/>
+  </g>
+
+  <!-- Hand-Pulled Golden-White Lamian Noodles ("Wu Huang") -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M108 214 Q158 176 212 204 Q254 224 292 206" stroke="#FBF2CC" stroke-width="9"/>
+    <path d="M108 214 Q158 176 212 204 Q254 224 292 206" stroke="#C9A24B" stroke-width="2"/>
+    <path d="M116 230 Q172 198 228 224 Q264 238 288 222" stroke="#FFF6D6" stroke-width="8.5"/>
+    <path d="M116 230 Q172 198 228 224 Q264 238 288 222" stroke="#C9A24B" stroke-width="2"/>
+    <path d="M132 242 Q188 218 244 240" stroke="#FBF2CC" stroke-width="8"/>
+    <path d="M136 196 Q192 170 252 194" stroke="#FFF6D6" stroke-width="8"/>
+  </g>
+
+  <!-- Translucent White Radish Slices ("Er Bai") -->
+  <g fill="#FFFFFF" fill-opacity="0.86" stroke="#23201E" stroke-width="2.5">
+    <path d="M112 202 A22 18 0 0 1 154 196 L132 214 Z"/>
+    <path d="M126 220 A22 18 0 0 1 168 212 L146 232 Z"/>
+  </g>
+
+  <!-- Tender Sliced Braised Beef -->
+  <g fill="#7A3420" stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <path d="M212 180 C226 168, 266 172, 272 188 C264 202, 224 200, 212 180 Z"/>
+    <path d="M226 202 C242 190, 282 196, 286 212 C276 226, 236 224, 226 202 Z"/>
+    <path d="M188 216 C204 204, 242 208, 246 224 C236 236, 198 236, 188 216 Z"/>
+  </g>
+
+  <!-- Bright Red Chili Oil Swirl ("San Hong") -->
+  <g fill="#D93223" opacity="0.88">
+    <ellipse cx="174" cy="196" rx="22" ry="11"/>
+    <ellipse cx="212" cy="238" rx="26" ry="12"/>
+    <circle cx="152" cy="234" r="9"/>
+    <circle cx="264" cy="232" r="8"/>
+  </g>
+  <path d="M164 194 Q174 188 184 194" fill="none" stroke="#FF9B7A" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Emerald Garlic Sprouts & Cilantro ("Si Lü") -->
+  <g fill="#3E9E47" stroke="#23201E" stroke-width="1.8">
+    <rect x="166" y="186" width="14" height="6" rx="3" transform="rotate(-18 173 189)"/>
+    <rect x="192" y="198" width="14" height="6" rx="3" transform="rotate(14 199 201)"/>
+    <rect x="218" y="218" width="13" height="6" rx="3" transform="rotate(-12 224 221)"/>
+    <rect x="156" y="226" width="14" height="6" rx="3" transform="rotate(20 163 229)"/>
+    <rect x="198" y="238" width="13" height="6" rx="3" transform="rotate(-8 204 241)"/>
+    <rect x="242" y="224" width="12" height="6" rx="3" transform="rotate(24 248 227)"/>
+  </g>
+</svg>

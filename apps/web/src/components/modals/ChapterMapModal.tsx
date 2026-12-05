@@ -1,7 +1,8 @@
 // apps/web/src/components/modals/ChapterMapModal.tsx
 'use client';
 
-import { Lock, Map as MapIcon, Play, Sparkles, Star, X } from 'lucide-react';
+import { useState } from 'react';
+import { Lock, Map as MapIcon, Play, Sparkles, Star, Unlock, X } from 'lucide-react';
 import type { Language, PlayerSave } from '@repo/game-core';
 import { CHAPTER_REGISTRY, LEVELS, PLAYABLE_RECIPES, UI_TEXT, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
@@ -21,46 +22,87 @@ export function ChapterMapModal({
   onSelectLevel,
   onClose,
 }: ChapterMapModalProps) {
+  const [freePlayAll, setFreePlayAll] = useState(true);
   const totalPossibleStars = LEVELS.length * 3;
+  const playableChapterCount = CHAPTER_REGISTRY.filter((c) => c.playable).length;
 
   return (
     <div className="absolute inset-0 z-40 flex flex-col bg-xuan-paper">
       {/* Sticky Header */}
-      <div className="flex shrink-0 items-center justify-between border-b-2 border-[#23201E] bg-[#FBF5E9] px-3 py-2.5">
-        <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[#23201E] bg-[#D94E3B] text-[#FBF5E9] shadow-[2px_2px_0_#23201E]">
-            <MapIcon className="h-4 w-4" />
+      <div className="flex shrink-0 flex-col gap-2 border-b-2 border-[#23201E] bg-[#FBF5E9] px-3 py-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#23201E] bg-[#D94E3B] text-[#FBF5E9] shadow-[2px_2px_0_#23201E]">
+              <MapIcon className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-guochao truncate text-base font-black leading-tight text-[#23201E]">
+                {t(UI_TEXT.map.title, lang)}
+              </h2>
+              <p className="truncate text-[10px] font-bold text-[#23201E]/65">
+                {lang === 'zh'
+                  ? `${playableChapterCount} 大中华地域寻味版图 · 全 ${LEVELS.length} 关已开张`
+                  : `${playableChapterCount} Regional Culinary Chapters · ${LEVELS.length} Playable Levels`}
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-guochao text-base font-black leading-tight text-[#23201E]">
-              {t(UI_TEXT.map.title, lang)}
-            </h2>
-            <p className="text-[10px] font-bold text-[#23201E]/65">
-              {lang === 'zh'
-                ? '八大中华地域寻味版图 · 12 关已开张'
-                : '8 Regional Culinary Chapters · 12 Playable Levels'}
-            </p>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="flex items-center gap-1 rounded-full border-2 border-[#23201E] bg-[#FFF8E7] px-2 py-0.5 text-xs font-black text-[#23201E] tabular-nums">
+              <Star className="h-3.5 w-3.5 fill-[#E8A838] text-[#23201E]" />
+              <span>
+                {save.stars}/{totalPossibleStars}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.unlock();
+                onClose();
+              }}
+              aria-label={t(UI_TEXT.buttons.close, lang)}
+              className="flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[#23201E] bg-[#FBF5E9] text-[#23201E] shadow-[2px_2px_0_#23201E] active:translate-y-0.5"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full border-2 border-[#23201E] bg-[#FFF8E7] px-2 py-0.5 text-xs font-black text-[#23201E] tabular-nums">
-            <Star className="h-3.5 w-3.5 fill-[#E8A838] text-[#23201E]" />
-            <span>
-              {save.stars}/{totalPossibleStars}
+        {/* Free Play All 32 Toggle */}
+        <div className="flex items-center justify-between gap-2 rounded-xl border-2 border-[#23201E]/85 bg-[#FFF8E7] px-2.5 py-1.5">
+          <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-black text-[#23201E]">
+            {freePlayAll ? (
+              <Unlock className="h-3.5 w-3.5 shrink-0 text-[#2E7D73]" />
+            ) : (
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[#D94E3B]" />
+            )}
+            <span className="truncate">
+              {lang === 'zh' ? '自由畅玩全 32 关' : 'Free Play All 32'}
             </span>
           </div>
 
           <button
             type="button"
+            role="switch"
+            aria-checked={freePlayAll}
             onClick={() => {
               soundEngine.unlock();
-              onClose();
+              setFreePlayAll((prev) => !prev);
             }}
-            aria-label={t(UI_TEXT.buttons.close, lang)}
-            className="flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[#23201E] bg-[#FBF5E9] text-[#23201E] shadow-[2px_2px_0_#23201E] active:translate-y-0.5"
+            className={`shrink-0 rounded-full border-2 border-[#23201E] px-2.5 py-0.5 text-[10px] font-black transition-colors active:translate-y-0.5 ${
+              freePlayAll
+                ? 'bg-[#2E7D73] text-[#FBF5E9] shadow-[1.5px_1.5px_0_#23201E]'
+                : 'bg-[#EDE0C8] text-[#23201E]'
+            }`}
           >
-            <X className="h-4 w-4" />
+            {freePlayAll
+              ? lang === 'zh'
+                ? '已开启 · 全解锁'
+                : 'ON · All Open'
+              : lang === 'zh'
+                ? '已关闭 · 循序闯关'
+                : 'OFF · Progressive'}
           </button>
         </div>
       </div>
@@ -69,6 +111,11 @@ export function ChapterMapModal({
       <div className="guochao-scroll flex-1 space-y-4 overflow-y-auto p-3">
         {CHAPTER_REGISTRY.map((chapter) => {
           const chapterLevels = LEVELS.filter((l) => l.chapterId === chapter.id);
+          const chapterStars = chapterLevels.reduce(
+            (sum, lvl) => sum + (save.levels[String(lvl.levelId)]?.bestStars ?? 0),
+            0,
+          );
+          const chapterMaxStars = chapterLevels.length * 3;
 
           if (chapter.playable) {
             return (
@@ -82,29 +129,40 @@ export function ChapterMapModal({
                   style={{ backgroundColor: chapter.accentColor }}
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold opacity-90">
-                      <span>
-                        {lang === 'zh' ? `第 ${chapter.order} 章` : `CHAPTER ${chapter.order}`}
+                    <div className="flex flex-wrap items-center gap-1 text-[10px] font-bold opacity-95">
+                      <span className="rounded bg-[#23201E]/30 px-1.5 py-0.5 font-black">
+                        {lang === 'zh' ? `第 ${chapter.order} 章` : `CH.${chapter.order}`}
                       </span>
-                      <span>·</span>
-                      <span>{t(chapter.city, lang)}</span>
-                      <span>·</span>
-                      <span>{t(chapter.cuisineTag, lang)}</span>
+                      <span className="rounded-full border border-[#FBF5E9]/60 bg-[#23201E]/20 px-1.5 py-0.5 font-black">
+                        {t(chapter.city, lang)}
+                      </span>
+                      <span className="truncate opacity-90">{t(chapter.cuisineTag, lang)}</span>
                     </div>
-                    <h3 className="font-guochao truncate text-sm font-black">
+                    <h3 className="font-guochao mt-0.5 truncate text-sm font-black">
                       {t(chapter.title, lang)}
                     </h3>
                   </div>
 
-                  <span className="shrink-0 rounded-full border border-[#FBF5E9]/70 bg-[#23201E]/25 px-2 py-0.5 text-[10px] font-black">
-                    {lang === 'zh' ? '已开张' : 'OPEN'}
-                  </span>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#FBF5E9]/75 bg-[#23201E]/30 px-2 py-0.5 text-[10px] font-black tabular-nums">
+                      {chapterStars} / {chapterMaxStars} ★
+                    </span>
+                    <span className="text-[9px] font-black tracking-wide opacity-90">
+                      {lang === 'zh' ? '已开张' : 'OPEN'}
+                    </span>
+                  </div>
                 </div>
 
                 {/* 4 Levels Grid */}
                 <div className="grid grid-cols-1 gap-2 p-2.5 sm:grid-cols-2">
                   {chapterLevels.map((lvl) => {
-                    const unlocked = lvl.levelId <= save.unlockedLevelId;
+                    const isChapterEntry = lvl.levelId % 4 === 1;
+                    const prevCleared = Boolean(save.levels[String(lvl.levelId - 1)]?.cleared);
+                    const unlocked =
+                      freePlayAll ||
+                      isChapterEntry ||
+                      lvl.levelId <= save.unlockedLevelId ||
+                      prevCleared;
                     const record = save.levels[String(lvl.levelId)];
                     const bestStars = record?.bestStars ?? 0;
                     const isCurrent = lvl.levelId === currentLevelId;

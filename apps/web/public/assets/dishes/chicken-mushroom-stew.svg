@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="cms-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="cms-pot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2B2E33"/>
+      <stop offset="50%" stop-color="#4A4F57"/>
+      <stop offset="100%" stop-color="#1E2024"/>
+    </linearGradient>
+    <linearGradient id="cms-chicken" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B85C28"/>
+      <stop offset="55%" stop-color="#873814"/>
+      <stop offset="100%" stop-color="#521E08"/>
+    </linearGradient>
+    <radialGradient id="cms-broth" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7D3E1C"/>
+      <stop offset="100%" stop-color="#421C0A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#cms-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.11"/>
+
+  <!-- Hearty Winter Stew Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity="0.82">
+    <path d="M148 110 Q134 86 150 66 Q162 50 148 36"/>
+    <path d="M202 98 Q218 74 202 54 Q188 38 204 24"/>
+    <path d="M254 112 Q268 88 252 68 Q240 54 254 40"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="322" rx="126" ry="20" fill="#23201E" opacity="0.2"/>
+
+  <!-- Rustic Northeast Cast-Iron Stew Pot (Tiedun) -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <!-- Cast-Iron Ear Handles -->
+    <rect x="52" y="212" width="26" height="18" rx="6" fill="#3B3F45"/>
+    <rect x="322" y="212" width="26" height="18" rx="6" fill="#3B3F45"/>
+    <!-- Pot Body -->
+    <path d="M72 206 C74 292, 126 316, 200 316 C274 316, 326 292, 328 206 Z" fill="url(#cms-pot)"/>
+    <ellipse cx="200" cy="206" rx="128" ry="62" fill="#525861"/>
+    <!-- Rich Dark Soy Braising Broth -->
+    <ellipse cx="200" cy="208" rx="116" ry="54" fill="url(#cms-broth)"/>
+  </g>
+
+  <!-- Silky Translucent Glass Vermicelli Noodles (Fentiao) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M112 222 Q158 192 208 220 Q248 242 288 218" stroke="#E8DEC8" stroke-width="7" opacity="0.82"/>
+    <path d="M124 242 Q178 216 232 240 Q262 252 284 236" stroke="#F5EFE0" stroke-width="6.5" opacity="0.78"/>
+    <path d="M148 252 Q198 232 248 250" stroke="#E8DEC8" stroke-width="6" opacity="0.75"/>
+  </g>
+
+  <!-- Glossy Dark-Braised Chicken Chunks -->
+  <g fill="url(#cms-chicken)" stroke="#23201E" stroke-width="3.8" stroke-linejoin="round">
+    <path d="M128 194 C138 172, 182 172, 190 194 C182 214, 138 216, 128 194 Z"/>
+    <path d="M204 188 C218 168, 260 172, 266 194 C258 214, 214 214, 204 188 Z"/>
+    <path d="M160 226 C174 206, 218 208, 224 230 C214 248, 170 248, 160 226 Z"/>
+  </g>
+
+  <!-- Plump Wild Northeast Hazel Mushrooms (Zhenmo) -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <!-- Mushroom 1 (Left) -->
+    <path d="M112 224 C112 206, 144 206, 144 224 Z" fill="#9E6E3B"/>
+    <rect x="124" y="224" width="8" height="10" rx="2" fill="#D9BE94"/>
+    <!-- Mushroom 2 (Top Center) -->
+    <path d="M180 184 C180 166, 214 166, 214 184 Z" fill="#8C5E2E"/>
+    <rect x="193" y="184" width="8" height="10" rx="2" fill="#D9BE94"/>
+    <!-- Mushroom 3 (Right) -->
+    <path d="M248 220 C248 202, 282 202, 282 220 Z" fill="#9E6E3B"/>
+    <rect x="261" y="220" width="8" height="10" rx="2" fill="#D9BE94"/>
+    <!-- Mushroom 4 (Front Left) -->
+    <path d="M138 242 C138 226, 168 226, 168 242 Z" fill="#8C5E2E"/>
+  </g>
+
+  <!-- Glossy Braising Highlights & Star Anise Accent -->
+  <g fill="none" stroke="#FFE0B2" stroke-width="3.5" stroke-linecap="round" opacity="0.78">
+    <path d="M142 186 Q158 180 174 186"/>
+    <path d="M218 182 Q236 178 250 186"/>
+    <path d="M174 220 Q192 214 208 222"/>
+  </g>
+
+  <!-- Fresh Green Scallion Segments -->
+  <g fill="#419B4A" stroke="#23201E" stroke-width="1.8">
+    <rect x="166" y="200" width="14" height="6" rx="3" transform="rotate(-16 173 203)"/>
+    <rect x="224" y="204" width="14" height="6" rx="3" transform="rotate(14 231 207)"/>
+    <rect x="196" y="242" width="14" height="6" rx="3" transform="rotate(-10 203 245)"/>
+    <rect x="242" y="236" width="13" height="6" rx="3" transform="rotate(20 248 239)"/>
+  </g>
+</svg>

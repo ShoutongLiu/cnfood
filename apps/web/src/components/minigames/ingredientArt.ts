@@ -1366,3 +1366,696 @@ export function drawScallionRing(
 
   ctx.restore();
 }
+
+/**
+ * Pleated Guochao dim sum dumpling:
+ * - 'har_gow': translucent crystal-skin crescent shrimp dumpling with rosy-pink prawn glow & curved pleats
+ * - 'xiaolongbao': plump soup dumpling bun pinched into a pleated crown topknot with golden crab-roe tint
+ */
+export function drawPleatedDumpling(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  variant: 'har_gow' | 'xiaolongbao' = 'har_gow',
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  if (variant === 'har_gow') {
+    // Translucent crystal wheat-starch crescent body
+    const bodyGrad = ctx.createRadialGradient(-r * 0.2, -r * 0.25, r * 0.1, 0, 0, r * 1.15);
+    bodyGrad.addColorStop(0, '#FFFFFF');
+    bodyGrad.addColorStop(0.6, '#F7F1E7');
+    bodyGrad.addColorStop(1, '#E6D8C5');
+
+    ctx.beginPath();
+    ctx.moveTo(-r * 1.05, r * 0.25);
+    ctx.bezierCurveTo(-r * 0.88, -r * 0.92, r * 0.88, -r * 0.92, r * 1.05, r * 0.25);
+    ctx.quadraticCurveTo(0, r * 0.78, -r * 1.05, r * 0.25);
+    ctx.closePath();
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.8, r * 0.1);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Rosy-pink shrimp filling glowing through translucent skin
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.12, r * 0.56, r * 0.3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(242, 128, 114, 0.58)';
+    ctx.fill();
+
+    // Delicate fan pleats radiating from top crest
+    ctx.strokeStyle = 'rgba(120, 102, 86, 0.72)';
+    ctx.lineWidth = Math.max(1.1, r * 0.06);
+    ctx.lineCap = 'round';
+    for (let i = -3; i <= 3; i++) {
+      const px = i * r * 0.24;
+      ctx.beginPath();
+      ctx.moveTo(px * 0.75, -r * 0.52 + Math.abs(i) * r * 0.08);
+      ctx.quadraticCurveTo(px * 0.9, -r * 0.05, px * 0.55, r * 0.24);
+      ctx.stroke();
+    }
+
+    // Translucent steam sheen
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.35, -r * 0.22, r * 0.22, r * 0.09, -0.4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.fill();
+  } else {
+    // Plump Xiaolongbao soup dumpling with golden crab-roe tint
+    const bunGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.1);
+    bunGrad.addColorStop(0, '#FFFDF7');
+    bunGrad.addColorStop(0.68, '#F6E6C6');
+    bunGrad.addColorStop(1, '#DEC18E');
+
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.1, r * 1.02, r * 0.82, 0, 0, Math.PI * 2);
+    ctx.fillStyle = bunGrad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.8, r * 0.1);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Subtle golden crab-roe soup glow inside belly
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.28, r * 0.62, r * 0.34, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(236, 158, 42, 0.35)';
+    ctx.fill();
+
+    // Radial spiral pleats converging to topknot
+    ctx.strokeStyle = 'rgba(130, 102, 66, 0.68)';
+    ctx.lineWidth = Math.max(1.1, r * 0.06);
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI * 2) / 8;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.28);
+      ctx.quadraticCurveTo(
+        Math.cos(a + 0.35) * r * 0.45,
+        -r * 0.28 + Math.sin(a + 0.35) * r * 0.35,
+        Math.cos(a) * r * 0.78,
+        r * 0.08 + Math.sin(a) * r * 0.48,
+      );
+      ctx.stroke();
+    }
+
+    // Pinched crown topknot with tiny crab-roe dot
+    ctx.beginPath();
+    ctx.arc(0, -r * 0.28, r * 0.22, 0, Math.PI * 2);
+    ctx.fillStyle = '#F3DFBA';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.2, r * 0.07);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(0, -r * 0.28, r * 0.09, 0, Math.PI * 2);
+    ctx.fillStyle = '#E8831E';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Wide flat noodles / rice rolls / belt noodles / grilled cold noodle sheet:
+ * - 'ho_fun': caramelized soy-glazed flat Cantonese rice noodles
+ * - 'belt': thick ivory-cream hand-pulled Biangbiang / Big Plate Chicken belt noodles
+ * - 'rice_roll': silky translucent white steamed Cheung Fun rice noodle roll
+ * - 'cold_noodle': golden egg-glazed rectangular grilled cold noodle sheet
+ */
+export function drawWideNoodles(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  variant: 'ho_fun' | 'belt' | 'rice_roll' | 'cold_noodle' = 'ho_fun',
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+
+  if (variant === 'rice_roll') {
+    // Silky translucent white Cantonese Cheung Fun rolled tubes
+    const rows = 2;
+    const tubeH = h * 0.42;
+    for (let i = 0; i < rows; i++) {
+      const ty = (i === 0 ? -hh * 0.46 : hh * 0.46) - tubeH / 2;
+      const grad = ctx.createLinearGradient(0, ty, 0, ty + tubeH);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.65, '#F6F1E6');
+      grad.addColorStop(1, '#E2D8C7');
+
+      ctx.beginPath();
+      ctx.roundRect(-hw * 0.92, ty, w * 0.92, tubeH, tubeH * 0.45);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+
+      // Rosy shrimp silhouette inside translucent roll
+      ctx.fillStyle = 'rgba(236, 122, 102, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(-hw * 0.3, ty + tubeH * 0.52, w * 0.12, tubeH * 0.24, 0, 0, Math.PI * 2);
+      ctx.ellipse(hw * 0.22, ty + tubeH * 0.52, w * 0.12, tubeH * 0.24, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Glossy steamed sheen
+      ctx.beginPath();
+      ctx.roundRect(-hw * 0.7, ty + tubeH * 0.18, w * 0.65, tubeH * 0.18, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.fill();
+    }
+  } else if (variant === 'cold_noodle') {
+    // Golden-amber rectangular grilled cold noodle sheet with egg glaze & sausage strip
+    const grad = ctx.createLinearGradient(-hw, -hh, hw, hh);
+    grad.addColorStop(0, '#FBE295');
+    grad.addColorStop(0.55, '#EAB24A');
+    grad.addColorStop(1, '#C97A24');
+
+    ctx.beginPath();
+    ctx.roundRect(-hw, -hh, w, h, 8);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Subtle vertical noodle sheet score lines
+    ctx.strokeStyle = 'rgba(138, 76, 20, 0.35)';
+    ctx.lineWidth = 1.4;
+    for (let i = -2; i <= 2; i++) {
+      const lx = i * (w * 0.16);
+      ctx.beginPath();
+      ctx.moveTo(lx, -hh + 3);
+      ctx.lineTo(lx, hh - 3);
+      ctx.stroke();
+    }
+
+    // Grilled crimson sausage strip across center
+    ctx.beginPath();
+    ctx.roundRect(-hw * 0.65, -hh * 0.18, w * 0.65, h * 0.26, 6);
+    ctx.fillStyle = '#C94435';
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+  } else {
+    // Wide flat ribbons: 'ho_fun' (amber soy glaze) or 'belt' (ivory wheat)
+    const isHoFun = variant === 'ho_fun';
+    const ribbonCount = 3;
+    const ribbonH = Math.max(7, h * 0.28);
+    for (let i = 0; i < ribbonCount; i++) {
+      const ry = (i - 1) * (h * 0.3);
+      ctx.beginPath();
+      ctx.moveTo(-hw * 0.9, ry);
+      ctx.bezierCurveTo(-hw * 0.35, ry - ribbonH * 0.7, hw * 0.35, ry + ribbonH * 0.7, hw * 0.9, ry);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = ribbonH + 3.2;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      ctx.strokeStyle = isHoFun ? (i % 2 === 0 ? '#A85F2A' : '#C4773B') : i % 2 === 0 ? '#F9F0D8' : '#EFE0BE';
+      ctx.lineWidth = ribbonH;
+      ctx.stroke();
+
+      // Glossy wok-oil highlight
+      ctx.strokeStyle = isHoFun ? 'rgba(255, 232, 185, 0.55)' : 'rgba(255, 255, 255, 0.7)';
+      ctx.lineWidth = Math.max(1.4, ribbonH * 0.22);
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Iconic Hangzhou Dongpo Pork: square pagoda-cut pork belly block tied crosswise with reed grass string (草绳).
+ */
+export function drawDongpoPork(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  braised = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const h = size / 2;
+  const rad = Math.max(4, size * 0.16);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(-h, -h, size, size, rad);
+  ctx.clip();
+
+  // Top glistening mahogany-amber skin
+  ctx.fillStyle = braised ? '#8B2A10' : '#E3B082';
+  ctx.fillRect(-h, -h, size, size * 0.28);
+
+  // Melt-in-mouth fat layer
+  ctx.fillStyle = braised ? '#F1D0A0' : '#FFF4E6';
+  ctx.fillRect(-h, -h + size * 0.28, size, size * 0.3);
+
+  // Rich soy-braised lean meat base
+  ctx.fillStyle = braised ? '#6E2514' : '#C94D43';
+  ctx.fillRect(-h, -h + size * 0.58, size, size * 0.44);
+
+  if (braised) {
+    // Lacquer gloss sheen
+    ctx.fillStyle = 'rgba(255, 224, 168, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(-h * 0.25, -h * 0.68, size * 0.32, size * 0.1, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Outer ink border
+  ctx.beginPath();
+  ctx.roundRect(-h, -h, size, size, rad);
+  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Signature crosswise pale-green reed grass string (草绳)
+  ctx.strokeStyle = '#9BB86F';
+  ctx.lineWidth = Math.max(2.6, size * 0.1);
+  ctx.beginPath();
+  ctx.moveTo(-h, 0);
+  ctx.lineTo(h, 0);
+  ctx.moveTo(0, -h);
+  ctx.lineTo(0, h);
+  ctx.stroke();
+
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(-h, -size * 0.05, size, size * 0.1);
+  ctx.strokeRect(-size * 0.05, -h, size * 0.1, size);
+
+  // Center knot
+  ctx.beginPath();
+  ctx.arc(0, 0, Math.max(3, size * 0.12), 0, Math.PI * 2);
+  ctx.fillStyle = '#B5CF8A';
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Crispy golden-amber Northeast Guobaorou (锅包肉) battered pork loin slice.
+ */
+export function drawGuobaorouSlice(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  glazed = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+
+  const grad = ctx.createLinearGradient(-hw, -hh, hw, hh);
+  if (glazed) {
+    grad.addColorStop(0, '#FFD46B');
+    grad.addColorStop(0.55, '#E89228');
+    grad.addColorStop(1, '#B85414');
+  } else {
+    grad.addColorStop(0, '#FFF1CC');
+    grad.addColorStop(0.6, '#EFC26E');
+    grad.addColorStop(1, '#C98A36');
+  }
+
+  // Slightly ruffled crispy cutlet contour
+  ctx.beginPath();
+  ctx.moveTo(-hw * 0.9, -hh * 0.25);
+  ctx.bezierCurveTo(-hw * 0.75, -hh * 1.05, hw * 0.45, -hh * 1.05, hw * 0.92, -hh * 0.18);
+  ctx.bezierCurveTo(hw * 1.05, hh * 0.55, hw * 0.25, hh * 1.02, -hw * 0.55, hh * 0.85);
+  ctx.bezierCurveTo(-hw * 1.02, hh * 0.68, -hw * 1.0, hh * 0.15, -hw * 0.9, -hh * 0.25);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2.1;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Crispy starch-batter blisters
+  ctx.fillStyle = glazed ? 'rgba(255, 245, 200, 0.75)' : 'rgba(255, 252, 235, 0.65)';
+  ctx.beginPath();
+  ctx.ellipse(-hw * 0.28, -hh * 0.25, w * 0.16, h * 0.14, -0.3, 0, Math.PI * 2);
+  ctx.ellipse(hw * 0.26, hh * 0.18, w * 0.14, h * 0.12, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Glossy honey-lacquered ruby Cantonese Char Siu (叉烧) roast pork slice.
+ */
+export function drawCharSiuSlice(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+  const rad = Math.min(w, h) * 0.34;
+
+  // Ruby-crimson honey-lacquered outer rim
+  ctx.beginPath();
+  ctx.roundRect(-hw, -hh, w, h, rad);
+  ctx.fillStyle = '#A61F1C';
+  ctx.fill();
+  ctx.lineWidth = 2.1;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Tender rosy-pink interior meat
+  ctx.beginPath();
+  ctx.roundRect(-hw * 0.78, -hh * 0.66, w * 0.78, h * 0.66, rad * 0.65);
+  ctx.fillStyle = '#E59A8B';
+  ctx.fill();
+
+  // Charred caramel edge accent on top
+  ctx.beginPath();
+  ctx.roundRect(-hw * 0.88, -hh, w * 0.88, h * 0.2, [rad, rad, 2, 2]);
+  ctx.fillStyle = '#5C1410';
+  ctx.fill();
+
+  // Honey glaze shine
+  ctx.beginPath();
+  ctx.ellipse(-hw * 0.28, -hh * 0.76, w * 0.22, h * 0.08, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 235, 195, 0.75)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Circular Jiangnan lotus root slice with 7 symmetrical petal-arranged air holes;
+ * optional creamy glutinous rice stuffing & amber-red brown sugar syrup glaze.
+ */
+export function drawLotusRootSlice(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  candied = false,
+  stuffed = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
+  if (candied) {
+    grad.addColorStop(0, '#E39A6C');
+    grad.addColorStop(0.65, '#B85A34');
+    grad.addColorStop(1, '#7D2F18');
+  } else {
+    grad.addColorStop(0, '#FFF8EC');
+    grad.addColorStop(0.75, '#EDD8BA');
+    grad.addColorStop(1, '#C9A47B');
+  }
+
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = Math.max(2, r * 0.09);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // 7 symmetrical lotus root holes (center + 6 outer petal holes)
+  const holeR = r * 0.16;
+  const drawHole = (hx: number, hy: number, hr: number) => {
+    ctx.beginPath();
+    ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+    ctx.fillStyle = stuffed ? '#FFFDF7' : candied ? '#5E2210' : '#C2A078';
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.1, r * 0.05);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+  };
+
+  drawHole(0, 0, holeR * 0.72);
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI * 2) / 6;
+    drawHole(Math.cos(a) * r * 0.54, Math.sin(a) * r * 0.54, holeR);
+  }
+
+  if (candied) {
+    // Amber honey sheen
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.35, -r * 0.35, r * 0.22, r * 0.1, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 240, 200, 0.7)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Flaky layered Yunnan Rose Flower Cake (鲜花饼) with concentric pastry crust & crimson rose stamp.
+ */
+export function drawRosePastry(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  baked = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
+  if (baked) {
+    grad.addColorStop(0, '#FFF1CC');
+    grad.addColorStop(0.65, '#E9B96E');
+    grad.addColorStop(1, '#C48136');
+  } else {
+    grad.addColorStop(0, '#FFFDF8');
+    grad.addColorStop(0.75, '#F5E7CE');
+    grad.addColorStop(1, '#DEC6A0');
+  }
+
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = Math.max(2, r * 0.09);
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Flaky concentric pastry layers
+  ctx.strokeStyle = baked ? 'rgba(166, 98, 32, 0.45)' : 'rgba(176, 146, 108, 0.45)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Crimson Yunnan rose blossom stamp in center
+  ctx.fillStyle = '#C9384F';
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a) * r * 0.2, Math.sin(a) * r * 0.2, r * 0.17, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 0.12, 0, Math.PI * 2);
+  ctx.fillStyle = '#8F1D32';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Irregular hob-cut golden sweet potato / potato chunk; glossy amber caramel glaze when candied.
+ */
+export function drawSweetPotatoChunk(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  candied = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const h = size / 2;
+
+  const grad = ctx.createRadialGradient(-h * 0.25, -h * 0.25, size * 0.1, 0, 0, size * 0.9);
+  if (candied) {
+    grad.addColorStop(0, '#FFE082');
+    grad.addColorStop(0.55, '#F09B24');
+    grad.addColorStop(1, '#B85410');
+  } else {
+    grad.addColorStop(0, '#FFE799');
+    grad.addColorStop(0.65, '#F2B84B');
+    grad.addColorStop(1, '#D18A28');
+  }
+
+  // Faceted hob-cut chunk polygon
+  ctx.beginPath();
+  ctx.moveTo(-h * 0.85, -h * 0.2);
+  ctx.lineTo(-h * 0.2, -h * 0.92);
+  ctx.lineTo(h * 0.88, -h * 0.42);
+  ctx.lineTo(h * 0.72, h * 0.78);
+  ctx.lineTo(-h * 0.42, h * 0.9);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  if (candied) {
+    // Glassy caramel highlight & spun sugar glint
+    ctx.beginPath();
+    ctx.ellipse(-h * 0.22, -h * 0.32, size * 0.22, size * 0.09, -0.4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+/**
+ * Earthy Northeast hazel mushroom (榛蘑) with rounded brown cap and curved pale stem.
+ */
+export function drawHazelMushroom(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  // Curved pale stem
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.2, 0);
+  ctx.quadraticCurveTo(-r * 0.25, r * 0.72, r * 0.08, r * 0.88);
+  ctx.lineTo(r * 0.32, r * 0.78);
+  ctx.quadraticCurveTo(r * 0.14, r * 0.52, r * 0.22, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#E8D6B5';
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Earthy brown umbrella cap
+  const capGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.45, r * 0.1, 0, -r * 0.2, r);
+  capGrad.addColorStop(0, '#A87444');
+  capGrad.addColorStop(0.7, '#754924');
+  capGrad.addColorStop(1, '#4D2E14');
+
+  ctx.beginPath();
+  ctx.moveTo(-r * 0.92, r * 0.06);
+  ctx.bezierCurveTo(-r * 0.85, -r * 0.98, r * 0.85, -r * 0.98, r * 0.92, r * 0.06);
+  ctx.quadraticCurveTo(0, r * 0.22, -r * 0.92, r * 0.06);
+  ctx.closePath();
+  ctx.fillStyle = capGrad;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Regional Mandarin / River Fish fillet:
+ * - 'squirrel': diamond-scored crispy golden-red Squirrel-Shaped Mandarin Fish (松鼠鳜鱼)
+ * - 'sour_soup': tender pale-ivory river fish fillet for Kaili Sour Soup Fish (凯里酸汤鱼)
+ */
+export function drawMandarinFish(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  style: 'squirrel' | 'sour_soup' = 'squirrel',
+  scoreCuts = 4,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const hw = w / 2;
+  const hh = h / 2;
+
+  // Tail fin on right
+  ctx.beginPath();
+  ctx.moveTo(hw * 0.62, 0);
+  ctx.lineTo(hw * 1.02, -hh * 0.56);
+  ctx.quadraticCurveTo(hw * 0.86, 0, hw * 1.02, hh * 0.56);
+  ctx.closePath();
+  ctx.fillStyle = style === 'squirrel' ? '#D97228' : '#C8D6D4';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Plump fish body
+  const bodyGrad = ctx.createLinearGradient(0, -hh, 0, hh);
+  if (style === 'squirrel') {
+    bodyGrad.addColorStop(0, '#F5B841');
+    bodyGrad.addColorStop(0.55, '#DC6B24');
+    bodyGrad.addColorStop(1, '#B8341E');
+  } else {
+    bodyGrad.addColorStop(0, '#FFFDF8');
+    bodyGrad.addColorStop(0.65, '#EFE9DC');
+    bodyGrad.addColorStop(1, '#D6CCC0');
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(-hw * 0.92, 0);
+  ctx.bezierCurveTo(-hw * 0.65, -hh * 0.92, hw * 0.42, -hh * 0.88, hw * 0.72, 0);
+  ctx.bezierCurveTo(hw * 0.42, hh * 0.88, -hw * 0.65, hh * 0.92, -hw * 0.92, 0);
+  ctx.closePath();
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Crisscross diamond score cuts (signature for Squirrel Mandarin Fish)
+  const cuts = Math.max(0, Math.min(6, scoreCuts));
+  ctx.strokeStyle = style === 'squirrel' ? '#7D2412' : '#9C8D7E';
+  ctx.lineWidth = 1.6;
+  for (let i = 0; i < cuts; i++) {
+    const cx = -hw * 0.45 + i * (hw * 0.2);
+    ctx.beginPath();
+    ctx.moveTo(cx - hw * 0.1, -hh * 0.36);
+    ctx.lineTo(cx + hw * 0.12, hh * 0.36);
+    if (style === 'squirrel') {
+      ctx.moveTo(cx + hw * 0.1, -hh * 0.36);
+      ctx.lineTo(cx - hw * 0.12, hh * 0.36);
+    }
+    ctx.stroke();
+  }
+
+  // Bright green peas / scallion accents on Squirrel Mandarin Fish
+  if (style === 'squirrel') {
+    ctx.fillStyle = '#4CAF50';
+    ctx.beginPath();
+    ctx.arc(-hw * 0.2, -hh * 0.16, 3.2, 0, Math.PI * 2);
+    ctx.arc(hw * 0.16, hh * 0.14, 3.2, 0, Math.PI * 2);
+    ctx.arc(hw * 0.34, -hh * 0.1, 2.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.restore();
+}

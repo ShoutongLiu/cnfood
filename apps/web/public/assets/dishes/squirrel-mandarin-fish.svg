@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="smf-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="smf-crispy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8C852"/>
+      <stop offset="55%" stop-color="#E6922E"/>
+      <stop offset="100%" stop-color="#B85D14"/>
+    </linearGradient>
+    <linearGradient id="smf-sauce" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F24938"/>
+      <stop offset="60%" stop-color="#D93223"/>
+      <stop offset="100%" stop-color="#991A10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#smf-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#D94E3B" opacity="0.1"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M148 112 Q136 88 152 70 Q164 54 150 40"/>
+    <path d="M204 100 Q218 76 202 58 Q188 42 204 28"/>
+    <path d="M256 114 Q268 92 254 74 Q242 58 256 44"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="314" rx="142" ry="22" fill="#23201E" opacity="0.18"/>
+
+  <!-- Grand Oval Porcelain Platter -->
+  <ellipse cx="200" cy="242" rx="152" ry="74" fill="#FFFFFF" stroke="#23201E" stroke-width="5"/>
+  <ellipse cx="200" cy="242" rx="138" ry="64" fill="none" stroke="#2E7D73" stroke-width="3"/>
+  <ellipse cx="200" cy="244" rx="124" ry="52" fill="url(#smf-sauce)" opacity="0.88"/>
+
+  <!-- Dramatic Golden-Crispy Squirrel Mandarin Fish (Songshu Guiyu) -->
+  <g stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <!-- Upturned Crispy Fish Tail (Right) -->
+    <path d="M268 228 Q304 176 322 152 Q314 196 328 226 Q298 238 268 242 Z" fill="url(#smf-crispy)"/>
+    <!-- Upturned Crispy Fish Head (Left) -->
+    <path d="M132 238 Q94 218 78 176 Q104 178 122 198 Q138 214 146 238 Z" fill="url(#smf-crispy)"/>
+    <circle cx="102" cy="198" r="5" fill="#23201E" stroke="none"/>
+
+    <!-- Puffed Diamond-Scored Crispy Fish Fillets (Blooming Like Squirrel Tail) -->
+    <path d="M126 234 C132 184, 178 164, 212 174 C248 182, 276 204, 276 236 C256 266, 148 268, 126 234 Z" fill="url(#smf-crispy)"/>
+
+    <!-- Puffed Crispy Diamond Nuggets -->
+    <g fill="#F5B442" stroke="#23201E" stroke-width="3">
+      <path d="M142 204 L158 178 L176 196 L158 216 Z"/>
+      <path d="M170 190 L190 166 L210 186 L190 208 Z"/>
+      <path d="M204 188 L226 168 L244 190 L222 212 Z"/>
+      <path d="M234 202 L256 184 L270 206 L248 224 Z"/>
+      <path d="M150 226 L172 206 L192 228 L170 246 Z"/>
+      <path d="M188 224 L212 204 L232 226 L208 246 Z"/>
+      <path d="M224 226 L246 210 L264 232 L242 248 Z"/>
+    </g>
+  </g>
+
+  <!-- Glossy Sweet-Sour Crimson Glaze Drenched Over Top -->
+  <path d="M144 196 C172 176, 224 176, 254 200 C266 212, 260 236, 240 242 C210 250, 168 248, 146 232 C136 220, 136 204, 144 196 Z" fill="url(#smf-sauce)" opacity="0.72"/>
+  <!-- Mirror Gloss Highlights -->
+  <g fill="none" stroke="#FFE0C8" stroke-width="4" stroke-linecap="round" opacity="0.82">
+    <path d="M164 190 Q186 178 206 186"/>
+    <path d="M218 192 Q238 194 250 208"/>
+    <path d="M174 224 Q196 218 216 226"/>
+  </g>
+
+  <!-- Bright Green Peas & Toasted Golden Pine Nuts -->
+  <g stroke="#23201E" stroke-width="1.8">
+    <circle cx="164" cy="212" r="5.5" fill="#52B856"/>
+    <circle cx="206" cy="196" r="5.5" fill="#52B856"/>
+    <circle cx="236" cy="218" r="5.5" fill="#52B856"/>
+    <circle cx="188" cy="238" r="5.5" fill="#52B856"/>
+    <circle cx="256" cy="244" r="5.5" fill="#52B856"/>
+    <circle cx="144" cy="246" r="5.5" fill="#52B856"/>
+  </g>
+  <g fill="#FFF2C2" stroke="#8C591E" stroke-width="1.5">
+    <ellipse cx="184" cy="202" rx="5.5" ry="3" transform="rotate(-24 184 202)"/>
+    <ellipse cx="220" cy="214" rx="5.5" ry="3" transform="rotate(18 220 214)"/>
+    <ellipse cx="170" cy="232" rx="5.5" ry="3" transform="rotate(28 170 232)"/>
+    <ellipse cx="212" cy="236" rx="5.5" ry="3" transform="rotate(-15 212 236)"/>
+    <ellipse cx="242" cy="234" rx="5.5" ry="3" transform="rotate(20 242 234)"/>
+  </g>
+</svg>

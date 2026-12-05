@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="gbr-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="gbr-pork" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA58"/>
+      <stop offset="55%" stop-color="#E89328"/>
+      <stop offset="100%" stop-color="#B85C12"/>
+    </linearGradient>
+    <radialGradient id="gbr-glaze" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F8B43C" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D46E18" stop-opacity="0.88"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#gbr-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.12"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M148 110 Q134 86 150 66 Q162 50 148 36"/>
+    <path d="M202 98 Q218 74 202 54 Q188 38 204 24"/>
+    <path d="M254 112 Q268 88 252 68 Q240 54 254 40"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="316" rx="138" ry="22" fill="#23201E" opacity="0.18"/>
+
+  <!-- Teal-Glazed Northeast Ceramic Plate -->
+  <ellipse cx="200" cy="242" rx="146" ry="74" fill="#2E7D73" stroke="#23201E" stroke-width="5"/>
+  <ellipse cx="200" cy="242" rx="130" ry="62" fill="#FBF5E9" stroke="#23201E" stroke-width="2.5"/>
+  <!-- Translucent Amber Sweet-Sour Glaze Pool -->
+  <ellipse cx="200" cy="246" rx="112" ry="48" fill="url(#gbr-glaze)"/>
+
+  <!-- Piled Crisp Golden-Amber Double-Fried Pork Slices (Guobaorou) -->
+  <g fill="url(#gbr-pork)" stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <!-- Back Left Slice -->
+    <path d="M108 228 C114 192, 166 184, 182 212 C188 234, 134 254, 108 228 Z"/>
+    <!-- Back Right Slice -->
+    <path d="M214 214 C232 184, 286 194, 290 228 C272 254, 218 242, 214 214 Z"/>
+    <!-- Center Tall Hero Slice -->
+    <path d="M148 196 C168 158, 236 158, 250 198 C242 228, 162 232, 148 196 Z"/>
+    <!-- Front Left Slice -->
+    <path d="M124 248 C142 218, 200 218, 212 246 C198 272, 136 274, 124 248 Z"/>
+    <!-- Front Right Slice -->
+    <path d="M196 244 C214 216, 272 218, 282 246 C268 272, 206 272, 196 244 Z"/>
+  </g>
+
+  <!-- Glossy Translucent Amber Glaze Specular Highlights -->
+  <g fill="none" stroke="#FFF9D6" stroke-width="4.5" stroke-linecap="round" opacity="0.88">
+    <path d="M168 184 Q194 172 224 184"/>
+    <path d="M124 216 Q144 204 164 212"/>
+    <path d="M236 208 Q256 204 272 218"/>
+    <path d="M146 242 Q170 232 192 242"/>
+    <path d="M216 240 Q240 232 262 242"/>
+  </g>
+
+  <!-- Julienned Ginger, Carrot & Scallion Strips Garnish -->
+  <g stroke-width="3" stroke-linecap="round">
+    <!-- Carrot Strips (Vibrant Orange-Red) -->
+    <line x1="166" y1="196" x2="206" y2="214" stroke="#E64A28"/>
+    <line x1="214" y1="186" x2="246" y2="212" stroke="#E64A28"/>
+    <line x1="154" y1="234" x2="192" y2="254" stroke="#E64A28"/>
+    <!-- Ginger Strips (Pale Gold) -->
+    <line x1="184" y1="188" x2="220" y2="202" stroke="#FFF0A8"/>
+    <line x1="202" y1="226" x2="240" y2="246" stroke="#FFF0A8"/>
+    <!-- Scallion / Cilantro Strips (Fresh Green) -->
+    <line x1="176" y1="212" x2="218" y2="196" stroke="#419B4A"/>
+    <line x1="138" y1="226" x2="174" y2="242" stroke="#419B4A"/>
+    <line x1="224" y1="232" x2="262" y2="220" stroke="#419B4A"/>
+  </g>
+</svg>

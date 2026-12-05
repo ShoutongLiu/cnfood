@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="nw-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A2736"/>
+      <stop offset="35%" stop-color="#A64632"/>
+      <stop offset="72%" stop-color="#E6833A"/>
+      <stop offset="100%" stop-color="#F7C972"/>
+    </linearGradient>
+    <radialGradient id="nw-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#F5A642" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nw-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C6E58"/>
+      <stop offset="100%" stop-color="#543D2E"/>
+    </linearGradient>
+    <linearGradient id="nw-eave" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4D423E"/>
+      <stop offset="100%" stop-color="#29221F"/>
+    </linearGradient>
+    <radialGradient id="nw-lantern-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD875" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#D94E3B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm Terracotta Amber Dusk Sky -->
+  <rect width="640" height="360" fill="url(#nw-sky)"/>
+  <circle cx="320" cy="186" r="132" fill="url(#nw-sun)"/>
+  <circle cx="320" cy="186" r="48" fill="#FFF3CC" opacity="0.9"/>
+
+  <!-- Guochao Amber Clouds -->
+  <g fill="#F8C87A" opacity="0.45" stroke="#FFF2D6" stroke-width="1.5">
+    <path d="M62 78 C78 62, 108 62, 122 76 C138 70, 160 76, 164 88 C142 92, 82 92, 62 78 Z"/>
+    <path d="M462 66 C478 52, 506 52, 520 64 C536 58, 558 64, 562 76 C540 80, 480 80, 462 66 Z"/>
+  </g>
+
+  <!-- Xi'an Drum Tower Silhouette (Center Background) -->
+  <g fill="#422B26" stroke="#23201E" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="242" y="198" width="156" height="64"/>
+    <!-- Lower Grand Eave -->
+    <path d="M214 202 Q320 174 426 202 L412 210 Q320 188 228 210 Z"/>
+    <!-- Upper Pavilion -->
+    <rect x="266" y="156" width="108" height="34"/>
+    <!-- Upper Sweeping Tang-Style Eave -->
+    <path d="M236 160 Q320 130 404 160 L392 168 Q320 144 248 168 Z"/>
+    <!-- Top Ridge & Finial -->
+    <path d="M276 134 Q320 114 364 134 Z"/>
+    <rect x="316" y="106" width="8" height="18" rx="2"/>
+    <!-- Warm Glowing Archway Windows -->
+    <rect x="284" y="220" width="20" height="34" rx="10" fill="#F8C464"/>
+    <rect x="310" y="216" width="20" height="38" rx="10" fill="#F8C464"/>
+    <rect x="336" y="220" width="20" height="34" rx="10" fill="#F8C464"/>
+  </g>
+
+  <!-- Ancient Chang'an Crenellated City Wall -->
+  <g stroke="#23201E" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M0 248 L22 248 L22 234 L46 234 L46 248 L72 248 L72 234 L96 234 L96 248 L122 248 L122 234 L146 234 L146 248 L172 248 L172 234 L196 234 L196 248 L222 248 L222 234 L246 234 L246 248 L394 248 L394 234 L418 234 L418 248 L444 248 L444 234 L468 234 L468 248 L494 248 L494 234 L518 234 L518 248 L544 248 L544 234 L568 234 L568 248 L594 248 L594 234 L618 234 L618 248 L640 248 L640 360 L0 360 Z" fill="url(#nw-wall)"/>
+    <!-- City Wall Gate Arch -->
+    <path d="M276 360 L276 296 A44 44 0 0 1 364 296 L364 360 Z" fill="#2E1C16"/>
+    <!-- Brick Courses -->
+    <g stroke="#3A281E" stroke-width="1.5" opacity="0.5">
+      <line x1="0" y1="274" x2="640" y2="274"/>
+      <line x1="0" y1="302" x2="276" y2="302"/>
+      <line x1="364" y1="302" x2="640" y2="302"/>
+      <line x1="0" y1="330" x2="276" y2="330"/>
+      <line x1="364" y1="330" x2="640" y2="330"/>
+    </g>
+  </g>
+
+  <!-- Foreground Golden Wheat Sheaves (Left & Right) -->
+  <g stroke="#23201E" stroke-width="2" stroke-linecap="round">
+    <!-- Left Wheat Sheaf -->
+    <path d="M48 360 Q64 300 84 252" fill="none" stroke="#C98A28" stroke-width="3.5"/>
+    <path d="M62 360 Q82 308 112 266" fill="none" stroke="#D99B32" stroke-width="3.5"/>
+    <path d="M36 360 Q44 306 54 264" fill="none" stroke="#E8A838" stroke-width="3.5"/>
+    <g fill="#F5C356">
+      <ellipse cx="82" cy="256" rx="5" ry="10" transform="rotate(24 82 256)"/>
+      <ellipse cx="74" cy="272" rx="5" ry="10" transform="rotate(20 74 272)"/>
+      <ellipse cx="110" cy="270" rx="5" ry="10" transform="rotate(34 110 270)"/>
+      <ellipse cx="100" cy="286" rx="5" ry="10" transform="rotate(28 100 286)"/>
+      <ellipse cx="52" cy="268" rx="5" ry="10" transform="rotate(10 52 268)"/>
+      <ellipse cx="48" cy="284" rx="5" ry="10" transform="rotate(10 48 284)"/>
+    </g>
+    <!-- Right Wheat Sheaf -->
+    <path d="M592 360 Q576 300 556 252" fill="none" stroke="#C98A28" stroke-width="3.5"/>
+    <path d="M578 360 Q558 308 528 266" fill="none" stroke="#D99B32" stroke-width="3.5"/>
+    <path d="M604 360 Q596 306 586 264" fill="none" stroke="#E8A838" stroke-width="3.5"/>
+    <g fill="#F5C356">
+      <ellipse cx="558" cy="256" rx="5" ry="10" transform="rotate(-24 558 256)"/>
+      <ellipse cx="566" cy="272" rx="5" ry="10" transform="rotate(-20 566 272)"/>
+      <ellipse cx="530" cy="270" rx="5" ry="10" transform="rotate(-34 530 270)"/>
+      <ellipse cx="540" cy="286" rx="5" ry="10" transform="rotate(-28 540 286)"/>
+      <ellipse cx="588" cy="268" rx="5" ry="10" transform="rotate(-10 588 268)"/>
+      <ellipse cx="592" cy="284" rx="5" ry="10" transform="rotate(-10 592 284)"/>
+    </g>
+  </g>
+
+  <!-- Overhead Sweeping Eave & Red Chang'an Paper Lanterns -->
+  <path d="M0 0 L640 0 L640 24 Q320 42 0 24 Z" fill="url(#nw-eave)" stroke="#23201E" stroke-width="3"/>
+
+  <!-- Left Red Paper Lantern -->
+  <g>
+    <circle cx="148" cy="112" r="54" fill="url(#nw-lantern-glow)"/>
+    <line x1="148" y1="22" x2="148" y2="72" stroke="#23201E" stroke-width="3"/>
+    <rect x="134" y="70" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <rect x="122" y="78" width="52" height="62" rx="20" fill="#D94E3B" stroke="#23201E" stroke-width="3"/>
+    <line x1="122" y1="98" x2="174" y2="98" stroke="#8C1D14" stroke-width="1.8"/>
+    <line x1="122" y1="118" x2="174" y2="118" stroke="#8C1D14" stroke-width="1.8"/>
+    <ellipse cx="140" cy="106" rx="7" ry="16" fill="#FFD98E" opacity="0.45"/>
+    <rect x="134" y="140" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M148 148 L148 176 M143 152 L141 172 M153 152 L155 172" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Red Paper Lantern -->
+  <g>
+    <circle cx="492" cy="112" r="54" fill="url(#nw-lantern-glow)"/>
+    <line x1="492" y1="22" x2="492" y2="72" stroke="#23201E" stroke-width="3"/>
+    <rect x="478" y="70" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <rect x="466" y="78" width="52" height="62" rx="20" fill="#D94E3B" stroke="#23201E" stroke-width="3"/>
+    <line x1="466" y1="98" x2="518" y2="98" stroke="#8C1D14" stroke-width="1.8"/>
+    <line x1="466" y1="118" x2="518" y2="118" stroke="#8C1D14" stroke-width="1.8"/>
+    <ellipse cx="484" cy="106" rx="7" ry="16" fill="#FFD98E" opacity="0.45"/>
+    <rect x="478" y="140" width="28" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M492 148 L492 176 M487 152 L485 172 M497 152 L499 172" stroke="#E8A838" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

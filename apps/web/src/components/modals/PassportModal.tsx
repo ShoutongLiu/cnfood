@@ -13,13 +13,19 @@ interface PassportModalProps {
   onClose: () => void;
 }
 
-type ChapterFilter = 'all' | 'ch1_beijing' | 'ch2_sichuan' | 'ch3_hunan';
+type ChapterFilter = 'all' | ChapterId;
 
 const FILTER_TABS: { id: ChapterFilter; zh: string; en: string }[] = [
-  { id: 'all', zh: '全部 (12)', en: 'All (12)' },
-  { id: 'ch1_beijing', zh: '京津', en: 'Beijing' },
-  { id: 'ch2_sichuan', zh: '巴蜀', en: 'Sichuan' },
-  { id: 'ch3_hunan', zh: '潇湘', en: 'Hunan' },
+  {
+    id: 'all',
+    zh: `全部 (${PLAYABLE_RECIPE_LIST.length})`,
+    en: `All (${PLAYABLE_RECIPE_LIST.length})`,
+  },
+  ...CHAPTER_REGISTRY.map((ch) => ({
+    id: ch.id as ChapterFilter,
+    zh: ch.city.zh,
+    en: ch.city.en,
+  })),
 ];
 
 export function PassportModal({ save, lang, onClose }: PassportModalProps) {
@@ -259,8 +265,8 @@ export function PassportModal({ save, lang, onClose }: PassportModalProps) {
         </div>
       ) : (
         <>
-          {/* Chapter Filter Tabs */}
-          <div className="flex shrink-0 items-center gap-1.5 border-b border-[#23201E]/20 bg-[#FFF8E7] px-3 py-2">
+          {/* Chapter Filter Tabs (horizontally scrollable across all 8 chapters) */}
+          <div className="guochao-scroll flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-[#23201E]/20 bg-[#FFF8E7] px-3 py-2">
             {FILTER_TABS.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -271,7 +277,7 @@ export function PassportModal({ save, lang, onClose }: PassportModalProps) {
                     soundEngine.unlock();
                     setFilter(tab.id);
                   }}
-                  className={`flex-1 rounded-lg border-2 px-2 py-1 text-[11px] font-black transition-all ${
+                  className={`shrink-0 whitespace-nowrap rounded-lg border-2 px-2.5 py-1 text-[11px] font-black transition-all ${
                     active
                       ? 'border-[#23201E] bg-[#23201E] text-[#E8A838] shadow-[2px_2px_0_#E8A838]'
                       : 'border-[#23201E]/35 bg-[#FBF5E9] text-[#23201E]/80 hover:bg-white'
@@ -283,7 +289,7 @@ export function PassportModal({ save, lang, onClose }: PassportModalProps) {
             })}
           </div>
 
-          {/* 12 Dish Postcard Grid */}
+          {/* 32 Dish Postcard Grid */}
           <div className="guochao-scroll flex-1 overflow-y-auto p-3">
             <div className="grid grid-cols-2 gap-2.5">
               {filteredRecipes.map((recipe) => {

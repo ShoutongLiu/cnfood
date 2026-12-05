@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="gcn-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="gcn-iron" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A4E54"/>
+      <stop offset="100%" stop-color="#22252A"/>
+    </linearGradient>
+    <linearGradient id="gcn-sheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE08B"/>
+      <stop offset="60%" stop-color="#EBB244"/>
+      <stop offset="100%" stop-color="#C98322"/>
+    </linearGradient>
+    <linearGradient id="gcn-sauce" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D94026"/>
+      <stop offset="100%" stop-color="#8C1E0E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#gcn-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#E8A838" opacity="0.12"/>
+
+  <!-- Sizzling Griddle Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M144 114 Q132 90 148 70 Q160 54 146 40"/>
+    <path d="M200 102 Q216 78 200 58 Q186 42 202 28"/>
+    <path d="M256 116 Q270 92 254 72 Q242 58 256 44"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="316" rx="142" ry="20" fill="#23201E" opacity="0.18"/>
+
+  <!-- Sizzling Cast-Iron Street Griddle Plate -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <rect x="64" y="168" width="272" height="142" rx="22" fill="url(#gcn-iron)"/>
+    <rect x="78" y="182" width="244" height="114" rx="14" fill="#2F3338" stroke="#5E646E" stroke-width="2"/>
+  </g>
+
+  <!-- Folded Golden Egg-Coated Cold Noodle Sheet (Kaolengmian) -->
+  <g transform="translate(200 236) rotate(-4) translate(-200 -236)">
+    <!-- Folded Noodle Sheet Body -->
+    <rect x="102" y="188" width="196" height="96" rx="12" fill="url(#gcn-sheet)" stroke="#23201E" stroke-width="4.5"/>
+    <!-- Cut Bite-Sized Segments -->
+    <g stroke="#23201E" stroke-width="3">
+      <line x1="152" y1="188" x2="152" y2="284"/>
+      <line x1="202" y1="188" x2="202" y2="284"/>
+      <line x1="252" y1="188" x2="252" y2="284"/>
+    </g>
+
+    <!-- Brushed Savory-Sweet Chili Garlic Sauce Glaze -->
+    <path d="M114 214 Q160 198 206 212 Q248 224 286 208 Q290 256 266 266 Q204 276 130 264 Q108 254 114 214 Z" fill="url(#gcn-sauce)" opacity="0.88"/>
+    <path d="M126 212 Q168 202 212 212" fill="none" stroke="#FFB899" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Sliced Grilled Sausage Rounds Peeking Out -->
+    <g fill="#E66454" stroke="#23201E" stroke-width="2.5">
+      <ellipse cx="130" cy="232" rx="12" ry="9" transform="rotate(-15 130 232)"/>
+      <ellipse cx="178" cy="224" rx="12" ry="9" transform="rotate(12 178 224)"/>
+      <ellipse cx="228" cy="238" rx="12" ry="9" transform="rotate(-10 228 238)"/>
+      <ellipse cx="272" cy="226" rx="11" ry="8" transform="rotate(18 272 226)"/>
+    </g>
+
+    <!-- Chopped Fresh Cilantro & Scallions -->
+    <g fill="#419B4A" stroke="#23201E" stroke-width="1.8">
+      <rect x="136" y="246" width="13" height="6" rx="3" transform="rotate(-18 142 249)"/>
+      <rect x="184" y="242" width="14" height="6" rx="3" transform="rotate(14 191 245)"/>
+      <rect x="218" y="216" width="13" height="6" rx="3" transform="rotate(-12 224 219)"/>
+      <rect x="258" y="248" width="13" height="6" rx="3" transform="rotate(22 264 251)"/>
+      <rect x="158" y="212" width="12" height="6" rx="3" transform="rotate(16 164 215)"/>
+    </g>
+
+    <!-- Toasted White Sesame Seeds -->
+    <g fill="#FFFDF5" stroke="#23201E" stroke-width="1">
+      <ellipse cx="146" cy="222" rx="3" ry="1.6" transform="rotate(20 146 222)"/>
+      <ellipse cx="196" cy="228" rx="3" ry="1.6" transform="rotate(-18 196 228)"/>
+      <ellipse cx="244" cy="226" rx="3" ry="1.6" transform="rotate(14 244 226)"/>
+      <ellipse cx="212" cy="254" rx="3" ry="1.6" transform="rotate(-24 212 254)"/>
+      <ellipse cx="166" cy="256" rx="3" ry="1.6" transform="rotate(26 166 256)"/>
+    </g>
+  </g>
+</svg>

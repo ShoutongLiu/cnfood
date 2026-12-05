@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="jn-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8DDD8"/>
+      <stop offset="48%" stop-color="#EBF2EC"/>
+      <stop offset="100%" stop-color="#FBF5E9"/>
+    </linearGradient>
+    <linearGradient id="jn-water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A8F86"/>
+      <stop offset="55%" stop-color="#2E7D73"/>
+      <stop offset="100%" stop-color="#1E544E"/>
+    </linearGradient>
+    <linearGradient id="jn-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBF7EE"/>
+      <stop offset="100%" stop-color="#E5DDD0"/>
+    </linearGradient>
+    <radialGradient id="jn-lantern-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE28A" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#E8A838" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jn-bridge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDD5C7"/>
+      <stop offset="100%" stop-color="#9E9689"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Misty Jiangnan Morning Sky -->
+  <rect width="640" height="360" fill="url(#jn-sky)"/>
+
+  <!-- Distant Ink-Wash Misty Hills -->
+  <path d="M0 176 Q110 124 220 162 Q340 112 470 156 Q560 126 640 160 L640 240 L0 240 Z" fill="#9BB8B2" opacity="0.45"/>
+  <path d="M0 198 Q150 158 310 192 Q470 148 640 186 L640 250 L0 250 Z" fill="#7CA099" opacity="0.4"/>
+
+  <!-- Guochao Misty Clouds -->
+  <g fill="#FFFFFF" opacity="0.65" stroke="#9BB8B2" stroke-width="1.2">
+    <path d="M126 78 C140 66, 168 66, 180 78 C196 72, 218 78, 222 88 C200 92, 144 92, 126 78 Z"/>
+    <path d="M412 66 C426 54, 456 54, 470 66 C486 60, 506 66, 510 76 C488 80, 430 80, 412 66 Z"/>
+  </g>
+
+  <!-- Pingjiang Road Canal Water -->
+  <rect x="0" y="254" width="640" height="106" fill="url(#jn-water)"/>
+  <!-- Water Reflections & Ripples -->
+  <g stroke="#B8DFD8" stroke-width="2" stroke-linecap="round" opacity="0.5">
+    <line x1="186" y1="274" x2="246" y2="274"/>
+    <line x1="378" y1="286" x2="442" y2="286"/>
+    <line x1="264" y1="304" x2="348" y2="304"/>
+    <line x1="142" y1="324" x2="210" y2="324"/>
+    <line x1="418" y1="336" x2="498" y2="336"/>
+  </g>
+
+  <!-- Arched Stone Bridge (Center Midground) -->
+  <g stroke="#23201E" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M196 266 Q320 192 444 266 L444 274 L392 274 A72 52 0 0 0 248 274 L196 274 Z" fill="url(#jn-bridge)"/>
+    <path d="M214 252 Q320 188 426 252" fill="none" stroke="#6E675E" stroke-width="3"/>
+    <!-- Bridge Stone Railings -->
+    <line x1="256" y1="226" x2="256" y2="238"/>
+    <line x1="296" y1="210" x2="296" y2="222"/>
+    <line x1="344" y1="210" x2="344" y2="222"/>
+    <line x1="384" y1="226" x2="384" y2="238"/>
+  </g>
+
+  <!-- Left White-Washed Wall & Black-Tiled Horse-Head Gables (Matouqiang) -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <!-- Stepped Matouqiang Gable -->
+    <path d="M0 102 L72 102 L72 126 L124 126 L124 152 L176 152 L176 266 L0 266 Z" fill="url(#jn-wall)"/>
+    <!-- Black Tile Caps -->
+    <path d="M-4 96 L80 96 L74 106 L-4 106 Z" fill="#2E343B"/>
+    <path d="M68 120 L132 120 L126 130 L68 130 Z" fill="#2E343B"/>
+    <path d="M120 146 L184 146 L178 156 L120 156 Z" fill="#2E343B"/>
+    <!-- Dark Wooden Lattice Window -->
+    <rect x="44" y="176" width="84" height="58" rx="3" fill="#F8D286"/>
+    <g stroke="#3A2820" stroke-width="2.5">
+      <rect x="44" y="176" width="84" height="58" fill="none"/>
+      <line x1="86" y1="176" x2="86" y2="234"/>
+      <line x1="44" y1="205" x2="128" y2="205"/>
+      <line x1="65" y1="176" x2="65" y2="234"/>
+      <line x1="107" y1="176" x2="107" y2="234"/>
+    </g>
+    <!-- Stone Canal Bank -->
+    <rect x="0" y="256" width="190" height="24" fill="#9E9689"/>
+  </g>
+
+  <!-- Right White-Washed Wall & Horse-Head Gables -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <path d="M640 94 L568 94 L568 120 L516 120 L516 148 L464 148 L464 266 L640 266 Z" fill="url(#jn-wall)"/>
+    <path d="M560 88 L644 88 L644 98 L566 98 Z" fill="#2E343B"/>
+    <path d="M508 114 L572 114 L572 124 L514 124 Z" fill="#2E343B"/>
+    <path d="M456 142 L520 142 L520 152 L462 152 Z" fill="#2E343B"/>
+    <!-- Circular Moon Gate Window -->
+    <circle cx="554" cy="196" r="30" fill="#F8D286"/>
+    <path d="M524 196 L584 196 M554 166 L554 226" stroke="#3A2820" stroke-width="2.5"/>
+    <rect x="450" y="256" width="190" height="24" fill="#9E9689"/>
+  </g>
+
+  <!-- Traditional Black-Awning Canal Boat (Wupeng Boat) with Glowing Lantern -->
+  <g>
+    <circle cx="292" cy="294" r="38" fill="url(#jn-lantern-glow)"/>
+    <path d="M242 316 Q320 338 398 314 L384 334 Q320 350 256 334 Z" fill="#523628" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M286 316 C294 286, 356 286, 364 316 Z" fill="#2B3036" stroke="#23201E" stroke-width="2.5"/>
+    <!-- Boat Lantern -->
+    <line x1="292" y1="286" x2="292" y2="296" stroke="#23201E" stroke-width="2"/>
+    <ellipse cx="292" cy="304" rx="10" ry="11" fill="#D94E3B" stroke="#23201E" stroke-width="2"/>
+    <ellipse cx="290" cy="302" rx="4" ry="6" fill="#FFE08C" opacity="0.75"/>
+    <!-- Warm Water Reflection of Boat Lantern -->
+    <ellipse cx="292" cy="346" rx="18" ry="5" fill="#FFD97D" opacity="0.55"/>
+  </g>
+
+  <!-- Overhead Curved Black-Tiled Eave Accent & Hanging Lanterns -->
+  <path d="M0 0 L640 0 L640 20 Q320 34 0 20 Z" fill="#2B3036" stroke="#23201E" stroke-width="3"/>
+
+  <!-- Graceful Weeping Willow Branches Framing Top Left & Right -->
+  <g fill="none" stroke="#3B7A57" stroke-width="2.5" stroke-linecap="round">
+    <path d="M26 16 Q54 88 38 168"/>
+    <path d="M62 18 Q92 98 78 188"/>
+    <path d="M102 22 Q126 78 118 142"/>
+    <path d="M608 16 Q582 92 598 176"/>
+    <path d="M568 18 Q542 86 554 162"/>
+  </g>
+  <!-- Willow Leaves -->
+  <g fill="#5CA86F" stroke="#23201E" stroke-width="1.2">
+    <ellipse cx="44" cy="76" rx="4" ry="10" transform="rotate(-18 44 76)"/>
+    <ellipse cx="38" cy="116" rx="4" ry="10" transform="rotate(14 38 116)"/>
+    <ellipse cx="84" cy="94" rx="4" ry="10" transform="rotate(-14 84 94)"/>
+    <ellipse cx="78" cy="144" rx="4" ry="10" transform="rotate(16 78 144)"/>
+    <ellipse cx="116" cy="84" rx="3.5" ry="9" transform="rotate(-12 116 84)"/>
+    <ellipse cx="592" cy="86" rx="4" ry="10" transform="rotate(18 592 86)"/>
+    <ellipse cx="598" cy="134" rx="4" ry="10" transform="rotate(-15 598 134)"/>
+    <ellipse cx="552" cy="108" rx="4" ry="10" transform="rotate(12 552 108)"/>
+  </g>
+</svg>

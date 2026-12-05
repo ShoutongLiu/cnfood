@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="dp-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="dp-celadon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7BAEA3"/>
+      <stop offset="50%" stop-color="#B5D9D0"/>
+      <stop offset="100%" stop-color="#609489"/>
+    </linearGradient>
+    <linearGradient id="dp-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D94E2A"/>
+      <stop offset="50%" stop-color="#9E2A14"/>
+      <stop offset="100%" stop-color="#5C1508"/>
+    </linearGradient>
+    <linearGradient id="dp-sauce" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C3312"/>
+      <stop offset="100%" stop-color="#4A1706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion Backdrop -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#dp-bg)" stroke="#2E7D73" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <circle cx="200" cy="196" r="126" fill="#2E7D73" opacity="0.1"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M156 106 Q144 82 160 64 Q172 48 158 34"/>
+    <path d="M204 94 Q218 72 202 52 Q188 36 204 22"/>
+    <path d="M248 108 Q260 86 246 66 Q234 52 248 38"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="322" rx="112" ry="18" fill="#23201E" opacity="0.18"/>
+
+  <!-- Longquan Celadon Porcelain Bowl -->
+  <g stroke="#23201E" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M148 308 L252 308 L244 322 L156 322 Z" fill="#6D9E93"/>
+    <path d="M84 220 C84 294, 134 312, 200 312 C266 312, 316 294, 316 220 Z" fill="url(#dp-celadon)"/>
+    <ellipse cx="200" cy="220" rx="116" ry="52" fill="#D2ECE5"/>
+    <!-- Rich Amber Braising Sauce -->
+    <ellipse cx="200" cy="224" rx="102" ry="42" fill="url(#dp-sauce)"/>
+    <path d="M124 236 Q168 256 226 254" fill="none" stroke="#E8A838" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Glossy Mahogany Square of Layered Dongpo Pork Belly -->
+  <g stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <!-- Left Layered Side Face (Lean / Fat / Lean) -->
+    <polygon points="122,172 200,206 200,256 122,222" fill="#9E3F24"/>
+    <!-- Fat Layer Stripe Left -->
+    <polygon points="122,188 200,222 200,236 122,202" fill="#F2D0B6" stroke="none"/>
+    <line x1="122" y1="188" x2="200" y2="222" stroke="#5C1D0E" stroke-width="2"/>
+    <line x1="122" y1="202" x2="200" y2="236" stroke="#5C1D0E" stroke-width="2"/>
+
+    <!-- Right Layered Side Face -->
+    <polygon points="278,172 200,206 200,256 278,222" fill="#7D2D16"/>
+    <!-- Fat Layer Stripe Right -->
+    <polygon points="278,188 200,222 200,236 278,202" fill="#E3BC9E" stroke="none"/>
+    <line x1="278" y1="188" x2="200" y2="222" stroke="#4A1508" stroke-width="2"/>
+    <line x1="278" y1="202" x2="200" y2="236" stroke="#4A1508" stroke-width="2"/>
+
+    <!-- Re-stroke Side Outlines -->
+    <polygon points="122,172 200,206 200,256 122,222" fill="none"/>
+    <polygon points="278,172 200,206 200,256 278,222" fill="none"/>
+
+    <!-- Glossy Mahogany Caramelized Pork Skin Top -->
+    <path d="M122 172 Q200 126 278 172 Q200 214 122 172 Z" fill="url(#dp-skin)"/>
+
+    <!-- Crosswise Green Bamboo Grass String (Zongye String) -->
+    <path d="M158 152 Q200 172 242 190 L242 238" fill="none" stroke="#58A855" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M158 152 Q200 172 242 190 L242 238" fill="none" stroke="#23201E" stroke-width="2"/>
+    <path d="M242 152 Q200 172 158 190 L158 238" fill="none" stroke="#6EC26B" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M242 152 Q200 172 158 190 L158 238" fill="none" stroke="#23201E" stroke-width="2"/>
+    <!-- Center Knot -->
+    <circle cx="200" cy="172" r="7" fill="#6EC26B" stroke="#23201E" stroke-width="2.5"/>
+  </g>
+
+  <!-- Mirror-Like Glossy Glaze Highlights on Pork Skin -->
+  <path d="M148 164 Q172 150 194 156" fill="none" stroke="#FFD6A8" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M214 160 Q234 156 250 166" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Small Emerald Bok Choy Garnish Leaf on Side -->
+  <path d="M276 232 Q302 214 306 234 Q296 250 272 244 Z" fill="#4BA64F" stroke="#23201E" stroke-width="3"/>
+</svg>
