@@ -488,6 +488,11 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
     swipedThisDragRef.current = false;
   };
 
+  const handlePointerCancel = () => {
+    swipeStartRef.current = null;
+    swipedThisDragRef.current = false;
+  };
+
   const actionLabel =
     step.mode === 'poke_holes'
       ? lang === 'zh'
@@ -517,7 +522,7 @@ export function ChopGame({ step, lang, onComplete }: MinigameProps<'chop'>) {
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
         />
         {doneBanner && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#23201E]/15">

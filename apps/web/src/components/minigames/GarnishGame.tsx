@@ -95,9 +95,7 @@ export function GarnishGame({ step, lang, modifier, onComplete }: MinigameProps<
     const matchedExtra = bonusTapsRef.current >= 2;
     const stepScore = matchedExtra ? 100 : Math.min(98, Math.max(88, Math.round(92 + bonusTapsRef.current * 4)));
     const modifierMatched =
-      modifier === 'extra_rich_topping' || Boolean(step.bonusTapLabel)
-        ? matchedExtra
-        : undefined;
+      modifier === 'extra_rich_topping' ? matchedExtra : undefined;
 
     completeTimerRef.current = window.setTimeout(() => {
       onComplete({ stepScore, modifierMatched });

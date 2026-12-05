@@ -1,7 +1,7 @@
 // apps/web/src/components/minigames/SeasonGame.tsx
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CONDIMENT_META,
   MODIFIER_META,
@@ -21,6 +21,17 @@ export function SeasonGame({ step, lang, modifier, onComplete }: MinigameProps<'
   const completedRef = useRef(false);
   const popSeqRef = useRef(0);
   const totalClicksRef = useRef(0);
+  const popTimersRef = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    const timers = popTimersRef.current;
+    return () => {
+      for (const timerId of timers) {
+        window.clearTimeout(timerId);
+      }
+      timers.clear();
+    };
+  }, []);
 
   const [counts, setCounts] = useState<Partial<Record<CondimentId, number>>>({});
   const [pops, setPops] = useState<FloatPop[]>([]);
@@ -40,9 +51,11 @@ export function SeasonGame({ step, lang, modifier, onComplete }: MinigameProps<'
 
     const popId = ++popSeqRef.current;
     setPops((prev) => [...prev, { id: popId, condiment }]);
-    window.setTimeout(() => {
+    const timerId = window.setTimeout(() => {
+      popTimersRef.current.delete(timerId);
       setPops((prev) => prev.filter((p) => p.id !== popId));
     }, 550);
+    popTimersRef.current.add(timerId);
   };
 
   const handleReset = () => {

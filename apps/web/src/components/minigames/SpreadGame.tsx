@@ -119,7 +119,7 @@ export function SpreadGame({ step, lang, onComplete }: MinigameProps<'spread'>) 
     let lastTs = performance.now();
 
     const render = (ts: number) => {
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (ts - lastTs) / 1000));
       lastTs = ts;
 
       const canvas = canvasRef.current;

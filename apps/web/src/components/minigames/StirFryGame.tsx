@@ -48,6 +48,7 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
   const piecesRef = useRef<WokPiece[]>([]);
   const flamesRef = useRef<FlamePuff[]>([]);
   const completeTimerRef = useRef<number | null>(null);
+  const warningTimerRef = useRef<number | null>(null);
 
   const [progressPct, setProgressPct] = useState(0);
   const [wokHei, setWokHei] = useState(0);
@@ -347,6 +348,9 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
       if (completeTimerRef.current !== null) {
         window.clearTimeout(completeTimerRef.current);
       }
+      if (warningTimerRef.current !== null) {
+        window.clearTimeout(warningTimerRef.current);
+      }
     };
   }, []);
 
@@ -395,7 +399,13 @@ export function StirFryGame({ step, lang, modifier, onComplete }: MinigameProps<
           neatnessRef.current = Math.max(55, neatnessRef.current - 3);
           setNeatness(neatnessRef.current);
           setGentleWarning(true);
-          window.setTimeout(() => setGentleWarning(false), 650);
+          if (warningTimerRef.current !== null) {
+            window.clearTimeout(warningTimerRef.current);
+          }
+          warningTimerRef.current = window.setTimeout(() => {
+            warningTimerRef.current = null;
+            setGentleWarning(false);
+          }, 650);
           for (const p of piecesRef.current) {
             p.vy = -(2.4 + Math.random() * 2);
             p.vx = (Math.random() - 0.5) * 4;
