@@ -157,7 +157,9 @@ export function DishResultCard({
 
   return (
     <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#23201E]/65 p-3 backdrop-blur-[2px]">
-      <div className="guochao-scroll animate-pop-in relative max-h-full w-full overflow-y-auto rounded-2xl border-[3px] border-[#23201E] bg-[#FBF5E9] p-4 shadow-[6px_6px_0_#23201E]">
+      <div className="animate-pop-in relative flex max-h-full w-full flex-col overflow-hidden rounded-2xl border-[3px] border-[#23201E] bg-[#FBF5E9] shadow-[6px_6px_0_#23201E]">
+        {/* Scrollable Result Content */}
+        <div className="guochao-scroll min-h-0 flex-1 overflow-y-auto p-4 pb-3">
         {/* New Passport Stamp / Upgraded Banner */}
         {!isFail && (isNewPassportStamp || isUpgradedGrade) && (
           <div className="mb-3 flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#23201E] bg-gradient-to-r from-[#E8A838] via-[#F7CA63] to-[#E8A838] px-3 py-1.5 text-xs font-black text-[#23201E] shadow-[2px_2px_0_#23201E]">
@@ -441,8 +443,10 @@ export function DishResultCard({
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="mt-4 flex flex-col gap-2">
+        </div>
+
+        {/* Fixed Bottom Action Footer */}
+        <div className="shrink-0 flex flex-col gap-2 border-t-2 border-[#23201E]/15 bg-[#FBF5E9] px-4 py-3 shadow-[0_-4px_12px_rgba(35,32,30,0.08)]">
           {isFail ? (
             <>
               <button
