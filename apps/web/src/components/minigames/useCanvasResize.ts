@@ -14,7 +14,7 @@ export function useCanvasResize(canvasRef: RefObject<HTMLCanvasElement | null>) 
     const sync = () => {
       const rect = parent.getBoundingClientRect();
       const w = Math.max(260, Math.floor(rect.width));
-      const h = Math.max(200, Math.floor(rect.height));
+      const h = Math.max(168, Math.floor(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;

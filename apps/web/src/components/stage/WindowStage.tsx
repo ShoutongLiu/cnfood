@@ -41,7 +41,7 @@ export function WindowStage({
   const modifierMeta = order.modifier ? MODIFIER_META[order.modifier] : null;
 
   return (
-    <section className="relative flex h-[40%] shrink-0 flex-col justify-between overflow-hidden border-b-2 border-[#23201E] bg-[#2B1F1B]">
+    <section className="relative flex h-[38%] min-h-[200px] shrink-0 flex-col justify-between overflow-hidden border-b-2 border-[#23201E] bg-[#2B1F1B]">
       {/* Regional street backdrop */}
       {chapter.windowBgAsset && (
         <img

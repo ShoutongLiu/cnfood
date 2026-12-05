@@ -137,8 +137,8 @@ export function GameStage() {
             onToggleLanguage={() => void toggleLanguage()}
           />
 
-          {/* Main 1-Screen Dual-Zone Stage (40% WindowStage + 60% KitchenBoard) */}
-          <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+          {/* Main Dual-Zone Stage (scrolls vertically on short screens so bottom buttons are always reachable) */}
+          <div className="guochao-scroll flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain">
             <WindowStage
               chapter={chapter}
               level={level}

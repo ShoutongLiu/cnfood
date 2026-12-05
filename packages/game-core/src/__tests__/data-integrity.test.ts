@@ -192,8 +192,9 @@ describe('game-core static data integrity', () => {
       expect(lvl.chapterId).toBe(chapterOf(lvl.levelId));
       const newDish = specOrder[i];
       expect(lvl.orders[0].recipeId).toBe(newDish);
-      const allowed = new Set(specOrder.slice(0, i + 1));
-      for (const o of lvl.orders) expect(allowed.has(o.recipeId)).toBe(true);
+      for (const o of lvl.orders) {
+        expect(o.recipeId, `Level ${lvl.levelId} should only serve ${newDish}`).toBe(newDish);
+      }
       if (i > 0) expect(lvl.firstClearCoins).toBeGreaterThan(LEVELS[i - 1].firstClearCoins);
     });
     expect(LEVELS.slice(0, 3).map((l) => l.firstClearCoins)).toEqual([50, 70, 100]);

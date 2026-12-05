@@ -62,7 +62,7 @@ export function KitchenBoard({
   const isFamous = recipe.category === 'famous_dish';
 
   return (
-    <section className="flex h-[60%] min-h-0 flex-col overflow-hidden bg-xuan-paper px-2.5 pt-2 pb-2.5">
+    <section className="flex min-h-[62%] flex-1 shrink-0 flex-col bg-xuan-paper px-2.5 pt-2 pb-3">
       {/* Top kitchen bar: dish badge + lore button + cookware + teaser ribbon + step progress pills */}
       <div className="mb-1.5 flex shrink-0 flex-col gap-1">
         <div className="flex items-center justify-between gap-1.5">
@@ -161,7 +161,7 @@ export function KitchenBoard({
       </div>
 
       {/* Dynamic Minigame Host */}
-      <div className="min-h-0 flex-1 overflow-hidden">
+      <div className="flex min-h-[300px] flex-1 flex-col">
         {step.type === 'spread' && (
           <SpreadGame
             key={stepKey}
