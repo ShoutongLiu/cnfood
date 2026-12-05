@@ -47,6 +47,29 @@ describe('game-core static data integrity', () => {
       const weightSum = recipe.steps.reduce((sum, s) => sum + s.weight, 0);
       expect(Math.abs(weightSum - 1)).toBeLessThan(1e-6);
 
+      expect(recipe.realPhotoAsset, `${recipe.id}.realPhotoAsset`).toMatch(/^\/assets\/photos\/[a-z0-9-]+\.jpg$/);
+
+      for (const step of recipe.steps) {
+        if (step.type === 'stir_fry' || step.type === 'steam') {
+          expect(step.idealCookSec[0], `${recipe.id} idealCookSec`).toBeLessThan(step.idealCookSec[1]);
+        }
+        if (step.type === 'season') {
+          expect(step.idealGrams.length, `${recipe.id} idealGrams`).toBeGreaterThanOrEqual(step.availableCondiments.length);
+          const avail = new Set(step.availableCondiments);
+          for (const g of step.idealGrams) {
+            expect(avail.has(g.condiment), `${recipe.id} idealGrams condiment ${g.condiment}`).toBe(true);
+            expect(g.minGrams).toBeLessThanOrEqual(g.maxGrams);
+            expect(g.stepGrams).toBeGreaterThan(0);
+          }
+          for (const rule of step.modifierRules ?? []) {
+            for (const ov of rule.gramOverrides ?? []) {
+              expect(avail.has(ov.condiment), `${recipe.id} gramOverrides condiment ${ov.condiment}`).toBe(true);
+              expect(ov.minGrams).toBeLessThanOrEqual(ov.maxGrams);
+            }
+          }
+        }
+      }
+
       for (const field of ['era', 'history', 'influence', 'flavorNotes'] as const) {
         expect(recipe.postcard[field].zh.trim().length, `${recipe.id}.postcard.${field}.zh`).toBeGreaterThan(0);
         expect(recipe.postcard[field].en.trim().length, `${recipe.id}.postcard.${field}.en`).toBeGreaterThan(0);

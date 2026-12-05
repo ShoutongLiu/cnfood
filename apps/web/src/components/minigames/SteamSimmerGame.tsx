@@ -2,7 +2,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MODIFIER_META, t } from '@repo/game-core';
+import { Flame, Timer } from 'lucide-react';
+import { MODIFIER_META, evaluateCookTiming, t, type LocalizedText } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
   drawFishHead,
@@ -15,96 +16,117 @@ import {
 import type { MinigameProps } from './types';
 import { useCanvasResize } from './useCanvasResize';
 
+const STEAM_STEP_LABELS: Record<
+  MinigameProps<'steam'>['step']['mode'],
+  LocalizedText
+> = {
+  syrup_simmer: { zh: '熬糖火候', en: 'Syrup Simmer' },
+  roast_glaze: { zh: '挂炉烤制', en: 'Oven Roasting' },
+  boil_noodles: { zh: '煮面时间', en: 'Noodle Boiling' },
+  pan_sear: { zh: '慢煎火候', en: 'Pan Searing' },
+  deep_fry: { zh: '油炸火候', en: 'Deep Frying' },
+  high_steam: { zh: '猛火清蒸', en: 'High-Heat Steaming' },
+};
+
 export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigameProps<'steam'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
   const completedRef = useRef(false);
-  const phaseRef = useRef(0);
-  const needleValueRef = useRef(50);
+  const startTsRef = useRef<number | null>(null);
+  const elapsedSecRef = useRef(0);
+  const lastTimerUiRef = useRef(-1);
   const lastTickTsRef = useRef(0);
   const completeTimerRef = useRef<number | null>(null);
 
+  const [elapsedSec, setElapsedSec] = useState(0);
   const [lockedResult, setLockedResult] = useState<{
     score: number;
     label: string;
     perfect: boolean;
   } | null>(null);
 
-  const lockHeat = useCallback(() => {
+  const [minIdealSec, maxIdealSec] = step.idealCookSec;
+
+  const stopHeat = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
     soundEngine.unlock();
 
-    const val = needleValueRef.current;
-    const [pMin, pMax] = step.perfectSpot;
-    const [sMin, sMax] = step.sweetSpot;
+    const actualSec = elapsedSecRef.current;
+    const timingRes = evaluateCookTiming({
+      actualSec,
+      idealCookSec: step.idealCookSec,
+      stepLabel: STEAM_STEP_LABELS[step.mode],
+      strictCenterForModifier: modifier === 'crispy_glaze',
+    });
 
-    let stepScore: number;
-    let perfect = false;
+    const isPerfect = timingRes.feedback.status === 'perfect';
     let label: string;
-
-    if (val >= pMin && val <= pMax) {
-      stepScore = 100;
-      perfect = true;
-      label = lang === 'zh' ? '火候绝佳！100分' : 'Perfect Heat! 100';
-      soundEngine.playWokHeiBurst();
-    } else if (val >= sMin && val <= sMax) {
-      stepScore = 88;
-      label = lang === 'zh' ? '恰到好处！88分' : 'Sweet Spot! 88';
-      soundEngine.playCondimentPop(4);
-    } else {
-      const dist = val < sMin ? sMin - val : val - sMax;
-      const decayed = 75 - dist * 0.95;
-      stepScore = Math.round(Math.max(35, Math.min(75, decayed)));
+    if (isPerfect) {
       label =
-        val < sMin
-          ? lang === 'zh'
-            ? `火候稍欠 (${stepScore}分)`
-            : `Underdone (${stepScore})`
-          : lang === 'zh'
-            ? `火候偏老 (${stepScore}分)`
-            : `Overcooked (${stepScore})`;
+        lang === 'zh'
+          ? `火候绝佳！${actualSec.toFixed(1)}s`
+          : `Perfect Heat! ${actualSec.toFixed(1)}s`;
+      soundEngine.playWokHeiBurst();
+    } else if (timingRes.feedback.status === 'too_low') {
+      label =
+        lang === 'zh'
+          ? `出锅偏早 · ${actualSec.toFixed(1)}s`
+          : `Underdone · ${actualSec.toFixed(1)}s`;
       soundEngine.playSizzle(0.2);
+    } else {
+      label =
+        lang === 'zh'
+          ? `火候偏老 · ${actualSec.toFixed(1)}s`
+          : `Overcooked · ${actualSec.toFixed(1)}s`;
+      soundEngine.playSizzle(0.24);
     }
 
     const modifierMatched =
-      modifier === 'crispy_glaze' ? perfect : undefined;
+      modifier === 'crispy_glaze' ? timingRes.perfectCenterHit : undefined;
 
-    setLockedResult({ score: stepScore, label, perfect });
+    setLockedResult({ score: timingRes.timingScore, label, perfect: isPerfect });
 
     completeTimerRef.current = window.setTimeout(() => {
-      onComplete({ stepScore, modifierMatched });
+      onComplete({
+        stepScore: timingRes.timingScore,
+        modifierMatched,
+        feedbacks: [timingRes.feedback],
+      });
     }, 420);
-  }, [lang, modifier, onComplete, step.perfectSpot, step.sweetSpot]);
+  }, [lang, modifier, onComplete, step.idealCookSec, step.mode]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
-        lockHeat();
+        stopHeat();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lockHeat]);
+  }, [stopHeat]);
 
   useEffect(() => {
     let rafId = 0;
-    let lastTs = performance.now();
-
-    const valueToAngle = (v: number) => Math.PI + (Math.max(0, Math.min(100, v)) / 100) * Math.PI;
 
     const render = (ts: number) => {
-      const dt = Math.max(0, Math.min(0.05, (ts - lastTs) / 1000));
-      lastTs = ts;
+      if (startTsRef.current === null) {
+        startTsRef.current = ts;
+      }
 
       if (!completedRef.current) {
-        phaseRef.current += dt * step.cycleSpeed * 2.1;
-        const val = 50 + 50 * Math.sin(phaseRef.current);
-        needleValueRef.current = val;
+        const sec = Math.max(0, (ts - startTsRef.current) / 1000);
+        elapsedSecRef.current = sec;
+        const tenth = Math.floor(sec * 10);
+        if (tenth !== lastTimerUiRef.current) {
+          lastTimerUiRef.current = tenth;
+          setElapsedSec(tenth / 10);
+        }
 
-        if (ts - lastTickTsRef.current > 460) {
+        const bubbleInterval = sec > maxIdealSec ? 260 : sec >= minIdealSec ? 340 : 480;
+        if (ts - lastTickTsRef.current > bubbleInterval) {
           lastTickTsRef.current = ts;
           soundEngine.playBubbleTick();
         }
@@ -118,93 +140,76 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
         ctx.fillStyle = '#FBF5E9';
         ctx.fillRect(0, 0, width, height);
 
+        const sec = elapsedSecRef.current;
+        const midIdeal = (minIdealSec + maxIdealSec) / 2;
+        const doneness = Math.max(0, Math.min(1.6, sec / Math.max(1, midIdeal)));
+        const isAromatic = sec >= minIdealSec * 0.8 && sec <= maxIdealSec + 0.6;
+        const isOverdone = sec > maxIdealSec + 0.6;
+
         const cx = width / 2;
-        const gaugeCy = height * 0.62;
-        const gaugeR = Math.min(width * 0.39, height * 0.52);
+        const potY = height * 0.6;
+        const bobSpeed = isOverdone ? 130 : isAromatic ? 175 : 240;
+        const bob = Math.sin(ts / bobSpeed) * (isAromatic ? 3.2 : 2.2);
 
-        // Outer gauge base arc
-        ctx.beginPath();
-        ctx.arc(cx, gaugeCy, gaugeR, Math.PI, Math.PI * 2);
-        ctx.strokeStyle = '#E5D8C0';
-        ctx.lineWidth = 22;
-        ctx.lineCap = 'round';
-        ctx.stroke();
+        // Warm stove heat halo underneath cookware
+        const haloRadius = Math.min(width * 0.36, 120);
+        const haloGrad = ctx.createRadialGradient(cx, potY + 12, 12, cx, potY + 12, haloRadius);
+        if (isOverdone) {
+          haloGrad.addColorStop(0, 'rgba(217, 78, 59, 0.38)');
+          haloGrad.addColorStop(1, 'rgba(217, 78, 59, 0)');
+        } else if (isAromatic) {
+          haloGrad.addColorStop(0, 'rgba(232, 168, 56, 0.42)');
+          haloGrad.addColorStop(1, 'rgba(232, 168, 56, 0)');
+        } else {
+          haloGrad.addColorStop(0, 'rgba(232, 168, 56, 0.18)');
+          haloGrad.addColorStop(1, 'rgba(232, 168, 56, 0)');
+        }
+        ctx.fillStyle = haloGrad;
+        ctx.fillRect(0, 0, width, height);
 
-        // Sweet spot arc (teal-green)
+        // Decorative circular Guochao backdrop ring
         ctx.beginPath();
-        ctx.arc(
-          cx,
-          gaugeCy,
-          gaugeR,
-          valueToAngle(step.sweetSpot[0]),
-          valueToAngle(step.sweetSpot[1]),
-        );
-        ctx.strokeStyle = '#2E7D73';
-        ctx.lineWidth = 20;
-        ctx.lineCap = 'butt';
-        ctx.stroke();
-
-        // Perfect spot arc (gilded gold)
-        ctx.beginPath();
-        ctx.arc(
-          cx,
-          gaugeCy,
-          gaugeR,
-          valueToAngle(step.perfectSpot[0]),
-          valueToAngle(step.perfectSpot[1]),
-        );
-        ctx.strokeStyle = '#E8A838';
-        ctx.lineWidth = 22;
-        ctx.stroke();
-
-        // Ink outline border around dial
-        ctx.beginPath();
-        ctx.arc(cx, gaugeCy, gaugeR + 11, Math.PI, Math.PI * 2);
-        ctx.strokeStyle = '#23201E';
+        ctx.arc(cx, potY - 6, Math.min(width * 0.32, height * 0.42), 0, Math.PI * 2);
+        ctx.fillStyle = isOverdone ? '#F5DFD6' : isAromatic ? '#FFF3D1' : '#F3E8D2';
+        ctx.fill();
         ctx.lineWidth = 2.5;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(cx, gaugeCy, gaugeR - 11, Math.PI, Math.PI * 2);
+        ctx.strokeStyle = '#23201E';
         ctx.stroke();
 
-        // Central cookware animation by mode with realistic dish ingredients
-        const potY = gaugeCy + 16;
-        const bob = Math.sin(ts / 220) * 2.5;
         ctx.save();
         if (step.mode === 'high_steam') {
           // Woven bamboo steamer base
           ctx.beginPath();
-          ctx.roundRect(cx - 52, potY - 12, 104, 28, 8);
+          ctx.roundRect(cx - 58, potY - 8, 116, 32, 9);
           ctx.fillStyle = '#D9B071';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
 
-          // Bamboo weave rim line
           ctx.beginPath();
-          ctx.moveTo(cx - 50, potY + 2);
-          ctx.lineTo(cx + 50, potY + 2);
+          ctx.moveTo(cx - 56, potY + 8);
+          ctx.lineTo(cx + 56, potY + 8);
           ctx.strokeStyle = '#9C7338';
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          // Twin-chili steamed fish head inside steamer
-          drawFishHead(ctx, cx, potY - 18 + bob * 0.4, 70, 34, true, 3);
+          drawFishHead(ctx, cx, potY - 16 + bob * 0.4, 78, 38, true, 3);
 
-          // Billowing steam clouds
-          for (let i = 0; i < 3; i++) {
-            const sx = cx - 26 + i * 26;
-            const sy = potY - 38 - ((ts / 28 + i * 18) % 26);
+          // Steam intensifies as time climbs
+          const steamCount = isOverdone ? 6 : isAromatic ? 5 : 3;
+          for (let i = 0; i < steamCount; i++) {
+            const sx = cx - 34 + (i * 68) / Math.max(1, steamCount - 1);
+            const sy = potY - 38 - ((ts / (isAromatic ? 20 : 30) + i * 16) % 34);
             ctx.beginPath();
-            ctx.arc(sx, sy, 8.5, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,0.82)';
+            ctx.arc(sx, sy, isAromatic ? 10 : 8, 0, Math.PI * 2);
+            ctx.fillStyle = isOverdone ? 'rgba(95, 86, 80, 0.55)' : 'rgba(255,255,255,0.85)';
             ctx.fill();
           }
         } else if (step.mode === 'roast_glaze') {
           // Fruitwood brick roast oven arch
           ctx.beginPath();
-          ctx.arc(cx, potY + 6, 44, Math.PI, Math.PI * 2);
+          ctx.arc(cx, potY + 14, 54, Math.PI, Math.PI * 2);
           ctx.closePath();
           ctx.fillStyle = '#B84A39';
           ctx.fill();
@@ -212,27 +217,48 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           ctx.strokeStyle = '#23201E';
           ctx.stroke();
 
-          // Warm glowing oven interior
           ctx.beginPath();
-          ctx.arc(cx, potY + 4, 34, Math.PI, Math.PI * 2);
+          ctx.arc(cx, potY + 12, 42, Math.PI, Math.PI * 2);
           ctx.closePath();
-          ctx.fillStyle = '#4A1F16';
+          ctx.fillStyle = isOverdone ? '#2D0F0A' : '#4A1F16';
           ctx.fill();
 
-          // Realistic lacquered whole Peking roast duck
-          drawRoastDuck(ctx, cx, potY - 10 + bob * 0.45, 52, 30, false);
+          drawRoastDuck(ctx, cx, potY - 6 + bob * 0.45, 62, 34, false);
+
+          // Skin browning overlay: pale raw -> glossy jujube-red -> dark char
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(cx, potY - 6 + bob * 0.45, 29, 15, 0, 0, Math.PI * 2);
+          if (doneness < 0.7) {
+            ctx.fillStyle = `rgba(250, 224, 185, ${(0.7 - doneness) * 0.7})`;
+            ctx.fill();
+          } else if (isOverdone) {
+            ctx.fillStyle = `rgba(30, 16, 10, ${Math.min(0.65, (sec - maxIdealSec) * 0.14)})`;
+            ctx.fill();
+          } else {
+            ctx.fillStyle = 'rgba(217, 78, 59, 0.22)';
+            ctx.fill();
+          }
+          ctx.restore();
         } else {
-          // Pot / wok / griddle with bubbling liquid & real cooking ingredients
+          // Pot / wok / griddle with evolving liquid color & intensifying bubbles
           const liquidColor =
             step.mode === 'syrup_simmer'
-              ? '#D9822B'
+              ? isOverdone
+                ? '#5C260B'
+                : isAromatic
+                  ? '#C86D1F'
+                  : '#E8B86D'
               : step.mode === 'boil_noodles'
                 ? '#F4E4C1'
                 : step.mode === 'deep_fry'
-                  ? '#E8A838'
+                  ? isOverdone
+                    ? '#A86214'
+                    : '#E8A838'
                   : '#544C47';
+
           ctx.beginPath();
-          ctx.roundRect(cx - 52, potY - 14, 104, 30, 14);
+          ctx.roundRect(cx - 58, potY - 12, 116, 34, 15);
           ctx.fillStyle = '#3A3431';
           ctx.fill();
           ctx.lineWidth = 3;
@@ -240,42 +266,52 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.ellipse(cx, potY - 12, 46, 12, 0, 0, Math.PI * 2);
+          ctx.ellipse(cx, potY - 10, 52, 14, 0, 0, Math.PI * 2);
           ctx.fillStyle = liquidColor;
           ctx.fill();
           ctx.stroke();
 
           if (step.mode === 'boil_noodles') {
-            drawNoodleBundle(ctx, cx, potY - 14 + bob * 0.55, 20);
+            drawNoodleBundle(ctx, cx, potY - 12 + bob * 0.55, 22);
           } else if (step.mode === 'pan_sear') {
-            drawRiceCakeBar(ctx, cx - 22, potY - 13 + bob * 0.25, 22, 11, true);
-            drawRiceCakeBar(ctx, cx, potY - 15 - bob * 0.25, 22, 11, true);
-            drawRiceCakeBar(ctx, cx + 22, potY - 12 + bob * 0.25, 22, 11, true);
+            const golden = doneness >= 0.65;
+            drawRiceCakeBar(ctx, cx - 24, potY - 11 + bob * 0.25, 24, 12, golden);
+            drawRiceCakeBar(ctx, cx, potY - 13 - bob * 0.25, 24, 12, golden);
+            drawRiceCakeBar(ctx, cx + 24, potY - 10 + bob * 0.25, 24, 12, golden);
           } else if (step.mode === 'deep_fry') {
-            drawStinkyTofu(ctx, cx - 22, potY - 13 + bob * 0.35, 16, false, false);
-            drawStinkyTofu(ctx, cx, potY - 15 - bob * 0.35, 16, false, false);
-            drawStinkyTofu(ctx, cx + 22, potY - 12 + bob * 0.35, 16, false, false);
+            drawStinkyTofu(ctx, cx - 24, potY - 11 + bob * 0.35, 18, false, false);
+            drawStinkyTofu(ctx, cx, potY - 13 - bob * 0.35, 18, false, false);
+            drawStinkyTofu(ctx, cx + 24, potY - 10 + bob * 0.35, 18, false, false);
           } else if (step.mode === 'syrup_simmer') {
-            // Skewer dipping hawthorn berries into bubbling amber syrup
             ctx.beginPath();
-            ctx.moveTo(cx - 32, potY - 22 + bob * 0.4);
-            ctx.lineTo(cx + 32, potY - 14 + bob * 0.4);
+            ctx.moveTo(cx - 34, potY - 22 + bob * 0.4);
+            ctx.lineTo(cx + 34, potY - 14 + bob * 0.4);
             ctx.strokeStyle = '#D6A45A';
             ctx.lineWidth = 3.5;
             ctx.lineCap = 'round';
             ctx.stroke();
-            drawHawthorn(ctx, cx - 14, potY - 20 + bob * 0.4, 8, true);
-            drawHawthorn(ctx, cx + 4, potY - 17.5 + bob * 0.4, 8, true);
-            drawHawthorn(ctx, cx + 20, potY - 15.5 + bob * 0.4, 8, true);
+            drawHawthorn(ctx, cx - 15, potY - 20 + bob * 0.4, 8.5, isAromatic || isOverdone);
+            drawHawthorn(ctx, cx + 4, potY - 17.5 + bob * 0.4, 8.5, isAromatic || isOverdone);
+            drawHawthorn(ctx, cx + 21, potY - 15.5 + bob * 0.4, 8.5, isAromatic || isOverdone);
           }
 
-          // Rising bubbles
-          for (let i = 0; i < 5; i++) {
-            const bx = cx - 28 + i * 14;
-            const by = potY - 18 - ((ts / 35 + i * 11) % 16);
+          if (isOverdone) {
             ctx.beginPath();
-            ctx.arc(bx, by, 3 + (i % 2), 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 250, 235, 0.85)';
+            ctx.ellipse(cx, potY - 10, 48, 12, 0, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(35, 24, 18, ${Math.min(0.5, (sec - maxIdealSec) * 0.1)})`;
+            ctx.fill();
+          }
+
+          // Rising bubbles / smoke intensify over time
+          const bubbleCount = isOverdone ? 7 : isAromatic ? 6 : 4;
+          for (let i = 0; i < bubbleCount; i++) {
+            const bx = cx - 34 + (i * 68) / Math.max(1, bubbleCount - 1);
+            const by = potY - 18 - ((ts / (isAromatic ? 24 : 38) + i * 11) % 24);
+            ctx.beginPath();
+            ctx.arc(bx, by, 3.2 + (i % 2) * 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = isOverdone
+              ? 'rgba(70, 62, 58, 0.72)'
+              : 'rgba(255, 250, 235, 0.88)';
             ctx.fill();
             ctx.lineWidth = 1.4;
             ctx.strokeStyle = '#23201E';
@@ -283,28 +319,6 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
           }
         }
         ctx.restore();
-
-        // Oscillating needle
-        const needleAngle = valueToAngle(needleValueRef.current);
-        const nx = cx + Math.cos(needleAngle) * (gaugeR + 4);
-        const ny = gaugeCy + Math.sin(needleAngle) * (gaugeR + 4);
-        ctx.beginPath();
-        ctx.moveTo(cx, gaugeCy);
-        ctx.lineTo(nx, ny);
-        ctx.strokeStyle = '#D94E3B';
-        ctx.lineWidth = 4.5;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        // Needle hub
-        ctx.beginPath();
-        ctx.arc(cx, gaugeCy, 8, 0, Math.PI * 2);
-        ctx.fillStyle = '#23201E';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(cx, gaugeCy, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#E8A838';
-        ctx.fill();
       }
 
       rafId = window.requestAnimationFrame(render);
@@ -314,7 +328,7 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [size, step.cycleSpeed, step.mode, step.perfectSpot, step.sweetSpot]);
+  }, [maxIdealSec, minIdealSec, size, step.mode]);
 
   useEffect(() => {
     return () => {
@@ -324,8 +338,29 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
     };
   }, []);
 
+  // Subtle sensory heat cue (no exact target seconds revealed!)
+  const sensoryCue =
+    elapsedSec < minIdealSec * 0.78
+      ? {
+          zh: '升温中…',
+          en: 'Heating…',
+          cls: 'bg-[#EDE0C8] text-[#23201E]',
+        }
+      : elapsedSec <= maxIdealSec + 0.6
+        ? {
+            zh: '香气四溢',
+            en: 'Aromatic',
+            cls: 'bg-[#E8A838] text-[#23201E]',
+          }
+        : {
+            zh: '火候渐老！',
+            en: 'Getting Overdone!',
+            cls: 'bg-[#D94E3B] text-[#FBF5E9]',
+          };
+
   return (
     <div className="flex h-full w-full flex-col gap-2 select-none">
+      {/* Header instruction */}
       <div className="flex items-center justify-between gap-2 rounded-xl border-2 border-[#23201E] bg-[#FBF5E9] px-3 py-1.5 shadow-[2px_2px_0_#23201E]">
         <p className="text-xs font-bold text-[#23201E] leading-snug">{t(step.instruction, lang)}</p>
         {modifier === 'crispy_glaze' && (
@@ -335,11 +370,30 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
         )}
       </div>
 
-      <div className="relative flex-1 min-h-[200px] w-full overflow-hidden rounded-2xl border-2 border-[#23201E] bg-[#FBF5E9] shadow-[3px_3px_0_#23201E]">
+      {/* Live Stopwatch & Sensory Cue Bar */}
+      <div className="flex items-center justify-between rounded-xl border-2 border-[#23201E] bg-[#FFF8E7] px-3 py-1.5 shadow-[2px_2px_0_#23201E]">
+        <div className="flex items-center gap-2">
+          <Timer className="h-4 w-4 text-[#D94E3B]" />
+          <span className="font-guochao text-base font-black text-[#23201E] tabular-nums">
+            {elapsedSec.toFixed(1)}s
+          </span>
+          <span className="text-[10px] font-bold text-[#23201E]/60">
+            {lang === 'zh' ? '凭眼力与直觉停火' : 'Judge by sight & aroma'}
+          </span>
+        </div>
+        <span
+          className={`rounded-full border-2 border-[#23201E] px-2.5 py-0.5 text-[10px] font-black ${sensoryCue.cls}`}
+        >
+          {sensoryCue[lang]}
+        </span>
+      </div>
+
+      {/* Canvas Stage */}
+      <div className="relative flex-1 min-h-[185px] w-full overflow-hidden rounded-2xl border-2 border-[#23201E] bg-[#FBF5E9] shadow-[3px_3px_0_#23201E]">
         <canvas
           ref={canvasRef}
           className="h-full w-full touch-none cursor-pointer"
-          onPointerDown={() => lockHeat()}
+          onPointerDown={() => stopHeat()}
         />
         {lockedResult && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#23201E]/15">
@@ -356,19 +410,23 @@ export function SteamSimmerGame({ step, lang, modifier, onComplete }: MinigamePr
         )}
       </div>
 
+      {/* Stop Heat CTA */}
       <button
         type="button"
-        onClick={lockHeat}
+        onClick={stopHeat}
         disabled={lockedResult !== null}
-        className="w-full rounded-xl border-2 border-[#23201E] bg-[#D94E3B] px-4 py-2.5 text-sm font-black text-[#FBF5E9] shadow-[2px_2px_0_#23201E] active:translate-y-0.5 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#23201E] bg-[#D94E3B] px-4 py-2.5 text-sm font-black text-[#FBF5E9] shadow-[2px_2px_0_#23201E] active:translate-y-0.5 disabled:opacity-60"
       >
-        {step.mode === 'high_steam'
-          ? lang === 'zh'
-            ? '揭盖出锅！'
-            : 'Lift Lid!'
-          : lang === 'zh'
-            ? '精准关火！'
-            : 'Stop Heat!'}
+        <Flame className="h-4 w-4" />
+        <span>
+          {step.mode === 'high_steam'
+            ? lang === 'zh'
+              ? '停火揭盖出锅！'
+              : 'Stop Heat & Lift Lid!'
+            : lang === 'zh'
+              ? '停火出锅！'
+              : 'Stop Heat!'}
+        </span>
       </button>
     </div>
   );

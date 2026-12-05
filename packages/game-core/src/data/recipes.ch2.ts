@@ -10,6 +10,7 @@ export const CH2_RECIPES: RecipeConfig[] = [
     cookware: 'wok',
     basePrice: 42,
     illustrationAsset: '/assets/dishes/mapo-tofu.svg',
+    realPhotoAsset: '/assets/photos/mapo-tofu.jpg',
     steps: [
       {
         type: 'chop', mode: 'dice_soft', ingredient: 'silken_tofu', targetCount: 6, weight: 0.2,
@@ -19,16 +20,37 @@ export const CH2_RECIPES: RecipeConfig[] = [
         type: 'season',
         availableCondiments: ['pixian_douban', 'sichuan_peppercorn', 'chili_oil', 'garlic_mash', 'salt'],
         baseRequired: ['pixian_douban', 'sichuan_peppercorn'],
+        idealGrams: [
+          { condiment: 'pixian_douban', minGrams: 15, maxGrams: 25, stepGrams: 5 },
+          { condiment: 'sichuan_peppercorn', minGrams: 2, maxGrams: 4, stepGrams: 1 },
+          { condiment: 'chili_oil', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'garlic_mash', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'salt', minGrams: 0, maxGrams: 3, stepGrams: 1 },
+        ],
         modifierRules: [
-          { modifier: 'mild_spicy', required: ['pixian_douban'], forbidden: ['chili_oil'] },
-          { modifier: 'extra_spicy', required: ['pixian_douban', 'chili_oil'], minCounts: [{ condiment: 'chili_oil', count: 2 }] },
-          { modifier: 'extra_numbing', required: ['pixian_douban', 'sichuan_peppercorn'], minCounts: [{ condiment: 'sichuan_peppercorn', count: 2 }] },
+          {
+            modifier: 'mild_spicy',
+            required: ['pixian_douban'],
+            forbidden: ['chili_oil'],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['pixian_douban', 'chili_oil'],
+            minCounts: [{ condiment: 'chili_oil', count: 2 }],
+            gramOverrides: [{ condiment: 'chili_oil', minGrams: 15, maxGrams: 25 }],
+          },
+          {
+            modifier: 'extra_numbing',
+            required: ['pixian_douban', 'sichuan_peppercorn'],
+            minCounts: [{ condiment: 'sichuan_peppercorn', count: 2 }],
+            gramOverrides: [{ condiment: 'sichuan_peppercorn', minGrams: 5, maxGrams: 8 }],
+          },
         ],
         instruction: { zh: '郫县豆瓣配花椒面，麻辣按需调节', en: 'Pixian doubanjiang with peppercorn — tune the heat and numbness' },
         weight: 0.3,
       },
       {
-        type: 'stir_fry', mode: 'gentle_push', targetProgress: 100, durationSec: 12, weight: 0.35,
+        type: 'stir_fry', mode: 'gentle_push', targetProgress: 100, durationSec: 12, idealCookSec: [6, 9], weight: 0.35,
         instruction: { zh: '手背般匀速推动锅铲，别让豆腐碎', en: 'Push the spatula slowly and evenly — keep the tofu whole' },
       },
       {
@@ -67,22 +89,48 @@ export const CH2_RECIPES: RecipeConfig[] = [
     cookware: 'pot_steamer',
     basePrice: 36,
     illustrationAsset: '/assets/dishes/dandan-noodles.svg',
+    realPhotoAsset: '/assets/photos/dandan-noodles.jpg',
     steps: [
       {
         type: 'season',
         availableCondiments: ['chili_oil', 'sesame_paste', 'black_vinegar', 'soy_sauce', 'sichuan_peppercorn'],
         baseRequired: ['chili_oil', 'sesame_paste', 'black_vinegar'],
+        idealGrams: [
+          { condiment: 'chili_oil', minGrams: 10, maxGrams: 20, stepGrams: 5 },
+          { condiment: 'sesame_paste', minGrams: 15, maxGrams: 25, stepGrams: 5 },
+          { condiment: 'black_vinegar', minGrams: 10, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'soy_sauce', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'sichuan_peppercorn', minGrams: 0, maxGrams: 3, stepGrams: 1 },
+        ],
         modifierRules: [
-          { modifier: 'no_spicy', required: ['sesame_paste', 'black_vinegar'], forbidden: ['chili_oil'] },
-          { modifier: 'extra_spicy', required: ['chili_oil', 'sesame_paste', 'black_vinegar'], minCounts: [{ condiment: 'chili_oil', count: 2 }] },
-          { modifier: 'extra_vinegar', required: ['chili_oil', 'sesame_paste', 'black_vinegar'], minCounts: [{ condiment: 'black_vinegar', count: 2 }] },
-          { modifier: 'extra_numbing', required: ['chili_oil', 'sesame_paste', 'black_vinegar', 'sichuan_peppercorn'] },
+          {
+            modifier: 'no_spicy',
+            required: ['sesame_paste', 'black_vinegar'],
+            forbidden: ['chili_oil'],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['chili_oil', 'sesame_paste', 'black_vinegar'],
+            minCounts: [{ condiment: 'chili_oil', count: 2 }],
+            gramOverrides: [{ condiment: 'chili_oil', minGrams: 20, maxGrams: 30 }],
+          },
+          {
+            modifier: 'extra_vinegar',
+            required: ['chili_oil', 'sesame_paste', 'black_vinegar'],
+            minCounts: [{ condiment: 'black_vinegar', count: 2 }],
+            gramOverrides: [{ condiment: 'black_vinegar', minGrams: 20, maxGrams: 30 }],
+          },
+          {
+            modifier: 'extra_numbing',
+            required: ['chili_oil', 'sesame_paste', 'black_vinegar', 'sichuan_peppercorn'],
+            gramOverrides: [{ condiment: 'sichuan_peppercorn', minGrams: 3, maxGrams: 6 }],
+          },
         ],
         instruction: { zh: '先在碗底调好红油、芝麻酱与陈醋', en: 'Build the bowl base: chili oil, sesame paste and black vinegar' },
         weight: 0.35,
       },
       {
-        type: 'steam', mode: 'boil_noodles', sweetSpot: [45, 75], perfectSpot: [55, 68], cycleSpeed: 1.1, weight: 0.35,
+        type: 'steam', mode: 'boil_noodles', sweetSpot: [45, 75], perfectSpot: [55, 68], cycleSpeed: 1.1, idealCookSec: [5, 8], weight: 0.35,
         instruction: { zh: '面条煮到爽滑弹牙，及时捞起', en: 'Boil noodles until springy and slippery, then lift out' },
       },
       {
@@ -121,6 +169,7 @@ export const CH2_RECIPES: RecipeConfig[] = [
     cookware: 'wok',
     basePrice: 48,
     illustrationAsset: '/assets/dishes/kung-pao-chicken.svg',
+    realPhotoAsset: '/assets/photos/kung-pao-chicken.jpg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'chicken_and_sauce', targetCount: 6, weight: 0.2,
@@ -130,18 +179,49 @@ export const CH2_RECIPES: RecipeConfig[] = [
         type: 'season',
         availableCondiments: ['soy_sauce', 'black_vinegar', 'sugar', 'chili_oil', 'sichuan_peppercorn', 'salt'],
         baseRequired: ['soy_sauce', 'black_vinegar', 'sugar'],
+        idealGrams: [
+          { condiment: 'soy_sauce', minGrams: 10, maxGrams: 20, stepGrams: 5 },
+          { condiment: 'black_vinegar', minGrams: 10, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'sugar', minGrams: 6, maxGrams: 12, stepGrams: 2 },
+          { condiment: 'chili_oil', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'sichuan_peppercorn', minGrams: 0, maxGrams: 3, stepGrams: 1 },
+          { condiment: 'salt', minGrams: 0, maxGrams: 3, stepGrams: 1 },
+        ],
         modifierRules: [
-          { modifier: 'mild_spicy', required: ['soy_sauce', 'black_vinegar', 'sugar'], forbidden: ['chili_oil'] },
-          { modifier: 'extra_spicy', required: ['soy_sauce', 'black_vinegar', 'sugar', 'chili_oil'], minCounts: [{ condiment: 'chili_oil', count: 2 }] },
-          { modifier: 'extra_numbing', required: ['soy_sauce', 'black_vinegar', 'sugar', 'sichuan_peppercorn'] },
-          { modifier: 'sweet_tooth', required: ['soy_sauce', 'black_vinegar', 'sugar'], minCounts: [{ condiment: 'sugar', count: 2 }] },
-          { modifier: 'extra_vinegar', required: ['soy_sauce', 'black_vinegar', 'sugar'], minCounts: [{ condiment: 'black_vinegar', count: 2 }] },
+          {
+            modifier: 'mild_spicy',
+            required: ['soy_sauce', 'black_vinegar', 'sugar'],
+            forbidden: ['chili_oil'],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['soy_sauce', 'black_vinegar', 'sugar', 'chili_oil'],
+            minCounts: [{ condiment: 'chili_oil', count: 2 }],
+            gramOverrides: [{ condiment: 'chili_oil', minGrams: 15, maxGrams: 25 }],
+          },
+          {
+            modifier: 'extra_numbing',
+            required: ['soy_sauce', 'black_vinegar', 'sugar', 'sichuan_peppercorn'],
+            gramOverrides: [{ condiment: 'sichuan_peppercorn', minGrams: 3, maxGrams: 6 }],
+          },
+          {
+            modifier: 'sweet_tooth',
+            required: ['soy_sauce', 'black_vinegar', 'sugar'],
+            minCounts: [{ condiment: 'sugar', count: 2 }],
+            gramOverrides: [{ condiment: 'sugar', minGrams: 12, maxGrams: 18 }],
+          },
+          {
+            modifier: 'extra_vinegar',
+            required: ['soy_sauce', 'black_vinegar', 'sugar'],
+            minCounts: [{ condiment: 'black_vinegar', count: 2 }],
+            gramOverrides: [{ condiment: 'black_vinegar', minGrams: 20, maxGrams: 30 }],
+          },
         ],
         instruction: { zh: '调出糖醋微辣的“荔枝味”', en: 'Balance sweet, sour and mild heat — the "lychee flavor"' },
         weight: 0.25,
       },
       {
-        type: 'stir_fry', mode: 'wok_toss', targetProgress: 100, durationSec: 10, weight: 0.4,
+        type: 'stir_fry', mode: 'wok_toss', targetProgress: 100, durationSec: 10, idealCookSec: [5, 8], weight: 0.4,
         instruction: { zh: '猛火颠勺，攒足金色锅气', en: 'Toss the wok over fierce flame to build golden wok hei' },
       },
       {
@@ -180,13 +260,14 @@ export const CH2_RECIPES: RecipeConfig[] = [
     cookware: 'griddle',
     basePrice: 34,
     illustrationAsset: '/assets/dishes/brown-sugar-ciba.svg',
+    realPhotoAsset: '/assets/photos/brown-sugar-ciba.jpg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'glutinous_rice_cake', targetCount: 5, weight: 0.2,
         instruction: { zh: '把糯米团拍扁切成条', en: 'Pat and slice the glutinous rice cake into strips' },
       },
       {
-        type: 'steam', mode: 'pan_sear', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.0, weight: 0.4,
+        type: 'steam', mode: 'pan_sear', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.0, idealCookSec: [6, 9], weight: 0.4,
         instruction: { zh: '慢煎到鼓泡金黄', en: 'Pan-sear slowly until puffed and golden' },
       },
       {

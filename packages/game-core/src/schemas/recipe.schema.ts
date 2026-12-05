@@ -29,6 +29,7 @@ export const RecipeStepSchema = z.discriminatedUnion('type', [
     mode: z.enum(['wok_toss', 'gentle_push']),
     targetProgress: z.number().positive(),
     durationSec: z.number().positive(),
+    idealCookSec: z.tuple([z.number().positive(), z.number().positive()]),
     instruction: LocalizedTextSchema,
     weight: z.number().positive(),
   }),
@@ -38,6 +39,7 @@ export const RecipeStepSchema = z.discriminatedUnion('type', [
     sweetSpot: z.tuple([z.number(), z.number()]),
     perfectSpot: z.tuple([z.number(), z.number()]),
     cycleSpeed: z.number().positive(),
+    idealCookSec: z.tuple([z.number().positive(), z.number().positive()]),
     instruction: LocalizedTextSchema,
     weight: z.number().positive(),
   }),
@@ -45,6 +47,14 @@ export const RecipeStepSchema = z.discriminatedUnion('type', [
     type: z.literal('season'),
     availableCondiments: z.array(CondimentIdSchema).min(2),
     baseRequired: z.array(CondimentIdSchema).min(1),
+    idealGrams: z.array(
+      z.object({
+        condiment: CondimentIdSchema,
+        minGrams: z.number().nonnegative(),
+        maxGrams: z.number().nonnegative(),
+        stepGrams: z.number().positive(),
+      }),
+    ),
     modifierRules: z
       .array(
         z.object({
@@ -53,6 +63,15 @@ export const RecipeStepSchema = z.discriminatedUnion('type', [
           forbidden: z.array(CondimentIdSchema).optional(),
           minCounts: z
             .array(z.object({ condiment: CondimentIdSchema, count: z.number().int().positive() }))
+            .optional(),
+          gramOverrides: z
+            .array(
+              z.object({
+                condiment: CondimentIdSchema,
+                minGrams: z.number().nonnegative(),
+                maxGrams: z.number().nonnegative(),
+              }),
+            )
             .optional(),
         }),
       )
@@ -82,6 +101,7 @@ export const RecipeConfigSchema = z.object({
   cookware: z.enum(['griddle', 'wok', 'pot_steamer']),
   basePrice: z.number().int().positive(),
   illustrationAsset: z.string(),
+  realPhotoAsset: z.string(),
   steps: z.array(RecipeStepSchema).min(3),
   postcard: z.object({
     origin: LocalizedTextSchema,

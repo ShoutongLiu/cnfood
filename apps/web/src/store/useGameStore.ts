@@ -4,6 +4,7 @@ import {
   PLAYABLE_RECIPES,
   calculateDishOutcome,
   createInitialSave,
+  type CookingFeedbackItem,
   type DishGrade,
   type PlayableRecipeId,
   type PlayerSave,
@@ -19,6 +20,7 @@ export interface DishOutcomeState {
   grade: DishGrade;
   modifierMatched: boolean;
   earnedCoins: number;
+  feedbacks: CookingFeedbackItem[];
 }
 
 export interface GameStoreState {
@@ -30,6 +32,7 @@ export interface GameStoreState {
   currentOrderIndex: number;
   currentStepIndex: number;
   stepScores: number[];
+  stepFeedbacks: CookingFeedbackItem[];
   currentModifierMatched: boolean;
   lastDishOutcome: DishOutcomeState | null;
   levelOrderScores: number[];
@@ -40,7 +43,11 @@ export interface GameStoreState {
   } | null;
   initGame: () => Promise<void>;
   startLevel: (levelId: number) => void;
-  completeCurrentStep: (result: { stepScore: number; modifierMatched?: boolean }) => Promise<void>;
+  completeCurrentStep: (result: {
+    stepScore: number;
+    modifierMatched?: boolean;
+    feedbacks?: CookingFeedbackItem[];
+  }) => Promise<void>;
   retryCurrentOrder: () => void;
   nextOrderOrSettleLevel: () => Promise<void>;
   toggleLanguage: () => Promise<void>;
@@ -60,6 +67,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
     currentOrderIndex: 0,
     currentStepIndex: 0,
     stepScores: [],
+    stepFeedbacks: [],
     currentModifierMatched: false,
     lastDishOutcome: null,
     levelOrderScores: [],
@@ -75,6 +83,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
         currentOrderIndex: 0,
         currentStepIndex: 0,
         stepScores: [],
+        stepFeedbacks: [],
         currentModifierMatched: false,
         lastDishOutcome: null,
         levelOrderScores: [],
@@ -91,6 +100,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
         currentOrderIndex: 0,
         currentStepIndex: 0,
         stepScores: [],
+        stepFeedbacks: [],
         currentModifierMatched: false,
         lastDishOutcome: null,
         levelOrderScores: [],
@@ -100,7 +110,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
       });
     },
 
-    async completeCurrentStep({ stepScore, modifierMatched }) {
+    async completeCurrentStep({ stepScore, modifierMatched, feedbacks }) {
       const state = get();
       if (isTransitioning || state.phase !== 'cooking') return;
 
@@ -109,12 +119,16 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
       const recipe = PLAYABLE_RECIPES[order.recipeId];
 
       const nextScores = [...state.stepScores, stepScore];
+      const nextFeedbacks = feedbacks?.length
+        ? [...state.stepFeedbacks, ...feedbacks]
+        : state.stepFeedbacks;
       const nextMatched = state.currentModifierMatched || Boolean(modifierMatched);
 
       if (state.currentStepIndex + 1 < recipe.steps.length) {
         set({
           currentStepIndex: state.currentStepIndex + 1,
           stepScores: nextScores,
+          stepFeedbacks: nextFeedbacks,
           currentModifierMatched: nextMatched,
         });
         return;
@@ -134,8 +148,9 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
           set({
             phase: 'dish_result',
             stepScores: nextScores,
+            stepFeedbacks: nextFeedbacks,
             currentModifierMatched: nextMatched,
-            lastDishOutcome: { recipeId: recipe.id, ...outcome },
+            lastDishOutcome: { recipeId: recipe.id, ...outcome, feedbacks: nextFeedbacks },
           });
           return;
         }
@@ -151,8 +166,9 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
           save: updatedSave,
           phase: 'dish_result',
           stepScores: nextScores,
+          stepFeedbacks: nextFeedbacks,
           currentModifierMatched: nextMatched,
-          lastDishOutcome: { recipeId: recipe.id, ...outcome },
+          lastDishOutcome: { recipeId: recipe.id, ...outcome, feedbacks: nextFeedbacks },
         });
       } finally {
         isTransitioning = false;
@@ -165,6 +181,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
         phase: 'cooking',
         currentStepIndex: 0,
         stepScores: [],
+        stepFeedbacks: [],
         currentModifierMatched: false,
         lastDishOutcome: null,
       });
@@ -198,6 +215,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
             currentOrderIndex: state.currentOrderIndex + 1,
             currentStepIndex: 0,
             stepScores: [],
+            stepFeedbacks: [],
             currentModifierMatched: false,
             lastDishOutcome: null,
             levelOrderScores: updatedOrderScores,
@@ -213,6 +231,7 @@ export function createGameStore(repo: GameDataRepository = localRepository) {
         set({
           save: summary.save,
           phase: 'level_clear',
+          stepFeedbacks: [],
           lastDishOutcome: null,
           levelOrderScores: updatedOrderScores,
           lastLevelSummary: {

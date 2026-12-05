@@ -10,6 +10,7 @@ export const CH1_RECIPES: RecipeConfig[] = [
     cookware: 'griddle',
     basePrice: 22,
     illustrationAsset: '/assets/dishes/jianbing.svg',
+    realPhotoAsset: '/assets/photos/jianbing.jpg',
     steps: [
       {
         type: 'spread', mode: 'crepe_circle', targetLoops: 6, weight: 0.35,
@@ -19,12 +20,40 @@ export const CH1_RECIPES: RecipeConfig[] = [
         type: 'season',
         availableCondiments: ['sweet_bean_sauce', 'chili_oil', 'scallion_cilantro'],
         baseRequired: ['sweet_bean_sauce', 'scallion_cilantro'],
+        idealGrams: [
+          { condiment: 'sweet_bean_sauce', minGrams: 10, maxGrams: 20, stepGrams: 5 },
+          { condiment: 'chili_oil', minGrams: 0, maxGrams: 10, stepGrams: 5 },
+          { condiment: 'scallion_cilantro', minGrams: 5, maxGrams: 15, stepGrams: 5 },
+        ],
         modifierRules: [
-          { modifier: 'no_spicy', required: ['sweet_bean_sauce', 'scallion_cilantro'], forbidden: ['chili_oil'] },
-          { modifier: 'mild_spicy', required: ['sweet_bean_sauce', 'chili_oil'] },
-          { modifier: 'extra_spicy', required: ['sweet_bean_sauce', 'chili_oil'], minCounts: [{ condiment: 'chili_oil', count: 2 }] },
-          { modifier: 'extra_scallion', required: ['sweet_bean_sauce', 'scallion_cilantro'], minCounts: [{ condiment: 'scallion_cilantro', count: 2 }] },
-          { modifier: 'extra_sauce', required: ['sweet_bean_sauce'], minCounts: [{ condiment: 'sweet_bean_sauce', count: 2 }] },
+          {
+            modifier: 'no_spicy',
+            required: ['sweet_bean_sauce', 'scallion_cilantro'],
+            forbidden: ['chili_oil'],
+          },
+          {
+            modifier: 'mild_spicy',
+            required: ['sweet_bean_sauce', 'chili_oil'],
+            gramOverrides: [{ condiment: 'chili_oil', minGrams: 5, maxGrams: 10 }],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['sweet_bean_sauce', 'chili_oil'],
+            minCounts: [{ condiment: 'chili_oil', count: 2 }],
+            gramOverrides: [{ condiment: 'chili_oil', minGrams: 15, maxGrams: 25 }],
+          },
+          {
+            modifier: 'extra_scallion',
+            required: ['sweet_bean_sauce', 'scallion_cilantro'],
+            minCounts: [{ condiment: 'scallion_cilantro', count: 2 }],
+            gramOverrides: [{ condiment: 'scallion_cilantro', minGrams: 15, maxGrams: 25 }],
+          },
+          {
+            modifier: 'extra_sauce',
+            required: ['sweet_bean_sauce'],
+            minCounts: [{ condiment: 'sweet_bean_sauce', count: 2 }],
+            gramOverrides: [{ condiment: 'sweet_bean_sauce', minGrams: 20, maxGrams: 30 }],
+          },
         ],
         instruction: { zh: '按食客口味刷酱、撒葱香', en: 'Brush on sauce and scallions to the guest\'s taste' },
         weight: 0.35,
@@ -64,23 +93,42 @@ export const CH1_RECIPES: RecipeConfig[] = [
     cookware: 'wok',
     basePrice: 26,
     illustrationAsset: '/assets/dishes/tomato-egg.svg',
+    realPhotoAsset: '/assets/photos/tomato-egg.jpg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'tomato_and_egg', targetCount: 6, weight: 0.2,
         instruction: { zh: '切好番茄，再把蛋液打到起泡', en: 'Slice the tomatoes, then beat the eggs until frothy' },
       },
       {
-        type: 'stir_fry', mode: 'wok_toss', targetProgress: 100, durationSec: 10, weight: 0.4,
+        type: 'stir_fry', mode: 'wok_toss', targetProgress: 100, durationSec: 10, idealCookSec: [5, 8], weight: 0.4,
         instruction: { zh: '大火快速颠勺，炒出蛋香和番茄红沙', en: 'Toss the wok over high heat for fluffy egg and jammy tomato' },
       },
       {
         type: 'season',
         availableCondiments: ['salt', 'sugar', 'scallion_cilantro'],
         baseRequired: ['salt'],
+        idealGrams: [
+          { condiment: 'salt', minGrams: 2, maxGrams: 4, stepGrams: 1 },
+          { condiment: 'sugar', minGrams: 0, maxGrams: 6, stepGrams: 2 },
+          { condiment: 'scallion_cilantro', minGrams: 0, maxGrams: 10, stepGrams: 5 },
+        ],
         modifierRules: [
-          { modifier: 'sweet_tooth', required: ['salt', 'sugar'] },
-          { modifier: 'savory_lover', required: ['salt'], forbidden: ['sugar'] },
-          { modifier: 'extra_scallion', required: ['salt', 'scallion_cilantro'], minCounts: [{ condiment: 'scallion_cilantro', count: 2 }] },
+          {
+            modifier: 'sweet_tooth',
+            required: ['salt', 'sugar'],
+            gramOverrides: [{ condiment: 'sugar', minGrams: 6, maxGrams: 12 }],
+          },
+          {
+            modifier: 'savory_lover',
+            required: ['salt'],
+            forbidden: ['sugar'],
+          },
+          {
+            modifier: 'extra_scallion',
+            required: ['salt', 'scallion_cilantro'],
+            minCounts: [{ condiment: 'scallion_cilantro', count: 2 }],
+            gramOverrides: [{ condiment: 'scallion_cilantro', minGrams: 10, maxGrams: 20 }],
+          },
         ],
         instruction: { zh: '甜口加糖，咸口只放盐', en: 'Sugar for sweet-lovers, salt only for savory-lovers' },
         weight: 0.25,
@@ -121,13 +169,14 @@ export const CH1_RECIPES: RecipeConfig[] = [
     cookware: 'pot_steamer',
     basePrice: 25,
     illustrationAsset: '/assets/dishes/tanghulu.svg',
+    realPhotoAsset: '/assets/photos/tanghulu.jpg',
     steps: [
       {
         type: 'chop', mode: 'skewer', ingredient: 'hawthorn', targetCount: 5, weight: 0.25,
         instruction: { zh: '把山楂一颗颗串上竹签', en: 'Thread the hawthorn berries onto bamboo sticks' },
       },
       {
-        type: 'steam', mode: 'syrup_simmer', sweetSpot: [55, 80], perfectSpot: [64, 72], cycleSpeed: 1.2, weight: 0.45,
+        type: 'steam', mode: 'syrup_simmer', sweetSpot: [55, 80], perfectSpot: [64, 72], cycleSpeed: 1.2, idealCookSec: [6, 9], weight: 0.45,
         instruction: { zh: '熬糖到琥珀色，把握好火候别熬焦', en: 'Simmer the sugar to amber — don\'t let it burn' },
       },
       {
@@ -165,9 +214,10 @@ export const CH1_RECIPES: RecipeConfig[] = [
     cookware: 'pot_steamer',
     basePrice: 38,
     illustrationAsset: '/assets/dishes/peking-duck.svg',
+    realPhotoAsset: '/assets/photos/peking-duck.jpg',
     steps: [
       {
-        type: 'steam', mode: 'roast_glaze', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.0, weight: 0.3,
+        type: 'steam', mode: 'roast_glaze', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.0, idealCookSec: [7, 10], weight: 0.3,
         instruction: { zh: '果木挂炉烤到枣红油亮，及时出炉', en: 'Roast in the fruitwood oven until jujube-red and glossy' },
       },
       {
@@ -178,9 +228,24 @@ export const CH1_RECIPES: RecipeConfig[] = [
         type: 'season',
         availableCondiments: ['sweet_bean_sauce', 'cucumber_julienne', 'scallion_cilantro'],
         baseRequired: ['sweet_bean_sauce', 'cucumber_julienne'],
+        idealGrams: [
+          { condiment: 'sweet_bean_sauce', minGrams: 15, maxGrams: 25, stepGrams: 5 },
+          { condiment: 'cucumber_julienne', minGrams: 15, maxGrams: 25, stepGrams: 5 },
+          { condiment: 'scallion_cilantro', minGrams: 5, maxGrams: 15, stepGrams: 5 },
+        ],
         modifierRules: [
-          { modifier: 'extra_sauce', required: ['sweet_bean_sauce', 'cucumber_julienne'], minCounts: [{ condiment: 'sweet_bean_sauce', count: 2 }] },
-          { modifier: 'extra_scallion', required: ['sweet_bean_sauce', 'cucumber_julienne', 'scallion_cilantro'], minCounts: [{ condiment: 'scallion_cilantro', count: 2 }] },
+          {
+            modifier: 'extra_sauce',
+            required: ['sweet_bean_sauce', 'cucumber_julienne'],
+            minCounts: [{ condiment: 'sweet_bean_sauce', count: 2 }],
+            gramOverrides: [{ condiment: 'sweet_bean_sauce', minGrams: 25, maxGrams: 35 }],
+          },
+          {
+            modifier: 'extra_scallion',
+            required: ['sweet_bean_sauce', 'cucumber_julienne', 'scallion_cilantro'],
+            minCounts: [{ condiment: 'scallion_cilantro', count: 2 }],
+            gramOverrides: [{ condiment: 'scallion_cilantro', minGrams: 15, maxGrams: 25 }],
+          },
         ],
         instruction: { zh: '备好甜面酱与黄瓜葱丝', en: 'Prepare sweet bean sauce and cucumber-scallion strips' },
         weight: 0.2,

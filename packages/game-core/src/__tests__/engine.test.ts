@@ -3,8 +3,11 @@ import { describe, expect, it } from 'vitest';
 import {
   calculateDishOutcome,
   calculateLevelStars,
+  evaluateCookTiming,
   evaluateSeasonStep,
+  evaluateSeasoningGrams,
 } from '../engine/scoring';
+import { CONDIMENT_META } from '../data/ui-dictionary';
 import {
   applyDishToSave,
   applyLevelSettlement,
@@ -21,6 +24,7 @@ const mockTomatoEgg: RecipeConfig = {
   cookware: 'wok',
   basePrice: 26,
   illustrationAsset: '/assets/dishes/tomato-egg.svg',
+  realPhotoAsset: '/assets/photos/tomato-egg.jpg',
   steps: [
     {
       type: 'chop',
@@ -35,6 +39,7 @@ const mockTomatoEgg: RecipeConfig = {
       mode: 'wok_toss',
       targetProgress: 100,
       durationSec: 10,
+      idealCookSec: [5, 8],
       instruction: { zh: '猛火翻炒出沙', en: 'Stir-fry over high heat' },
       weight: 0.4,
     },
@@ -42,8 +47,17 @@ const mockTomatoEgg: RecipeConfig = {
       type: 'season',
       availableCondiments: ['salt', 'sugar', 'scallion_cilantro'],
       baseRequired: ['salt'],
+      idealGrams: [
+        { condiment: 'salt', minGrams: 2, maxGrams: 4, stepGrams: 1 },
+        { condiment: 'sugar', minGrams: 0, maxGrams: 6, stepGrams: 2 },
+        { condiment: 'scallion_cilantro', minGrams: 0, maxGrams: 10, stepGrams: 5 },
+      ],
       modifierRules: [
-        { modifier: 'sweet_tooth', required: ['salt', 'sugar'] },
+        {
+          modifier: 'sweet_tooth',
+          required: ['salt', 'sugar'],
+          gramOverrides: [{ condiment: 'sugar', minGrams: 6, maxGrams: 12 }],
+        },
         { modifier: 'savory_lover', required: ['salt'], forbidden: ['sugar'] },
       ],
       instruction: { zh: '按食客口味调味', en: 'Season to guest preference' },
@@ -119,6 +133,100 @@ describe('scoring engine', () => {
     expect(calculateLevelStars(60)).toBe(1);
     expect(calculateLevelStars(78)).toBe(2);
     expect(calculateLevelStars(90)).toBe(3);
+  });
+
+  it('evaluates player-controlled cooking time with perfect, too_low, too_high and inner-60% center hit', () => {
+    const label = { zh: '猛火翻炒', en: 'Wok Stir-Fry' };
+
+    const perfectCenter = evaluateCookTiming({
+      actualSec: 6.5,
+      idealCookSec: [5, 8],
+      stepLabel: label,
+    });
+    expect(perfectCenter.timingScore).toBe(100);
+    expect(perfectCenter.perfectCenterHit).toBe(true);
+    expect(perfectCenter.feedback.status).toBe('perfect');
+    expect(perfectCenter.feedback.actualText).toBe('6.5s');
+    expect(perfectCenter.feedback.targetText).toBe('5.0–8.0s');
+
+    const perfectEdge = evaluateCookTiming({
+      actualSec: 5.1,
+      idealCookSec: [5, 8],
+      stepLabel: label,
+    });
+    expect(perfectEdge.timingScore).toBe(100);
+    expect(perfectEdge.perfectCenterHit).toBe(false);
+    expect(perfectEdge.feedback.status).toBe('perfect');
+
+    const tooEarly = evaluateCookTiming({
+      actualSec: 3.0,
+      idealCookSec: [5, 8],
+      stepLabel: label,
+    });
+    expect(tooEarly.timingScore).toBeGreaterThanOrEqual(30);
+    expect(tooEarly.timingScore).toBeLessThanOrEqual(88);
+    expect(tooEarly.perfectCenterHit).toBe(false);
+    expect(tooEarly.feedback.status).toBe('too_low');
+    expect(tooEarly.feedback.tip.zh).toContain('2.0s');
+
+    const overcooked = evaluateCookTiming({
+      actualSec: 11.5,
+      idealCookSec: [5, 8],
+      stepLabel: label,
+    });
+    expect(overcooked.timingScore).toBeGreaterThanOrEqual(20);
+    expect(overcooked.timingScore).toBeLessThanOrEqual(88);
+    expect(overcooked.perfectCenterHit).toBe(false);
+    expect(overcooked.feedback.status).toBe('too_high');
+    expect(overcooked.feedback.tip.zh).toContain('3.5s');
+  });
+
+  it('evaluates seasoning grams with modifier overrides, forbidden violations, and concrete tips', () => {
+    const seasonStep = mockTomatoEgg.steps[2];
+    if (seasonStep.type !== 'season') throw new Error('Expected season step');
+    const labels = Object.fromEntries(
+      Object.entries(CONDIMENT_META).map(([k, v]) => [k, v.label]),
+    ) as Record<keyof typeof CONDIMENT_META, { zh: string; en: string }>;
+
+    // Perfect sweet_tooth (salt 2-4g, sugar 6-12g)
+    const perfectSweet = evaluateSeasoningGrams(
+      seasonStep,
+      { salt: 3, sugar: 8 },
+      labels,
+      'sweet_tooth',
+    );
+    expect(perfectSweet.stepScore).toBe(100);
+    expect(perfectSweet.modifierMatched).toBe(true);
+    expect(perfectSweet.feedbacks.every((f) => f.status === 'perfect')).toBe(true);
+
+    // Too little sugar for sweet_tooth & too much salt
+    const offRatio = evaluateSeasoningGrams(
+      seasonStep,
+      { salt: 6, sugar: 2 },
+      labels,
+      'sweet_tooth',
+    );
+    expect(offRatio.stepScore).toBeLessThan(100);
+    expect(offRatio.modifierMatched).toBe(false);
+    const saltFb = offRatio.feedbacks.find((f) => f.label.en === 'Salt');
+    const sugarFb = offRatio.feedbacks.find((f) => f.label.en === 'Sugar');
+    expect(saltFb?.status).toBe('too_high');
+    expect(saltFb?.tip.zh).toContain('2g');
+    expect(sugarFb?.status).toBe('too_low');
+    expect(sugarFb?.tip.zh).toContain('4g');
+
+    // Forbidden sugar on savory_lover
+    const forbidden = evaluateSeasoningGrams(
+      seasonStep,
+      { salt: 3, sugar: 4 },
+      labels,
+      'savory_lover',
+    );
+    expect(forbidden.stepScore).toBeLessThanOrEqual(25);
+    expect(forbidden.modifierMatched).toBe(false);
+    const sugarForbidden = forbidden.feedbacks.find((f) => f.label.en === 'Sugar');
+    expect(sugarForbidden?.status).toBe('forbidden');
+    expect(sugarForbidden?.tip.zh).toContain('4g');
   });
 });
 

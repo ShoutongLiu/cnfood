@@ -2,7 +2,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MODIFIER_META, t } from '@repo/game-core';
+import { Flame, Timer } from 'lucide-react';
+import { MODIFIER_META, evaluateCookTiming, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
   drawChickenCube,
@@ -53,11 +54,24 @@ interface FlamePuff {
   color: string;
 }
 
+interface SmokePuff {
+  x: number;
+  y: number;
+  vy: number;
+  life: number;
+  maxLife: number;
+  radius: number;
+  dark: boolean;
+}
+
 export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: MinigameProps<'stir_fry'>) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const size = useCanvasResize(canvasRef);
 
   const completedRef = useRef(false);
+  const startTsRef = useRef<number | null>(null);
+  const elapsedSecRef = useRef(0);
+  const lastTimerUiRef = useRef(-1);
   const progressRef = useRef(0);
   const wokHeiRef = useRef(0);
   const lastWokHeiUiRef = useRef(0);
@@ -69,18 +83,22 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
   const lastPointerRef = useRef<{ x: number; y: number; ts: number } | null>(null);
   const lastRoughPenaltyTsRef = useRef(0);
   const lastSoundTsRef = useRef(0);
+  const lastSmokeTsRef = useRef(0);
   const piecesRef = useRef<WokPiece[]>([]);
   const flamesRef = useRef<FlamePuff[]>([]);
+  const smokeRef = useRef<SmokePuff[]>([]);
   const completeTimerRef = useRef<number | null>(null);
   const warningTimerRef = useRef<number | null>(null);
 
-  const [progressPct, setProgressPct] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(0);
   const [wokHei, setWokHei] = useState(0);
   const [wokHeiStamp, setWokHeiStamp] = useState(false);
   const [gentleWarning, setGentleWarning] = useState(false);
   const [neatness, setNeatness] = useState(100);
+  const [stopped, setStopped] = useState(false);
 
   const isWokToss = step.mode === 'wok_toss';
+  const [minIdealSec, maxIdealSec] = step.idealCookSec;
 
   // Initialize realistic dish ingredients inside wok
   useEffect(() => {
@@ -98,7 +116,6 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
       if (recipeId === 'mapo_tofu' || !isWokToss) {
         return ['tofu'];
       }
-      // Default wok_toss: tomato_egg
       return ['tomato_slice', 'scrambled_egg', 'scrambled_egg', 'tomato_slice', 'scallion'];
     };
 
@@ -120,26 +137,56 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
     piecesRef.current = items;
   }, [isWokToss, recipeId]);
 
-  const finishStep = useCallback(() => {
+  const handleStopAndPlate = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
+    setStopped(true);
+    soundEngine.unlock();
 
-    let stepScore: number;
+    const actualSec = elapsedSecRef.current;
+    const timingRes = evaluateCookTiming({
+      actualSec,
+      idealCookSec: step.idealCookSec,
+      stepLabel: isWokToss
+        ? { zh: '猛火翻炒', en: 'Wok Stir-Fry' }
+        : { zh: '小火慢推', en: 'Gentle Simmer Push' },
+    });
+
+    if (timingRes.feedback.status === 'perfect') {
+      soundEngine.playWokHeiBurst();
+    } else {
+      soundEngine.playSizzle(0.2);
+    }
+
+    let techniqueScore: number;
     let modifierMatched: boolean | undefined;
 
     if (isWokToss) {
-      stepScore = Math.round(Math.min(100, 78 + (maxWokHeiRef.current / 100) * 22));
+      const progressRatio = Math.min(1, progressRef.current / step.targetProgress);
+      techniqueScore = Math.round(
+        Math.min(100, 40 + progressRatio * 32 + (maxWokHeiRef.current / 100) * 28),
+      );
       if (modifier === 'high_wok_hei') {
         modifierMatched = maxWokHeiRef.current >= 90;
       }
     } else {
-      stepScore = Math.max(55, Math.min(100, Math.round(neatnessRef.current)));
+      const progressRatio = Math.min(1, progressRef.current / step.targetProgress);
+      techniqueScore = Math.round(
+        Math.max(45, Math.min(100, neatnessRef.current * 0.65 + progressRatio * 35)),
+      );
     }
 
+    const blendedScore = Math.round(timingRes.timingScore * 0.6 + techniqueScore * 0.4);
+    const stepScore = Math.max(20, Math.min(100, blendedScore));
+
     completeTimerRef.current = window.setTimeout(() => {
-      onComplete({ stepScore, modifierMatched });
-    }, 320);
-  }, [isWokToss, modifier, onComplete]);
+      onComplete({
+        stepScore,
+        modifierMatched,
+        feedbacks: [timingRes.feedback],
+      });
+    }, 340);
+  }, [isWokToss, modifier, onComplete, step.idealCookSec, step.targetProgress]);
 
   const spawnFlameBurst = useCallback((cx: number, cy: number, intensity = 1) => {
     const colors = ['#D94E3B', '#E8A838', '#FFE082'];
@@ -178,8 +225,8 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         }
         spawnFlameBurst(size.width / 2, size.height * 0.56, power);
 
-        progressRef.current = Math.min(step.targetProgress, progressRef.current + 9.5 * power);
-        wokHeiRef.current = Math.min(100, wokHeiRef.current + 12.5 * power);
+        progressRef.current = Math.min(step.targetProgress, progressRef.current + 10 * power);
+        wokHeiRef.current = Math.min(100, wokHeiRef.current + 13 * power);
         maxWokHeiRef.current = Math.max(maxWokHeiRef.current, wokHeiRef.current);
 
         if (wokHeiRef.current >= 90 && !wokHeiBurstFiredRef.current) {
@@ -189,13 +236,7 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         }
 
         setWokHei(Math.round(wokHeiRef.current));
-        setProgressPct(Math.round((progressRef.current / step.targetProgress) * 100));
-
-        if (progressRef.current >= step.targetProgress) {
-          finishStep();
-        }
       } else {
-        // Gentle push mode (via button or Spacebar)
         if (now - lastSoundTsRef.current > 180) {
           soundEngine.playSizzle(0.14);
           lastSoundTsRef.current = now;
@@ -205,34 +246,47 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
           p.vx = (Math.random() - 0.5) * 1.1;
           p.vy = -0.6;
         }
-        progressRef.current = Math.min(step.targetProgress, progressRef.current + 11);
-        setProgressPct(Math.round((progressRef.current / step.targetProgress) * 100));
-        if (progressRef.current >= step.targetProgress) {
-          finishStep();
-        }
+        progressRef.current = Math.min(step.targetProgress, progressRef.current + 12);
       }
     },
-    [finishStep, isWokToss, size.height, size.width, spawnFlameBurst, step.targetProgress],
+    [isWokToss, size.height, size.width, spawnFlameBurst, step.targetProgress],
   );
 
-  // Spacebar support
+  // Spacebar to toss/push, Enter to stop & plate
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
         e.preventDefault();
         soundEngine.unlock();
         applyTossImpulse(1);
+      } else if (e.code === 'Enter') {
+        e.preventDefault();
+        handleStopAndPlate();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [applyTossImpulse]);
+  }, [applyTossImpulse, handleStopAndPlate]);
 
-  // 60fps Canvas loop
+  // 60fps Canvas loop with free-running stopwatch & visual doneness evolution
   useEffect(() => {
     let rafId = 0;
 
-    const render = () => {
+    const render = (ts: number) => {
+      if (startTsRef.current === null) {
+        startTsRef.current = ts;
+      }
+
+      if (!completedRef.current) {
+        const sec = Math.max(0, (ts - startTsRef.current) / 1000);
+        elapsedSecRef.current = sec;
+        const tenth = Math.floor(sec * 10);
+        if (tenth !== lastTimerUiRef.current) {
+          lastTimerUiRef.current = tenth;
+          setElapsedSec(tenth / 10);
+        }
+      }
+
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext('2d');
       if (ctx) {
@@ -241,12 +295,34 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         const cy = height * 0.58;
         const wokRx = Math.min(width * 0.34, 126);
         const wokRy = 42;
+        const sec = elapsedSecRef.current;
 
-        // Smoothly relax wok offset & decay wokHei gently
+        // Visual doneness ratio: 0 = raw, 1 = fragrant peak, >1.15 = smoking/overdone
+        const midIdeal = (minIdealSec + maxIdealSec) / 2;
+        const doneness = Math.min(1.6, sec / Math.max(1, midIdeal));
+        const isOverdone = sec > maxIdealSec + 0.8;
+
+        // Spawn gentle aroma steam or dark overcooked smoke
+        if (!completedRef.current && ts - lastSmokeTsRef.current > (isOverdone ? 140 : 320)) {
+          lastSmokeTsRef.current = ts;
+          if (sec > minIdealSec * 0.45) {
+            smokeRef.current.push({
+              x: cx + (Math.random() - 0.5) * 80,
+              y: cy - 6,
+              vy: -(0.7 + Math.random() * 0.9),
+              life: 0,
+              maxLife: isOverdone ? 48 : 34,
+              radius: isOverdone ? 10 + Math.random() * 8 : 6 + Math.random() * 5,
+              dark: isOverdone,
+            });
+          }
+        }
+
+        // Relax wok offset & decay wokHei gently
         wokOffsetRef.current.x *= 0.82;
         wokOffsetRef.current.y *= 0.82;
         if (isWokToss && !completedRef.current && wokHeiRef.current > 0) {
-          wokHeiRef.current = Math.max(0, wokHeiRef.current - 0.12);
+          wokHeiRef.current = Math.max(0, wokHeiRef.current - 0.1);
           const rounded = Math.round(wokHeiRef.current);
           if (rounded !== lastWokHeiUiRef.current) {
             lastWokHeiUiRef.current = rounded;
@@ -257,6 +333,15 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         ctx.clearRect(0, 0, width, height);
         ctx.fillStyle = '#FBF5E9';
         ctx.fillRect(0, 0, width, height);
+
+        // Ambient burner glow
+        const glowAlpha = Math.min(0.42, 0.14 + doneness * 0.18);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 44, wokRx * 0.82, 18, 0, 0, Math.PI * 2);
+        ctx.fillStyle = isOverdone
+          ? `rgba(180, 45, 25, ${glowAlpha})`
+          : `rgba(232, 168, 56, ${glowAlpha})`;
+        ctx.fill();
 
         // Auspicious flame clouds underneath wok
         const nextFlames: FlamePuff[] = [];
@@ -313,17 +398,23 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         ctx.beginPath();
         ctx.ellipse(wx, wy + 8, wokRx, wokRy * 0.45, 0, 0, Math.PI * 2);
         ctx.fillStyle = isWokToss
-          ? '#4A433F'
+          ? isOverdone
+            ? '#2F2724'
+            : '#4A433F'
           : recipeId === 'tangyou_baba'
-            ? '#8B3A14'
-            : '#A93226';
+            ? isOverdone
+              ? '#4B1F0C'
+              : '#8B3A14'
+            : isOverdone
+              ? '#641B14'
+              : '#A93226';
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#23201E';
         ctx.stroke();
 
-        const cookProgress = Math.min(1, progressRef.current / step.targetProgress);
-        const isBlistered = cookProgress > 0.35 || wokHeiRef.current > 35;
+        const cookVisual = Math.min(1, doneness);
+        const isBlistered = sec >= minIdealSec * 0.7 || wokHeiRef.current > 35;
 
         // Update & draw flying / gliding realistic ingredient pieces
         for (const p of piecesRef.current) {
@@ -332,7 +423,6 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
           p.vy += isWokToss ? 0.34 : 0.14;
           p.rot += p.vrot;
 
-          // Keep pieces inside wok bounds
           const maxX = wokRx * 0.68;
           if (p.x < -maxX) {
             p.x = -maxX;
@@ -386,12 +476,21 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
               ctx.stroke();
               break;
             case 'tangyou_baba':
-              drawTangyouBaba(ctx, 0, 0, p.size, cookProgress);
+              drawTangyouBaba(ctx, 0, 0, p.size, cookVisual);
               break;
             case 'tofu':
             default:
               drawTofuCube(ctx, 0, 0, p.size * 1.15, true);
               break;
+          }
+
+          // Subtle golden sheen near peak, darkening char if held way past idealCookSec[1]
+          if (isOverdone) {
+            const charAlpha = Math.min(0.55, (sec - maxIdealSec) * 0.12);
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(35, 24, 18, ${charAlpha})`;
+            ctx.fill();
           }
           ctx.restore();
         }
@@ -402,6 +501,26 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         ctx.strokeStyle = '#23201E';
         ctx.lineWidth = 3.5;
         ctx.stroke();
+
+        // Rising aroma steam or dark overcooked smoke
+        const nextSmoke: SmokePuff[] = [];
+        for (const s of smokeRef.current) {
+          s.y += s.vy;
+          s.life += 1;
+          if (s.life < s.maxLife) {
+            const alpha = (1 - s.life / s.maxLife) * (s.dark ? 0.55 : 0.42);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.radius * (0.8 + (s.life / s.maxLife) * 0.7), 0, Math.PI * 2);
+            ctx.fillStyle = s.dark
+              ? `rgba(48, 42, 38, ${alpha})`
+              : `rgba(255, 248, 225, ${alpha})`;
+            ctx.fill();
+            ctx.restore();
+            nextSmoke.push(s);
+          }
+        }
+        smokeRef.current = nextSmoke;
       }
 
       rafId = window.requestAnimationFrame(render);
@@ -411,7 +530,7 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [isWokToss, recipeId, size, step.targetProgress]);
+  }, [isWokToss, maxIdealSec, minIdealSec, recipeId, size]);
 
   useEffect(() => {
     return () => {
@@ -457,7 +576,6 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
       const power = Math.min(1.4, Math.max(0.55, dist / 34));
       applyTossImpulse(power);
     } else {
-      // Gentle push mode: check speed
       wokOffsetRef.current = {
         x: Math.max(-14, Math.min(14, dx * 0.35)),
         y: Math.max(-6, Math.min(6, dy * 0.25)),
@@ -487,12 +605,8 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
           lastSoundTsRef.current = now;
         }
         progressRef.current = Math.min(step.targetProgress, progressRef.current + dist * 0.14);
-        setProgressPct(Math.round((progressRef.current / step.targetProgress) * 100));
         for (const p of piecesRef.current) {
           p.vx += dx * 0.025;
-        }
-        if (progressRef.current >= step.targetProgress) {
-          finishStep();
         }
       }
     }
@@ -503,9 +617,29 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
     lastPointerRef.current = null;
   };
 
+  // Subtle sensory cue (no exact target seconds spoiled)
+  const heatCue =
+    elapsedSec < minIdealSec * 0.78
+      ? {
+          zh: '升温翻炒中…',
+          en: 'Heating up…',
+          cls: 'bg-[#EDE0C8] text-[#23201E]',
+        }
+      : elapsedSec <= maxIdealSec + 0.8
+        ? {
+            zh: '香气四溢',
+            en: 'Aromatic Peak',
+            cls: 'bg-[#E8A838] text-[#23201E]',
+          }
+        : {
+            zh: '火候渐老！',
+            en: 'Getting Overdone!',
+            cls: 'bg-[#D94E3B] text-[#FBF5E9]',
+          };
+
   return (
     <div className="flex h-full w-full flex-col gap-2 select-none">
-      {/* Header instruction & meter */}
+      {/* Header instruction */}
       <div className="flex items-center justify-between gap-2 rounded-xl border-2 border-[#23201E] bg-[#FBF5E9] px-3 py-1.5 shadow-[2px_2px_0_#23201E]">
         <p className="text-xs font-bold text-[#23201E] leading-snug">{t(step.instruction, lang)}</p>
         {modifier === 'high_wok_hei' && (
@@ -515,19 +649,18 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         )}
       </div>
 
-      {/* Meters bar */}
+      {/* Stopwatch + Technique meter */}
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-lg border-2 border-[#23201E] bg-[#FBF5E9] px-2 py-1">
-          <div className="flex justify-between text-[10px] font-black text-[#23201E]">
-            <span>{lang === 'zh' ? '火候进度' : 'Progress'}</span>
-            <span>{progressPct}%</span>
+        <div className="flex items-center justify-between rounded-lg border-2 border-[#23201E] bg-[#FBF5E9] px-2.5 py-1.5">
+          <div className="flex items-center gap-1.5">
+            <Timer className="h-3.5 w-3.5 text-[#D94E3B]" />
+            <span className="font-guochao text-sm font-black text-[#23201E] tabular-nums">
+              {elapsedSec.toFixed(1)}s
+            </span>
           </div>
-          <div className="mt-1 h-2 w-full overflow-hidden rounded-full border border-[#23201E] bg-[#EDE0C8]">
-            <div
-              className="h-full bg-[#2E7D73] transition-all duration-75"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
+          <span className={`rounded-full border border-[#23201E] px-2 py-0.5 text-[9.5px] font-black ${heatCue.cls}`}>
+            {heatCue[lang]}
+          </span>
         </div>
 
         {isWokToss ? (
@@ -562,7 +695,7 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
       </div>
 
       {/* Canvas stage */}
-      <div className="relative flex-1 min-h-[180px] w-full overflow-hidden rounded-2xl border-2 border-[#23201E] bg-[#FBF5E9] shadow-[3px_3px_0_#23201E]">
+      <div className="relative flex-1 min-h-[175px] w-full overflow-hidden rounded-2xl border-2 border-[#23201E] bg-[#FBF5E9] shadow-[3px_3px_0_#23201E]">
         <canvas
           ref={canvasRef}
           className="h-full w-full touch-none cursor-grab active:cursor-grabbing"
@@ -573,7 +706,7 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         />
 
         {wokHeiStamp && isWokToss && (
-          <div className="pointer-events-none absolute top-2 right-2 rotate-[-8deg] rounded-xl border-2 border-[#23201E] bg-[#E8A838] px-3 py-1 text-xs font-black text-[#23201E] shadow-[2px_2px_0_#23201E]">
+          <div className="pointer-events-none absolute top-2 right-2 rotate-[-8deg] rounded-xl border-2 border-[#23201E] bg-[#E8A838] px-2.5 py-0.5 text-[11px] font-black text-[#23201E] shadow-[2px_2px_0_#23201E]">
             锅气 WOK HEI!
           </div>
         )}
@@ -585,23 +718,36 @@ export function StirFryGame({ step, lang, recipeId, modifier, onComplete }: Mini
         )}
       </div>
 
-      {/* Bottom tactile fallback button */}
-      <button
-        type="button"
-        onClick={() => {
-          soundEngine.unlock();
-          applyTossImpulse(1);
-        }}
-        className="w-full rounded-xl border-2 border-[#23201E] bg-[#D94E3B] px-4 py-2 text-xs font-black text-[#FBF5E9] shadow-[2px_2px_0_#23201E] active:translate-y-0.5"
-      >
-        {isWokToss
-          ? lang === 'zh'
-            ? '猛火颠勺（拖动锅身 / 空格键）'
-            : 'Toss Wok (Drag / Space)'
-          : lang === 'zh'
-            ? '匀速轻推（慢滑锅身 / 空格键）'
-            : 'Gentle Push (Slide Slowly / Space)'}
-      </button>
+      {/* Bottom dual controls: Toss/Push + Player-controlled Stop & Plate */}
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          disabled={stopped}
+          onClick={() => {
+            soundEngine.unlock();
+            applyTossImpulse(1);
+          }}
+          className="flex-1 rounded-xl border-2 border-[#23201E] bg-[#E8A838] px-3 py-2 text-xs font-black text-[#23201E] shadow-[2px_2px_0_#23201E] active:translate-y-0.5 disabled:opacity-60"
+        >
+          {isWokToss
+            ? lang === 'zh'
+              ? '猛火颠勺 (空格)'
+              : 'Toss Wok (Space)'
+            : lang === 'zh'
+              ? '匀速轻推 (空格)'
+              : 'Gentle Push (Space)'}
+        </button>
+
+        <button
+          type="button"
+          disabled={stopped}
+          onClick={handleStopAndPlate}
+          className="flex items-center justify-center gap-1 rounded-xl border-2 border-[#23201E] bg-[#D94E3B] px-4 py-2 text-xs font-black text-[#FBF5E9] shadow-[2px_2px_0_#23201E] active:translate-y-0.5 disabled:opacity-60"
+        >
+          <Flame className="h-3.5 w-3.5" />
+          <span>{lang === 'zh' ? '停火出锅' : 'Stop & Plate'}</span>
+        </button>
+      </div>
     </div>
   );
 }

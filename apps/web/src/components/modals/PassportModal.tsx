@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, BookOpen, ChefHat, Globe2, History, Lock, MapPin, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Camera, ChefHat, Globe2, History, Lock, MapPin, Sparkles, X } from 'lucide-react';
 import type { ChapterId, Language, PlayableRecipeId, PlayerSave } from '@repo/game-core';
 import { CHAPTER_REGISTRY, PLAYABLE_RECIPES, PLAYABLE_RECIPE_LIST, UI_TEXT, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
@@ -25,6 +25,8 @@ const FILTER_TABS: { id: ChapterFilter; zh: string; en: string }[] = [
 export function PassportModal({ save, lang, onClose }: PassportModalProps) {
   const [filter, setFilter] = useState<ChapterFilter>('all');
   const [selectedRecipeId, setSelectedRecipeId] = useState<PlayableRecipeId | null>(null);
+  const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
+  const [detailViewMode, setDetailViewMode] = useState<'photo' | 'art'>('photo');
 
   const unlockedCount = PLAYABLE_RECIPE_LIST.filter((r) => save.passport[r.id]?.unlocked).length;
   const filteredRecipes =
@@ -93,20 +95,68 @@ export function PassportModal({ save, lang, onClose }: PassportModalProps) {
           </button>
 
           <article className="animate-pop-in overflow-hidden rounded-2xl border-[3px] border-[#23201E] bg-[#FFFDF7] shadow-[4px_4px_0_#23201E]">
-            {/* Postcard Top Hero */}
+            {/* Postcard Top Hero with Real Dish Photo + Toggle */}
             <div
               className="relative flex flex-col items-center border-b-2 border-[#23201E] px-4 py-4"
               style={{
                 background: `linear-gradient(180deg, ${getChapterColor(selectedRecipe.chapterId)}20 0%, #FFF8E7 100%)`,
               }}
             >
-              <div className="relative h-32 w-32">
-                <img
-                  src={selectedRecipe.illustrationAsset}
-                  alt={t(selectedRecipe.name, lang)}
-                  className="h-full w-full object-contain drop-shadow-[0_4px_0_rgba(35,32,30,0.25)]"
-                />
-                <div className="absolute -top-1 -right-4 flex h-12 w-12 -rotate-6 flex-col items-center justify-center rounded-lg border-2 border-[#D94E3B] bg-[#FBF5E9]/90 text-[#D94E3B]">
+              {!failedPhotos[selectedRecipe.id] && (
+                <div className="mb-2 flex w-full items-center justify-between">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#23201E]/60 bg-[#FBF5E9] px-2 py-0.5 text-[10px] font-black text-[#23201E]">
+                    <Camera className="h-3 w-3 text-[#D94E3B]" />
+                    <span>{lang === 'zh' ? '风味实拍明信片' : 'Real Dish Postcard'}</span>
+                  </span>
+                  <div className="inline-flex rounded-full border-2 border-[#23201E] bg-[#FBF5E9] p-0.5 text-[10px] font-black">
+                    <button
+                      type="button"
+                      onClick={() => setDetailViewMode('photo')}
+                      className={`rounded-full px-2 py-0.5 ${
+                        detailViewMode === 'photo'
+                          ? 'bg-[#23201E] text-[#E8A838]'
+                          : 'text-[#23201E]/70'
+                      }`}
+                    >
+                      {lang === 'zh' ? '实拍图' : 'Photo'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDetailViewMode('art')}
+                      className={`rounded-full px-2 py-0.5 ${
+                        detailViewMode === 'art'
+                          ? 'bg-[#23201E] text-[#E8A838]'
+                          : 'text-[#23201E]/70'
+                      }`}
+                    >
+                      {lang === 'zh' ? '国潮画' : 'Art'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="relative w-full max-w-[260px]">
+                <div className="overflow-hidden rounded-xl border-2 border-[#23201E] bg-[#FFFDF7] p-1.5 shadow-[3px_3px_0_#23201E]">
+                  <div className="h-36 w-full overflow-hidden rounded-lg bg-[#F5ECDA]">
+                    {detailViewMode === 'photo' && !failedPhotos[selectedRecipe.id] ? (
+                      <img
+                        src={selectedRecipe.realPhotoAsset}
+                        alt={t(selectedRecipe.name, lang)}
+                        onError={() =>
+                          setFailedPhotos((prev) => ({ ...prev, [selectedRecipe.id]: true }))
+                        }
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={selectedRecipe.illustrationAsset}
+                        alt={t(selectedRecipe.name, lang)}
+                        className="h-full w-full object-contain p-2 drop-shadow-[0_4px_0_rgba(35,32,30,0.25)]"
+                      />
+                    )}
+                  </div>
+                </div>
+                <div className="absolute -top-2 -right-2 flex h-12 w-12 -rotate-6 flex-col items-center justify-center rounded-lg border-2 border-[#D94E3B] bg-[#FBF5E9]/95 text-[#D94E3B] shadow-[2px_2px_0_#23201E]">
                   <span className="font-guochao text-xl font-black leading-none">
                     {selectedEntry.bestGrade}
                   </span>

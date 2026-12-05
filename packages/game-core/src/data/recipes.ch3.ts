@@ -10,23 +10,46 @@ export const CH3_RECIPES: RecipeConfig[] = [
     cookware: 'wok',
     basePrice: 52,
     illustrationAsset: '/assets/dishes/chili-pork-stir-fry.svg',
+    realPhotoAsset: '/assets/photos/chili-pork-stir-fry.jpg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'pork_belly_and_chili', targetCount: 6, weight: 0.2,
         instruction: { zh: '五花肉切薄片，螺丝椒斜切', en: 'Slice pork belly thin and cut the chilies on the bias' },
       },
       {
-        type: 'stir_fry', mode: 'wok_toss', targetProgress: 100, durationSec: 10, weight: 0.45,
+        type: 'stir_fry', mode: 'wok_toss', targetProgress: 100, durationSec: 10, idealCookSec: [5, 8], weight: 0.45,
         instruction: { zh: '猛火煸出虎皮纹，攒足镬气', en: 'Sear on high heat until tiger-skin blistered, build wok hei' },
       },
       {
         type: 'season',
         availableCondiments: ['fermented_black_bean', 'soy_sauce', 'chili_oil', 'garlic_mash', 'red_chopped_chili', 'salt'],
         baseRequired: ['fermented_black_bean', 'soy_sauce'],
+        idealGrams: [
+          { condiment: 'fermented_black_bean', minGrams: 10, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'soy_sauce', minGrams: 10, maxGrams: 20, stepGrams: 5 },
+          { condiment: 'chili_oil', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'garlic_mash', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'red_chopped_chili', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'salt', minGrams: 0, maxGrams: 3, stepGrams: 1 },
+        ],
         modifierRules: [
-          { modifier: 'mild_spicy', required: ['fermented_black_bean', 'soy_sauce'], forbidden: ['chili_oil', 'red_chopped_chili'] },
-          { modifier: 'extra_spicy', required: ['fermented_black_bean', 'soy_sauce', 'red_chopped_chili'], minCounts: [{ condiment: 'red_chopped_chili', count: 2 }] },
-          { modifier: 'extra_sauce', required: ['fermented_black_bean', 'soy_sauce'], minCounts: [{ condiment: 'soy_sauce', count: 2 }] },
+          {
+            modifier: 'mild_spicy',
+            required: ['fermented_black_bean', 'soy_sauce'],
+            forbidden: ['chili_oil', 'red_chopped_chili'],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['fermented_black_bean', 'soy_sauce', 'red_chopped_chili'],
+            minCounts: [{ condiment: 'red_chopped_chili', count: 2 }],
+            gramOverrides: [{ condiment: 'red_chopped_chili', minGrams: 15, maxGrams: 25 }],
+          },
+          {
+            modifier: 'extra_sauce',
+            required: ['fermented_black_bean', 'soy_sauce'],
+            minCounts: [{ condiment: 'soy_sauce', count: 2 }],
+            gramOverrides: [{ condiment: 'soy_sauce', minGrams: 20, maxGrams: 30 }],
+          },
         ],
         instruction: { zh: '浏阳豆豉配酱油，辣度随客', en: 'Liuyang black beans and soy sauce; heat to the guest\'s taste' },
         weight: 0.25,
@@ -67,9 +90,10 @@ export const CH3_RECIPES: RecipeConfig[] = [
     cookware: 'pot_steamer',
     basePrice: 40,
     illustrationAsset: '/assets/dishes/stinky-tofu.svg',
+    realPhotoAsset: '/assets/photos/stinky-tofu.jpg',
     steps: [
       {
-        type: 'steam', mode: 'deep_fry', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.3, weight: 0.35,
+        type: 'steam', mode: 'deep_fry', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.3, idealCookSec: [6, 9], weight: 0.35,
         instruction: { zh: '下油锅炸到酥脆鼓泡', en: 'Deep-fry until crisp and bubbly' },
       },
       {
@@ -80,10 +104,31 @@ export const CH3_RECIPES: RecipeConfig[] = [
         type: 'season',
         availableCondiments: ['garlic_mash', 'soy_sauce', 'red_chopped_chili', 'black_vinegar', 'chili_oil'],
         baseRequired: ['garlic_mash', 'soy_sauce'],
+        idealGrams: [
+          { condiment: 'garlic_mash', minGrams: 10, maxGrams: 20, stepGrams: 5 },
+          { condiment: 'soy_sauce', minGrams: 10, maxGrams: 20, stepGrams: 5 },
+          { condiment: 'red_chopped_chili', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'black_vinegar', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'chili_oil', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+        ],
         modifierRules: [
-          { modifier: 'no_spicy', required: ['garlic_mash', 'soy_sauce'], forbidden: ['red_chopped_chili', 'chili_oil'] },
-          { modifier: 'extra_spicy', required: ['garlic_mash', 'soy_sauce', 'red_chopped_chili'], minCounts: [{ condiment: 'red_chopped_chili', count: 2 }] },
-          { modifier: 'extra_vinegar', required: ['garlic_mash', 'soy_sauce', 'black_vinegar'], minCounts: [{ condiment: 'black_vinegar', count: 2 }] },
+          {
+            modifier: 'no_spicy',
+            required: ['garlic_mash', 'soy_sauce'],
+            forbidden: ['red_chopped_chili', 'chili_oil'],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['garlic_mash', 'soy_sauce', 'red_chopped_chili'],
+            minCounts: [{ condiment: 'red_chopped_chili', count: 2 }],
+            gramOverrides: [{ condiment: 'red_chopped_chili', minGrams: 15, maxGrams: 25 }],
+          },
+          {
+            modifier: 'extra_vinegar',
+            required: ['garlic_mash', 'soy_sauce', 'black_vinegar'],
+            minCounts: [{ condiment: 'black_vinegar', count: 2 }],
+            gramOverrides: [{ condiment: 'black_vinegar', minGrams: 15, maxGrams: 25 }],
+          },
         ],
         instruction: { zh: '调蒜蓉剁椒鲜汤', en: 'Mix the garlic-chili broth' },
         weight: 0.2,
@@ -124,13 +169,14 @@ export const CH3_RECIPES: RecipeConfig[] = [
     cookware: 'wok',
     basePrice: 38,
     illustrationAsset: '/assets/dishes/tangyou-baba.svg',
+    realPhotoAsset: '/assets/photos/tangyou-baba.jpg',
     steps: [
       {
         type: 'spread', mode: 'roll_dough', targetLoops: 5, weight: 0.25,
         instruction: { zh: '揉圆糯米团', en: 'Roll the glutinous dough into balls' },
       },
       {
-        type: 'stir_fry', mode: 'gentle_push', targetProgress: 100, durationSec: 12, weight: 0.45,
+        type: 'stir_fry', mode: 'gentle_push', targetProgress: 100, durationSec: 12, idealCookSec: [6, 9], weight: 0.45,
         instruction: { zh: '茶油糖浆里慢推翻滚，挂满红亮包浆', en: 'Gently roll in tea-oil syrup until glossy red' },
       },
       {
@@ -169,6 +215,7 @@ export const CH3_RECIPES: RecipeConfig[] = [
     cookware: 'pot_steamer',
     basePrice: 65,
     illustrationAsset: '/assets/dishes/chopped-chili-fish-head.svg',
+    realPhotoAsset: '/assets/photos/chopped-chili-fish-head.jpg',
     steps: [
       {
         type: 'chop', mode: 'slice_precision', ingredient: 'fish_head', targetCount: 6, weight: 0.2,
@@ -178,15 +225,32 @@ export const CH3_RECIPES: RecipeConfig[] = [
         type: 'season',
         availableCondiments: ['red_chopped_chili', 'yellow_chili', 'garlic_mash', 'soy_sauce', 'salt', 'chili_oil'],
         baseRequired: ['red_chopped_chili', 'yellow_chili'],
+        idealGrams: [
+          { condiment: 'red_chopped_chili', minGrams: 15, maxGrams: 25, stepGrams: 5 },
+          { condiment: 'yellow_chili', minGrams: 15, maxGrams: 25, stepGrams: 5 },
+          { condiment: 'garlic_mash', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'soy_sauce', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+          { condiment: 'salt', minGrams: 0, maxGrams: 3, stepGrams: 1 },
+          { condiment: 'chili_oil', minGrams: 0, maxGrams: 15, stepGrams: 5 },
+        ],
         modifierRules: [
-          { modifier: 'mild_spicy', required: ['yellow_chili'], forbidden: ['red_chopped_chili', 'chili_oil'] },
-          { modifier: 'extra_spicy', required: ['red_chopped_chili', 'yellow_chili'], minCounts: [{ condiment: 'red_chopped_chili', count: 2 }] },
+          {
+            modifier: 'mild_spicy',
+            required: ['yellow_chili'],
+            forbidden: ['red_chopped_chili', 'chili_oil'],
+          },
+          {
+            modifier: 'extra_spicy',
+            required: ['red_chopped_chili', 'yellow_chili'],
+            minCounts: [{ condiment: 'red_chopped_chili', count: 2 }],
+            gramOverrides: [{ condiment: 'red_chopped_chili', minGrams: 25, maxGrams: 35 }],
+          },
         ],
         instruction: { zh: '铺满红剁椒与黄贡椒，鸳鸯双色', en: 'Cover with red and yellow chilies in a yin-yang pattern' },
         weight: 0.3,
       },
       {
-        type: 'steam', mode: 'high_steam', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.2, weight: 0.3,
+        type: 'steam', mode: 'high_steam', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.2, idealCookSec: [7, 10], weight: 0.3,
         instruction: { zh: '猛火蒸透，及时揭盖', en: 'Steam on fierce flame and lift the lid on time' },
       },
       {

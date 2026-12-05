@@ -1,9 +1,16 @@
 // apps/web/src/components/minigames/types.ts
-import type { Language, OrderModifier, PlayableRecipeId, RecipeStep } from '@repo/game-core';
+import type {
+  CookingFeedbackItem,
+  Language,
+  OrderModifier,
+  PlayableRecipeId,
+  RecipeStep,
+} from '@repo/game-core';
 
 export interface MinigameCompletePayload {
   stepScore: number;
   modifierMatched?: boolean;
+  feedbacks?: CookingFeedbackItem[];
 }
 
 export interface MinigameProps<T extends RecipeStep['type']> {
