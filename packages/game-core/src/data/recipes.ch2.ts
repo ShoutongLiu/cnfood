@@ -9,7 +9,7 @@ export const CH2_RECIPES: RecipeConfig[] = [
     name: { zh: '麻婆豆腐', en: 'Mapo Tofu', pinyin: 'Mápó Dòufu' },
     cookware: 'wok',
     basePrice: 42,
-    illustrationAsset: '/assets/dishes/mapo-tofu.png',
+    illustrationAsset: '/assets/dishes/mapo-tofu.svg',
     steps: [
       {
         type: 'chop', mode: 'dice_soft', ingredient: 'silken_tofu', targetCount: 6, weight: 0.2,
@@ -56,7 +56,7 @@ export const CH2_RECIPES: RecipeConfig[] = [
     name: { zh: '成都担担面', en: 'Dandan Noodles', pinyin: 'Chéngdū Dàndànmiàn' },
     cookware: 'pot_steamer',
     basePrice: 36,
-    illustrationAsset: '/assets/dishes/dandan-noodles.png',
+    illustrationAsset: '/assets/dishes/dandan-noodles.svg',
     steps: [
       {
         type: 'season',
@@ -100,7 +100,7 @@ export const CH2_RECIPES: RecipeConfig[] = [
     name: { zh: '宫保鸡丁', en: 'Kung Pao Chicken', pinyin: 'Gōngbǎo Jīdīng' },
     cookware: 'wok',
     basePrice: 48,
-    illustrationAsset: '/assets/dishes/kung-pao-chicken.png',
+    illustrationAsset: '/assets/dishes/kung-pao-chicken.svg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'chicken_and_sauce', targetCount: 6, weight: 0.2,
@@ -149,7 +149,7 @@ export const CH2_RECIPES: RecipeConfig[] = [
     name: { zh: '古法红糖糍粑', en: 'Brown Sugar Ciba', pinyin: 'Gǔfǎ Hóngtáng Cíbā' },
     cookware: 'griddle',
     basePrice: 34,
-    illustrationAsset: '/assets/dishes/brown-sugar-ciba.png',
+    illustrationAsset: '/assets/dishes/brown-sugar-ciba.svg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'glutinous_rice_cake', targetCount: 5, weight: 0.2,

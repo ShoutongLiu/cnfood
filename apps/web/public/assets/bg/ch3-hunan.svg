@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="hn-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A182B"/>
+      <stop offset="46%" stop-color="#3E2136"/>
+      <stop offset="82%" stop-color="#9B322C"/>
+      <stop offset="100%" stop-color="#F29B44"/>
+    </linearGradient>
+    <radialGradient id="hn-market-glow" cx="50%" cy="76%" r="52%">
+      <stop offset="0%" stop-color="#FFD46B" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#D94E3B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1A182B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hn-bulb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F29B44" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hn-arch" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3C2528"/>
+      <stop offset="100%" stop-color="#22171A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Changsha Taiping Street Night Sky -->
+  <rect width="640" height="360" fill="url(#hn-sky)"/>
+  <rect width="640" height="360" fill="url(#hn-market-glow)"/>
+
+  <!-- Twinkling Night Stars -->
+  <g fill="#FBF5E9" opacity="0.65">
+    <circle cx="88" cy="48" r="2"/><circle cx="152" cy="34" r="1.5"/>
+    <circle cx="246" cy="54" r="2"/><circle cx="412" cy="40" r="1.5"/>
+    <circle cx="518" cy="52" r="2"/><circle cx="576" cy="36" r="1.5"/>
+  </g>
+
+  <!-- Flanking Changsha Old Street Shophouses -->
+  <g stroke="#23201E" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="0" y="138" width="144" height="222" fill="#2F2126"/>
+    <path d="M-8 144 Q74 114 156 144 L144 154 L-8 154 Z" fill="#44292B"/>
+    <rect x="496" y="138" width="144" height="222" fill="#2F2126"/>
+    <path d="M484 144 Q566 114 648 144 L648 154 L496 154 Z" fill="#44292B"/>
+
+    <!-- Illuminated Vertical Night-Market Signboards -->
+    <rect x="34" y="176" width="38" height="104" rx="5" fill="#D94E3B"/>
+    <rect x="40" y="182" width="26" height="92" rx="3" fill="#F8C864" stroke="none"/>
+    <g stroke="#9B231B" stroke-width="3" stroke-linecap="round">
+      <line x1="47" y1="198" x2="59" y2="198"/><line x1="53" y1="192" x2="53" y2="212"/>
+      <circle cx="53" cy="230" r="6" fill="none"/>
+      <line x1="47" y1="252" x2="59" y2="252"/><line x1="47" y1="262" x2="59" y2="262"/>
+    </g>
+
+    <rect x="568" y="176" width="38" height="104" rx="5" fill="#2E7D73"/>
+    <rect x="574" y="182" width="26" height="92" rx="3" fill="#FBF5E9" stroke="none"/>
+    <g stroke="#1E554E" stroke-width="3" stroke-linecap="round">
+      <line x1="581" y1="198" x2="593" y2="198"/><line x1="587" y1="192" x2="587" y2="212"/>
+      <rect x="582" y="222" width="10" height="12" fill="none"/>
+      <line x1="581" y1="252" x2="593" y2="252"/><line x1="581" y1="262" x2="593" y2="262"/>
+    </g>
+  </g>
+
+  <!-- Ornate Illuminated Chinese Paifang Archway -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <!-- Four Pillars -->
+    <rect x="170" y="168" width="18" height="192" fill="url(#hn-arch)"/>
+    <rect x="242" y="138" width="20" height="222" fill="url(#hn-arch)"/>
+    <rect x="378" y="138" width="20" height="222" fill="url(#hn-arch)"/>
+    <rect x="452" y="168" width="18" height="192" fill="url(#hn-arch)"/>
+
+    <!-- Side Arch Roofs -->
+    <path d="M144 176 Q206 146 258 176 L248 184 L154 184 Z" fill="#D94E3B"/>
+    <path d="M382 176 Q434 146 496 176 L486 184 L392 184 Z" fill="#D94E3B"/>
+
+    <!-- Main Center Roofs -->
+    <path d="M214 144 Q320 100 426 144 L414 154 L226 154 Z" fill="#D94E3B"/>
+    <path d="M242 114 Q320 76 398 114 L388 124 L252 124 Z" fill="#E8A838"/>
+    <!-- Illuminated Arch Plaque -->
+    <rect x="272" y="148" width="96" height="32" rx="4" fill="#9E251C"/>
+    <rect x="278" y="154" width="84" height="20" rx="2" fill="#F8D286" stroke="#23201E" stroke-width="2"/>
+    <!-- Decorative Gold Roof Rim Lights -->
+    <path d="M224 144 Q320 106 416 144" fill="none" stroke="#FFE699" stroke-width="3" stroke-linecap="round"/>
+    <path d="M250 114 Q320 82 390 114" fill="none" stroke="#FFF4C2" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Glowing Street Floor -->
+  <path d="M144 360 L242 276 L398 276 L496 360 Z" fill="#4B282A" stroke="#23201E" stroke-width="2.5"/>
+  <ellipse cx="320" cy="336" rx="110" ry="22" fill="#F8B956" opacity="0.28"/>
+
+  <!-- Two Rows of Amber & Vermilion Lantern Garlands -->
+  <path d="M0 44 Q160 104 320 68 Q480 104 640 44" fill="none" stroke="#23201E" stroke-width="3"/>
+  <path d="M0 102 Q160 154 320 124 Q480 154 640 102" fill="none" stroke="#23201E" stroke-width="2.5"/>
+
+  <!-- Garland Lanterns Row 1 -->
+  <g stroke="#23201E" stroke-width="2.2">
+    <circle cx="72" cy="74" r="28" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="72" cy="74" rx="14" ry="16" fill="#D94E3B"/>
+    <circle cx="152" cy="90" r="28" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="152" cy="90" rx="14" ry="16" fill="#E8A838"/>
+    <circle cx="236" cy="84" r="28" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="236" cy="84" rx="14" ry="16" fill="#D94E3B"/>
+    <circle cx="320" cy="74" r="32" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="320" cy="74" rx="16" ry="18" fill="#E8A838"/>
+    <circle cx="404" cy="84" r="28" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="404" cy="84" rx="14" ry="16" fill="#D94E3B"/>
+    <circle cx="488" cy="90" r="28" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="488" cy="90" rx="14" ry="16" fill="#E8A838"/>
+    <circle cx="568" cy="74" r="28" fill="url(#hn-bulb)" stroke="none"/>
+    <ellipse cx="568" cy="74" rx="14" ry="16" fill="#D94E3B"/>
+  </g>
+
+  <!-- Garland Lanterns Row 2 (Smaller) -->
+  <g stroke="#23201E" stroke-width="2">
+    <ellipse cx="110" cy="134" rx="10" ry="12" fill="#E8A838"/>
+    <ellipse cx="196" cy="144" rx="10" ry="12" fill="#D94E3B"/>
+    <ellipse cx="444" cy="144" rx="10" ry="12" fill="#D94E3B"/>
+    <ellipse cx="530" cy="134" rx="10" ry="12" fill="#E8A838"/>
+  </g>
+
+  <!-- Vibrant Rising Night-Market Sparks & Steam -->
+  <g fill="#FFE494" opacity="0.8">
+    <circle cx="272" cy="248" r="2.5"/><circle cx="354" cy="236" r="2"/>
+    <circle cx="308" cy="218" r="3"/><circle cx="338" cy="264" r="2"/>
+    <circle cx="290" cy="288" r="2.5"/><circle cx="366" cy="292" r="2"/>
+  </g>
+</svg>

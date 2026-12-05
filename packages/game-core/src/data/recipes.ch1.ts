@@ -9,7 +9,7 @@ export const CH1_RECIPES: RecipeConfig[] = [
     name: { zh: '煎饼果子', en: 'Jianbing Crepe', pinyin: 'Jiānbing Guǒzi' },
     cookware: 'griddle',
     basePrice: 22,
-    illustrationAsset: '/assets/dishes/jianbing.png',
+    illustrationAsset: '/assets/dishes/jianbing.svg',
     steps: [
       {
         type: 'spread', mode: 'crepe_circle', targetLoops: 6, weight: 0.35,
@@ -53,7 +53,7 @@ export const CH1_RECIPES: RecipeConfig[] = [
     name: { zh: '番茄炒蛋', en: 'Tomato & Egg Stir-Fry', pinyin: 'Fānqié Chǎodàn' },
     cookware: 'wok',
     basePrice: 26,
-    illustrationAsset: '/assets/dishes/tomato-egg.png',
+    illustrationAsset: '/assets/dishes/tomato-egg.svg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'tomato_and_egg', targetCount: 6, weight: 0.2,
@@ -100,7 +100,7 @@ export const CH1_RECIPES: RecipeConfig[] = [
     name: { zh: '老北京冰糖葫芦', en: 'Candied Hawthorn Skewers', pinyin: 'Lǎo Běijīng Bīngtáng Húlu' },
     cookware: 'pot_steamer',
     basePrice: 25,
-    illustrationAsset: '/assets/dishes/tanghulu.png',
+    illustrationAsset: '/assets/dishes/tanghulu.svg',
     steps: [
       {
         type: 'chop', mode: 'skewer', ingredient: 'hawthorn', targetCount: 5, weight: 0.25,
@@ -134,7 +134,7 @@ export const CH1_RECIPES: RecipeConfig[] = [
     name: { zh: '北京片皮烤鸭', en: 'Peking Roast Duck', pinyin: 'Běijīng Piànpí Kǎoyā' },
     cookware: 'pot_steamer',
     basePrice: 38,
-    illustrationAsset: '/assets/dishes/peking-duck.png',
+    illustrationAsset: '/assets/dishes/peking-duck.svg',
     steps: [
       {
         type: 'steam', mode: 'roast_glaze', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.0, weight: 0.3,

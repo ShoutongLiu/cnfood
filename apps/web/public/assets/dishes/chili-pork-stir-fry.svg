@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="cp-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="cp-wok" cx="46%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#4A4441"/>
+      <stop offset="65%" stop-color="#2B2624"/>
+      <stop offset="100%" stop-color="#191615"/>
+    </radialGradient>
+    <linearGradient id="cp-pork" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97B48"/>
+      <stop offset="55%" stop-color="#A84A24"/>
+      <stop offset="100%" stop-color="#6B2710"/>
+    </linearGradient>
+    <linearGradient id="cp-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EB852"/>
+      <stop offset="100%" stop-color="#2D7831"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#cp-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Wok-Hei Flame Glow Behind -->
+  <circle cx="200" cy="218" r="126" fill="#E8A838" opacity="0.14"/>
+
+  <!-- Rising Sizzling Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity="0.82">
+    <path d="M138 118 Q126 94 144 74 Q158 58 142 42"/>
+    <path d="M200 104 Q218 80 200 58 Q186 42 202 26"/>
+    <path d="M262 118 Q274 96 258 78 Q246 64 258 48"/>
+  </g>
+  <g fill="none" stroke="#CBB799" stroke-width="2" stroke-linecap="round" opacity="0.72">
+    <path d="M138 118 Q126 94 144 74 Q158 58 142 42"/>
+    <path d="M200 104 Q218 80 200 58 Q186 42 202 26"/>
+    <path d="M262 118 Q274 96 258 78 Q246 64 258 48"/>
+  </g>
+
+  <!-- Shadow Under Cast-Iron Wok -->
+  <ellipse cx="200" cy="322" rx="126" ry="20" fill="#23201E" opacity="0.18"/>
+
+  <!-- Cast-Iron Mini Wok Ear Handles -->
+  <path d="M56 200 C36 196, 36 226, 58 228" fill="none" stroke="#23201E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M344 200 C364 196, 364 226, 342 228" fill="none" stroke="#23201E" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Mini Cast-Iron Wok Body -->
+  <path d="M62 204 C62 282, 120 318, 200 318 C280 318, 338 282, 338 204 Z" fill="url(#cp-wok)" stroke="#23201E" stroke-width="5.5" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="204" rx="138" ry="58" fill="#3B3532" stroke="#23201E" stroke-width="5.5"/>
+  <ellipse cx="200" cy="206" rx="124" ry="48" fill="#4A2112" stroke="#23201E" stroke-width="3"/>
+
+  <!-- Blistered Green Screw Chilies (Luosijiao) -->
+  <g stroke="#23201E" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M98 206 C106 184, 134 176, 152 188 C144 202, 122 214, 98 206 Z" fill="url(#cp-green)"/>
+    <path d="M168 172 C188 158, 224 162, 236 178 C218 188, 186 186, 168 172 Z" fill="url(#cp-green)"/>
+    <path d="M244 186 C264 176, 294 184, 300 206 C278 214, 254 204, 244 186 Z" fill="url(#cp-green)"/>
+    <path d="M114 230 C134 218, 166 222, 178 238 C158 248, 128 246, 114 230 Z" fill="url(#cp-green)"/>
+    <path d="M222 232 C242 218, 274 220, 286 236 C266 248, 236 246, 222 232 Z" fill="url(#cp-green)"/>
+    <path d="M164 212 C184 200, 216 202, 228 216 C208 228, 178 226, 164 212 Z" fill="url(#cp-green)"/>
+  </g>
+  <!-- Tiger-Skin Char Blisters on Green Chilies -->
+  <g fill="#23201E" opacity="0.58">
+    <ellipse cx="126" cy="194" rx="7" ry="3.5" transform="rotate(-14 126 194)"/>
+    <ellipse cx="204" cy="174" rx="8" ry="3.5" transform="rotate(8 204 174)"/>
+    <ellipse cx="272" cy="196" rx="7" ry="3.5" transform="rotate(14 272 196)"/>
+    <ellipse cx="148" cy="234" rx="7" ry="3.5" transform="rotate(6 148 234)"/>
+    <ellipse cx="254" cy="234" rx="7" ry="3.5" transform="rotate(-10 254 234)"/>
+  </g>
+
+  <!-- Sliced Caramelized Pork Belly Ribbons -->
+  <g stroke="#23201E" stroke-width="3.4" stroke-linejoin="round">
+    <g transform="translate(148 196) rotate(-14)">
+      <path d="M-24 -8 C-10 -18, 14 -18, 26 -6 C28 6, 10 16, -20 12 Z" fill="url(#cp-pork)"/>
+      <path d="M-16 -4 Q2 -10 18 -2" fill="none" stroke="#F7DEC4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(202 192) rotate(10)">
+      <path d="M-26 -8 C-10 -18, 14 -18, 28 -6 C30 6, 10 16, -22 12 Z" fill="url(#cp-pork)"/>
+      <path d="M-18 -4 Q2 -10 20 -2" fill="none" stroke="#F7DEC4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(248 208) rotate(-12)">
+      <path d="M-24 -8 C-10 -18, 14 -18, 26 -6 C28 6, 10 16, -20 12 Z" fill="url(#cp-pork)"/>
+      <path d="M-16 -4 Q2 -10 18 -2" fill="none" stroke="#F7DEC4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(174 226) rotate(8)">
+      <path d="M-26 -8 C-10 -18, 16 -18, 28 -6 C30 6, 10 16, -22 12 Z" fill="url(#cp-pork)"/>
+      <path d="M-18 -4 Q2 -10 20 -2" fill="none" stroke="#F7DEC4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(222 224) rotate(-8)">
+      <path d="M-24 -8 C-10 -18, 14 -18, 26 -6 C28 6, 10 16, -20 12 Z" fill="url(#cp-pork)"/>
+      <path d="M-16 -4 Q2 -10 18 -2" fill="none" stroke="#F7DEC4" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Sliced Garlic Cloves & Bright Red Chili Rings -->
+  <g stroke="#23201E" stroke-width="2.2">
+    <ellipse cx="132" cy="216" rx="8" ry="5" fill="#FBF2D4" transform="rotate(-20 132 216)"/>
+    <ellipse cx="228" cy="184" rx="8" ry="5" fill="#FBF2D4" transform="rotate(16 228 184)"/>
+    <ellipse cx="196" cy="242" rx="8" ry="5" fill="#FBF2D4" transform="rotate(-12 196 242)"/>
+    <!-- Red Chili Rings -->
+    <circle cx="172" cy="182" r="7" fill="#E63B24"/>
+    <circle cx="172" cy="182" r="2.5" fill="#F9D582"/>
+    <circle cx="242" cy="222" r="7" fill="#E63B24"/>
+    <circle cx="242" cy="222" r="2.5" fill="#F9D582"/>
+    <circle cx="146" cy="236" r="6.5" fill="#E63B24"/>
+    <circle cx="146" cy="236" r="2.2" fill="#F9D582"/>
+    <circle cx="206" cy="212" r="6.5" fill="#E63B24"/>
+    <circle cx="206" cy="212" r="2.2" fill="#F9D582"/>
+  </g>
+
+  <!-- Fermented Black Beans (Douchi) -->
+  <g fill="#23201E">
+    <ellipse cx="160" cy="204" rx="4" ry="2.6" transform="rotate(18 160 204)"/>
+    <ellipse cx="188" cy="184" rx="4" ry="2.6" transform="rotate(-22 188 184)"/>
+    <ellipse cx="220" cy="204" rx="4" ry="2.6" transform="rotate(10 220 204)"/>
+    <ellipse cx="264" cy="216" rx="4" ry="2.6" transform="rotate(-16 264 216)"/>
+    <ellipse cx="184" cy="236" rx="4" ry="2.6" transform="rotate(24 184 236)"/>
+  </g>
+
+  <!-- Glossy Sizzle Specular Dots -->
+  <g fill="#FFFFFF" opacity="0.82">
+    <circle cx="144" cy="190" r="3"/>
+    <circle cx="202" cy="186" r="3.5"/>
+    <circle cx="250" cy="202" r="3"/>
+    <circle cx="176" cy="220" r="3"/>
+  </g>
+</svg>

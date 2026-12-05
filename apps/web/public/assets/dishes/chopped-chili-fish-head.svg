@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="fh-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="fh-platter" cx="46%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="76%" stop-color="#E4ECEF"/>
+      <stop offset="100%" stop-color="#C5D5DC"/>
+    </radialGradient>
+    <linearGradient id="fh-red-chili" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F24B2E"/>
+      <stop offset="60%" stop-color="#CC2914"/>
+      <stop offset="100%" stop-color="#8A1407"/>
+    </linearGradient>
+    <linearGradient id="fh-yellow-chili" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="60%" stop-color="#E8A838"/>
+      <stop offset="100%" stop-color="#BA7816"/>
+    </linearGradient>
+    <linearGradient id="fh-fish" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#E5D5BA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#fh-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Rising Hot-Oil Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity="0.82">
+    <path d="M136 122 Q122 98 140 78 Q154 62 138 46"/>
+    <path d="M200 108 Q218 84 200 62 Q186 46 202 30"/>
+    <path d="M264 122 Q278 100 262 82 Q250 68 262 52"/>
+  </g>
+  <g fill="none" stroke="#CBB799" stroke-width="2" stroke-linecap="round" opacity="0.72">
+    <path d="M136 122 Q122 98 140 78 Q154 62 138 46"/>
+    <path d="M200 108 Q218 84 200 62 Q186 46 202 30"/>
+    <path d="M264 122 Q278 100 262 82 Q250 68 262 52"/>
+  </g>
+
+  <!-- Platter Shadow -->
+  <ellipse cx="200" cy="246" rx="154" ry="86" fill="#23201E" opacity="0.16"/>
+
+  <!-- Oval Porcelain Platter -->
+  <ellipse cx="200" cy="224" rx="154" ry="92" fill="url(#fh-platter)" stroke="#23201E" stroke-width="5.5"/>
+  <ellipse cx="200" cy="224" rx="138" ry="78" fill="none" stroke="#2E7D73" stroke-width="3"/>
+  <ellipse cx="200" cy="224" rx="130" ry="72" fill="#D94E3B" opacity="0.14"/>
+
+  <!-- Savory Steamed Fish Broth & Hot Oil Pool -->
+  <ellipse cx="200" cy="226" rx="122" ry="62" fill="#C94B22" opacity="0.48"/>
+
+  <!-- Steamed Split Fish Head Base (Left & Right Halves) -->
+  <g stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <!-- Left Fish Head Half -->
+    <path d="M90 220 C94 176, 148 158, 198 166 L198 278 C148 286, 94 264, 90 220 Z" fill="url(#fh-fish)"/>
+    <!-- Right Fish Head Half -->
+    <path d="M310 220 C306 176, 252 158, 202 166 L202 278 C252 286, 306 264, 310 220 Z" fill="url(#fh-fish)"/>
+    <!-- Subtle Gill & Fin Silhouettes -->
+    <path d="M94 220 Q114 200 124 184" fill="none" stroke="#8F8272" stroke-width="3"/>
+    <path d="M306 220 Q286 200 276 184" fill="none" stroke="#8F8272" stroke-width="3"/>
+    <path d="M126 268 L112 286 L146 276 Z" fill="#D4C3A7" stroke-width="3"/>
+    <path d="M274 268 L288 286 L254 276 Z" fill="#D4C3A7" stroke-width="3"/>
+  </g>
+
+  <!-- Dual-Flavor Chopped Chili Blankets (Yuan-Yang Shuangjiao) -->
+  <!-- Left Half: Crimson Red Chopped Chili (Hong Duojiao) -->
+  <path d="M104 218 C108 182, 152 168, 196 172 L196 272 C152 274, 108 256, 104 218 Z" fill="url(#fh-red-chili)" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Right Half: Golden Yellow Chopped Chili (Huang Gongjiao) -->
+  <path d="M296 218 C292 182, 248 168, 204 172 L204 272 C248 274, 292 256, 296 218 Z" fill="url(#fh-yellow-chili)" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Chopped Chili Dice Texture & Minced Garlic -->
+  <g stroke="#23201E" stroke-width="1.8">
+    <!-- Red Side Dices -->
+    <rect x="122" y="198" width="14" height="10" rx="3" fill="#FF6B4A" transform="rotate(-14 129 203)"/>
+    <rect x="150" y="186" width="15" height="10" rx="3" fill="#FF6B4A" transform="rotate(12 157 191)"/>
+    <rect x="166" y="216" width="15" height="10" rx="3" fill="#FF6B4A" transform="rotate(-10 173 221)"/>
+    <rect x="132" y="232" width="14" height="10" rx="3" fill="#FF6B4A" transform="rotate(18 139 237)"/>
+    <rect x="162" y="246" width="14" height="10" rx="3" fill="#FF6B4A" transform="rotate(-8 169 251)"/>
+    <!-- Yellow Side Dices -->
+    <rect x="264" y="198" width="14" height="10" rx="3" fill="#FFF099" transform="rotate(14 271 203)"/>
+    <rect x="234" y="186" width="15" height="10" rx="3" fill="#FFF099" transform="rotate(-12 241 191)"/>
+    <rect x="218" y="216" width="15" height="10" rx="3" fill="#FFF099" transform="rotate(10 225 221)"/>
+    <rect x="252" y="232" width="14" height="10" rx="3" fill="#FFF099" transform="rotate(-18 259 237)"/>
+    <rect x="224" y="246" width="14" height="10" rx="3" fill="#FFF099" transform="rotate(8 231 251)"/>
+  </g>
+
+  <!-- Minced Garlic & Fermented Black Bean Accents -->
+  <g fill="#FFFDF7" stroke="#23201E" stroke-width="1.2">
+    <circle cx="144" cy="212" r="3.5"/><circle cx="178" cy="198" r="3.5"/>
+    <circle cx="154" cy="240" r="3.5"/><circle cx="256" cy="212" r="3.5"/>
+    <circle cx="222" cy="198" r="3.5"/><circle cx="246" cy="240" r="3.5"/>
+  </g>
+
+  <!-- Vibrant Green Scallion Strip Garnish Along Center Seam -->
+  <g fill="#45A64E" stroke="#23201E" stroke-width="2.2">
+    <rect x="190" y="176" width="20" height="8" rx="4" transform="rotate(-16 200 180)"/>
+    <rect x="188" y="196" width="24" height="8" rx="4" transform="rotate(14 200 200)"/>
+    <rect x="190" y="216" width="22" height="8" rx="4" transform="rotate(-12 201 220)"/>
+    <rect x="188" y="236" width="24" height="8" rx="4" transform="rotate(18 200 240)"/>
+    <rect x="191" y="254" width="20" height="8" rx="4" transform="rotate(-10 201 258)"/>
+  </g>
+
+  <!-- Sizzling Hot Oil Gloss Highlights -->
+  <g fill="#FFFFFF" opacity="0.86">
+    <circle cx="136" cy="194" r="3.5"/>
+    <circle cx="170" cy="208" r="3"/>
+    <circle cx="264" cy="194" r="3.5"/>
+    <circle cx="232" cy="208" r="3"/>
+    <circle cx="114" cy="222" r="3"/>
+    <circle cx="286" cy="222" r="3"/>
+  </g>
+</svg>

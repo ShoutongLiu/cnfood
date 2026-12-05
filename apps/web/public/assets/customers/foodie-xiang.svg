@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="fx-bg" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#E5E8DC"/>
+    </radialGradient>
+    <linearGradient id="fx-shirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#286660"/>
+      <stop offset="100%" stop-color="#19423E"/>
+    </linearGradient>
+    <clipPath id="fx-clip"><circle cx="160" cy="160" r="144"/></clipPath>
+  </defs>
+
+  <circle cx="160" cy="160" r="148" fill="#FBF5E9" stroke="#23201E" stroke-width="5"/>
+  <circle cx="160" cy="160" r="140" fill="url(#fx-bg)" stroke="#2E7D73" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <g clip-path="url(#fx-clip)">
+    <!-- Broad Shoulders Dark Teal Linen Shirt -->
+    <path d="M46 320 C52 236, 94 208, 160 208 C226 208, 268 236, 274 320 Z" fill="url(#fx-shirt)" stroke="#23201E" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Open Linen Collar V-Neck -->
+    <path d="M128 210 L160 256 L192 210 Z" fill="#F2C39B" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M122 212 L152 258 L138 266 L108 220 Z" fill="#327A72" stroke="#23201E" stroke-width="3"/>
+    <path d="M198 212 L168 258 L182 266 L212 220 Z" fill="#327A72" stroke="#23201E" stroke-width="3"/>
+    <line x1="160" y1="256" x2="160" y2="320" stroke="#23201E" stroke-width="3"/>
+    <circle cx="160" cy="276" r="3.5" fill="#E8A838" stroke="#23201E" stroke-width="1.5"/>
+    <circle cx="160" cy="300" r="3.5" fill="#E8A838" stroke="#23201E" stroke-width="1.5"/>
+
+    <!-- Neck -->
+    <rect x="138" y="182" width="44" height="36" rx="14" fill="#F2C39B" stroke="#23201E" stroke-width="3.5"/>
+
+    <!-- Ears -->
+    <ellipse cx="92" cy="142" rx="12" ry="17" fill="#F2C39B" stroke="#23201E" stroke-width="3.5"/>
+    <ellipse cx="228" cy="142" rx="12" ry="17" fill="#F2C39B" stroke="#23201E" stroke-width="3.5"/>
+
+    <!-- Hearty Round-Square Face -->
+    <rect x="96" y="76" width="128" height="128" rx="54" fill="#F5C9A2" stroke="#23201E" stroke-width="4"/>
+
+    <!-- Short Spiky Crew Hair -->
+    <path d="M94 132 C92 78, 118 54, 160 54 C202 54, 228 78, 226 132 C216 100, 198 88, 160 88 C122 88, 104 100, 94 132 Z" fill="#23201E" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M130 58 L142 46 L154 56 L168 44 L178 56 L192 50 L196 62" fill="#23201E" stroke="#23201E" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Bold Expressive Brows -->
+    <path d="M116 118 Q132 110 146 116" fill="none" stroke="#23201E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M174 116 Q188 110 204 118" fill="none" stroke="#23201E" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Hearty Laughing Eyes -->
+    <path d="M120 138 Q134 126 148 138" fill="none" stroke="#23201E" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M172 138 Q186 126 200 138" fill="none" stroke="#23201E" stroke-width="4.2" stroke-linecap="round"/>
+
+    <!-- Nose & Subtle Stubble -->
+    <path d="M156 140 Q160 154 168 150" fill="none" stroke="#23201E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M132 166 Q160 202 188 166 Z" fill="#FFFDF7" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M142 178 Q160 192 178 178" fill="#D94E3B"/>
+
+    <!-- Wooden Chopsticks Raised Eagerly on Right -->
+    <g transform="translate(234 226) rotate(-18)">
+      <line x1="-10" y1="68" x2="18" y2="-44" stroke="#A66B37" stroke-width="6" stroke-linecap="round"/>
+      <line x1="-10" y1="68" x2="18" y2="-44" stroke="#23201E" stroke-width="2" stroke-linecap="round"/>
+      <line x1="6" y1="70" x2="26" y2="-40" stroke="#C5884E" stroke-width="6" stroke-linecap="round"/>
+      <line x1="6" y1="70" x2="26" y2="-40" stroke="#23201E" stroke-width="2" stroke-linecap="round"/>
+      <!-- Hand Grip -->
+      <circle cx="0" cy="48" r="18" fill="#F5C9A2" stroke="#23201E" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

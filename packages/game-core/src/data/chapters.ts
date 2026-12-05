@@ -10,7 +10,7 @@ export const CHAPTER_REGISTRY: ChapterMeta[] = [
     city: { zh: '北京 / 天津', en: 'Beijing / Tianjin' },
     cuisineTag: { zh: '京鲁与北方家常', en: 'Northern Home Cooking' },
     accentColor: '#D94E3B',
-    windowBgAsset: '/assets/bg/ch1-beijing.png',
+    windowBgAsset: '/assets/bg/ch1-beijing.svg',
     previewDishes: [
       { zh: '煎饼果子', en: 'Jianbing Crepe' },
       { zh: '番茄炒蛋', en: 'Tomato & Egg Stir-Fry' },
@@ -26,7 +26,7 @@ export const CHAPTER_REGISTRY: ChapterMeta[] = [
     city: { zh: '成都', en: 'Chengdu' },
     cuisineTag: { zh: '川菜与巴蜀小吃', en: 'Sichuan & Bashu Snacks' },
     accentColor: '#2E7D73',
-    windowBgAsset: '/assets/bg/ch2-sichuan.png',
+    windowBgAsset: '/assets/bg/ch2-sichuan.svg',
     unlockLevelId: 5,
     previewDishes: [
       { zh: '麻婆豆腐', en: 'Mapo Tofu' },
@@ -43,7 +43,7 @@ export const CHAPTER_REGISTRY: ChapterMeta[] = [
     city: { zh: '长沙', en: 'Changsha' },
     cuisineTag: { zh: '湘菜与星城小吃', en: 'Hunan & Changsha Snacks' },
     accentColor: '#C83E2B',
-    windowBgAsset: '/assets/bg/ch3-hunan.png',
+    windowBgAsset: '/assets/bg/ch3-hunan.svg',
     unlockLevelId: 9,
     previewDishes: [
       { zh: '农家辣椒炒肉', en: 'Farmhouse Chili Pork' },

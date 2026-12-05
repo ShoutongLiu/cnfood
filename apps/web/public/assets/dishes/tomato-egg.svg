@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="te-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="te-sauce" cx="46%" cy="42%" r="56%">
+      <stop offset="0%" stop-color="#F26044"/>
+      <stop offset="65%" stop-color="#D94E3B"/>
+      <stop offset="100%" stop-color="#9E2A1C"/>
+    </radialGradient>
+    <linearGradient id="te-egg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE680"/>
+      <stop offset="60%" stop-color="#F5BE41"/>
+      <stop offset="100%" stop-color="#D99426"/>
+    </linearGradient>
+    <linearGradient id="te-bowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCE7EE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#te-bg)" stroke="#2E7D73" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Subtle Aura -->
+  <circle cx="200" cy="214" r="128" fill="#D94E3B" opacity="0.1"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity="0.82">
+    <path d="M142 126 Q128 102 146 82 Q160 66 144 48"/>
+    <path d="M200 112 Q218 88 200 66 Q186 50 202 34"/>
+    <path d="M258 126 Q272 104 256 86 Q244 72 256 56"/>
+  </g>
+  <g fill="none" stroke="#CBB799" stroke-width="2" stroke-linecap="round" opacity="0.72">
+    <path d="M142 126 Q128 102 146 82 Q160 66 144 48"/>
+    <path d="M200 112 Q218 88 200 66 Q186 50 202 34"/>
+    <path d="M258 126 Q272 104 256 86 Q244 72 256 56"/>
+  </g>
+
+  <!-- Shadow Under Bowl -->
+  <ellipse cx="200" cy="336" rx="116" ry="18" fill="#23201E" opacity="0.16"/>
+
+  <!-- Blue-and-White Porcelain Bowl Base & Body -->
+  <path d="M144 318 L256 318 L248 334 C246 338 242 340 236 340 L164 340 C158 340 154 338 152 334 Z" fill="#DCE7EE" stroke="#23201E" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M68 206 C68 286, 122 324, 200 324 C278 324, 332 286, 332 206 Z" fill="url(#te-bowl)" stroke="#23201E" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Qinghua (Blue-and-White) Porcelain Wave & Cloud Pattern -->
+  <path d="M84 246 Q104 234 124 246 T164 246 T204 246 T244 246 T284 246 T316 246" fill="none" stroke="#2B5E8A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M98 266 Q116 256 134 266 T170 266 T206 266 T242 266 T278 266 T302 266" fill="none" stroke="#2B5E8A" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <g fill="#2B5E8A">
+    <circle cx="136" cy="292" r="5"/>
+    <circle cx="168" cy="300" r="6"/>
+    <circle cx="200" cy="303" r="7"/>
+    <circle cx="232" cy="300" r="6"/>
+    <circle cx="264" cy="292" r="5"/>
+  </g>
+  <line x1="154" y1="327" x2="246" y2="327" stroke="#2B5E8A" stroke-width="3"/>
+
+  <!-- Bowl Rim -->
+  <ellipse cx="200" cy="206" rx="132" ry="52" fill="#FFFFFF" stroke="#23201E" stroke-width="5.5"/>
+  <ellipse cx="200" cy="206" rx="122" ry="44" fill="none" stroke="#2B5E8A" stroke-width="3"/>
+
+  <!-- Glossy Crimson Tomato Sauce Pool -->
+  <ellipse cx="200" cy="208" rx="116" ry="39" fill="url(#te-sauce)" stroke="#23201E" stroke-width="3.5"/>
+
+  <!-- Juicy Tomato Wedges -->
+  <g stroke="#23201E" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M108 202 C108 176, 146 168, 162 188 C154 206, 124 214, 108 202 Z" fill="#D94E3B"/>
+    <path d="M238 186 C256 168, 294 176, 292 204 C276 216, 248 208, 238 186 Z" fill="#D94E3B"/>
+    <path d="M174 226 C188 208, 224 212, 230 232 C212 244, 182 242, 174 226 Z" fill="#C93B28"/>
+    <path d="M150 176 C164 156, 200 156, 212 174 C196 188, 166 188, 150 176 Z" fill="#E3533F"/>
+  </g>
+
+  <!-- Fluffy Golden Scrambled Egg Clouds -->
+  <g stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <path d="M126 190 C122 170, 146 156, 166 166 C180 154, 206 160, 208 178 C218 192, 200 212, 176 208 C152 214, 128 206, 126 190 Z" fill="url(#te-egg)"/>
+    <path d="M196 192 C198 172, 224 162, 244 172 C262 166, 282 182, 274 200 C268 216, 240 220, 220 212 C202 214, 194 204, 196 192 Z" fill="url(#te-egg)"/>
+    <path d="M148 214 C154 198, 182 196, 194 210 C200 224, 182 234, 164 230 C150 228, 144 222, 148 214 Z" fill="#F9CD5C"/>
+    <path d="M214 214 C224 202, 250 202, 258 216 C256 228, 234 234, 218 228 Z" fill="#F9CD5C"/>
+  </g>
+
+  <!-- Glossy Specular Highlights on Eggs & Sauce -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.82">
+    <path d="M142 176 Q156 168 172 174" stroke-width="4"/>
+    <path d="M222 178 Q238 172 252 180" stroke-width="4"/>
+    <path d="M118 194 Q128 186 140 190" stroke-width="3"/>
+    <path d="M268 196 Q278 190 284 196" stroke-width="3"/>
+  </g>
+  <circle cx="188" cy="196" r="4" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="240" cy="214" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+
+  <!-- Vibrant Green Scallion Garnish Rings -->
+  <g fill="#429E4B" stroke="#23201E" stroke-width="2.2">
+    <ellipse cx="164" cy="188" rx="8" ry="4.5" transform="rotate(-18 164 188)"/>
+    <ellipse cx="204" cy="178" rx="8.5" ry="4.5" transform="rotate(14 204 178)"/>
+    <ellipse cx="236" cy="194" rx="8" ry="4.5" transform="rotate(-10 236 194)"/>
+    <ellipse cx="184" cy="214" rx="8" ry="4.5" transform="rotate(20 184 214)"/>
+    <ellipse cx="216" cy="206" rx="7.5" ry="4" transform="rotate(-24 216 206)"/>
+    <ellipse cx="144" cy="204" rx="7" ry="4" transform="rotate(12 144 204)"/>
+  </g>
+</svg>

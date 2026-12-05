@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="dd-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="dd-broth" cx="46%" cy="42%" r="56%">
+      <stop offset="0%" stop-color="#E87A35"/>
+      <stop offset="55%" stop-color="#CC3B1E"/>
+      <stop offset="100%" stop-color="#87190C"/>
+    </radialGradient>
+    <linearGradient id="dd-bowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#E6D7BE"/>
+    </linearGradient>
+    <linearGradient id="dd-noodle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FCEAB8"/>
+      <stop offset="100%" stop-color="#E8C676"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#dd-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Subtle Aura -->
+  <circle cx="200" cy="214" r="128" fill="#E8A838" opacity="0.12"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M148 124 Q134 100 152 80 Q166 64 150 48"/>
+    <path d="M210 112 Q226 88 208 66 Q194 50 210 34"/>
+    <path d="M262 128 Q276 106 260 88"/>
+  </g>
+  <g fill="none" stroke="#CBB799" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <path d="M148 124 Q134 100 152 80 Q166 64 150 48"/>
+    <path d="M210 112 Q226 88 208 66 Q194 50 210 34"/>
+    <path d="M262 128 Q276 106 260 88"/>
+  </g>
+
+  <!-- Shadow Under Bowl -->
+  <ellipse cx="200" cy="336" rx="116" ry="18" fill="#23201E" opacity="0.16"/>
+
+  <!-- Porcelain Bowl Base & Body -->
+  <path d="M144 318 L256 318 L248 334 C246 338 242 340 236 340 L164 340 C158 340 154 338 152 334 Z" fill="#E6D7BE" stroke="#23201E" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M68 206 C68 286, 122 324, 200 324 C278 324, 332 286, 332 206 Z" fill="url(#dd-bowl)" stroke="#23201E" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Classic Cinnabar & Teal Geometric Fretwork Band -->
+  <path d="M84 246 Q200 278 316 246" fill="none" stroke="#D94E3B" stroke-width="5"/>
+  <path d="M92 260 Q200 290 308 260" fill="none" stroke="#2E7D73" stroke-width="3" stroke-dasharray="10 6"/>
+
+  <!-- Bowl Rim & Red Chili-Oil Sesame Broth -->
+  <ellipse cx="200" cy="206" rx="132" ry="52" fill="#FFFDF7" stroke="#23201E" stroke-width="5.5"/>
+  <ellipse cx="200" cy="208" rx="118" ry="42" fill="url(#dd-broth)" stroke="#23201E" stroke-width="3.5"/>
+
+  <!-- Fresh Bok Choy Leaves Tucked on Left Rim -->
+  <g stroke="#23201E" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M92 198 C86 174, 114 158, 138 176 C142 192, 122 208, 92 198 Z" fill="#4BA850"/>
+    <path d="M104 194 Q120 184 134 182" fill="none" stroke="#DDF2C7" stroke-width="4" stroke-linecap="round"/>
+    <path d="M114 180 C114 160, 144 152, 160 172 C156 186, 134 194, 114 180 Z" fill="#3B8E42"/>
+  </g>
+
+  <!-- Wavy Layered Noodles -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M106 208 Q134 176 168 196 T234 196 T292 206" stroke="#23201E" stroke-width="14"/>
+    <path d="M106 208 Q134 176 168 196 T234 196 T292 206" stroke="url(#dd-noodle)" stroke-width="8"/>
+
+    <path d="M114 222 Q146 190 180 210 T246 210 T288 218" stroke="#23201E" stroke-width="14"/>
+    <path d="M114 222 Q146 190 180 210 T246 210 T288 218" stroke="#FCEAB8" stroke-width="8"/>
+
+    <path d="M126 234 Q160 206 194 224 T266 226" stroke="#23201E" stroke-width="13"/>
+    <path d="M126 234 Q160 206 194 224 T266 226" stroke="#F4D88A" stroke-width="7.5"/>
+
+    <path d="M136 186 Q168 164 202 180 T272 186" stroke="#23201E" stroke-width="13"/>
+    <path d="M136 186 Q168 164 202 180 T272 186" stroke="#FFF1C7" stroke-width="7.5"/>
+  </g>
+
+  <!-- Savory Minced Pork & Ya-Cai Mound in Center -->
+  <path d="M160 202 C164 176, 192 164, 218 172 C242 176, 250 194, 240 208 C222 218, 174 218, 160 202 Z" fill="#6E2E19" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+  <g fill="#4A1B0E">
+    <circle cx="182" cy="188" r="4"/>
+    <circle cx="204" cy="182" r="4.5"/>
+    <circle cx="222" cy="192" r="4"/>
+    <circle cx="196" cy="198" r="4"/>
+  </g>
+
+  <!-- Crushed Golden Peanuts -->
+  <g fill="#F0B856" stroke="#23201E" stroke-width="2">
+    <ellipse cx="174" cy="198" rx="6" ry="4" transform="rotate(-15 174 198)"/>
+    <ellipse cx="212" cy="194" rx="6.5" ry="4" transform="rotate(20 212 194)"/>
+    <ellipse cx="232" cy="184" rx="5.5" ry="3.8" transform="rotate(-24 232 184)"/>
+    <ellipse cx="192" cy="176" rx="5.5" ry="3.8" transform="rotate(10 192 176)"/>
+    <ellipse cx="248" cy="206" rx="5.5" ry="3.8" transform="rotate(-10 248 206)"/>
+  </g>
+
+  <!-- Chopped Green Scallions -->
+  <g fill="#46A64E" stroke="#23201E" stroke-width="2">
+    <ellipse cx="188" cy="188" rx="7" ry="4" transform="rotate(-20 188 188)"/>
+    <ellipse cx="218" cy="180" rx="7" ry="4" transform="rotate(18 218 180)"/>
+    <ellipse cx="204" cy="204" rx="7.5" ry="4" transform="rotate(-8 204 204)"/>
+    <ellipse cx="164" cy="208" rx="6.5" ry="3.8" transform="rotate(14 164 208)"/>
+  </g>
+
+  <!-- Pair of Bamboo Chopsticks Resting on Right -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <polygon points="246,168 342,102 348,110 250,174" fill="#E3B96D"/>
+    <polygon points="256,182 354,124 358,132 260,188" fill="#C99648"/>
+  </g>
+
+  <!-- Glossy Broth Highlights -->
+  <circle cx="116" cy="222" r="4" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="282" cy="214" r="3.5" fill="#FFFFFF" opacity="0.75"/>
+</svg>

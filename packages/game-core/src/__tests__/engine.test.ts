@@ -20,7 +20,7 @@ const mockTomatoEgg: RecipeConfig = {
   name: { zh: '番茄炒蛋', en: 'Tomato & Egg Stir-Fry', pinyin: 'Fanqie Chaodan' },
   cookware: 'wok',
   basePrice: 26,
-  illustrationAsset: '/assets/dishes/tomato-egg.png',
+  illustrationAsset: '/assets/dishes/tomato-egg.svg',
   steps: [
     {
       type: 'chop',

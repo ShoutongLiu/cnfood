@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="gz-bg" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="gz-vest" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#358E83"/>
+      <stop offset="100%" stop-color="#225E56"/>
+    </linearGradient>
+    <clipPath id="gz-clip"><circle cx="160" cy="160" r="144"/></clipPath>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="160" cy="160" r="148" fill="#FBF5E9" stroke="#23201E" stroke-width="5"/>
+  <circle cx="160" cy="160" r="140" fill="url(#gz-bg)" stroke="#E8A838" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <g clip-path="url(#gz-clip)">
+    <!-- Subtle Cloud Motif Behind -->
+    <path d="M40 120 Q58 102 78 116 Q96 108 104 124 Z" fill="#E8A838" opacity="0.24"/>
+    <path d="M214 96 Q234 80 256 94 Q276 86 286 102 Z" fill="#E8A838" opacity="0.24"/>
+
+    <!-- Inner Cream Tang Shirt & Teal Tang Vest -->
+    <path d="M62 320 C68 242, 102 214, 160 214 C218 214, 252 242, 258 320 Z" fill="#FBF5E9" stroke="#23201E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M84 320 C88 250, 114 218, 160 218 C206 218, 232 250, 236 320 Z" fill="url(#gz-vest)" stroke="#23201E" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Mandarin Collar -->
+    <path d="M126 214 Q160 232 194 214 L190 234 Q160 248 130 234 Z" fill="#225E56" stroke="#23201E" stroke-width="3.5"/>
+    <!-- Center Placket & Golden Frog Buttons -->
+    <line x1="160" y1="234" x2="160" y2="320" stroke="#23201E" stroke-width="3.5"/>
+    <g stroke="#E8A838" stroke-width="3" stroke-linecap="round">
+      <line x1="146" y1="254" x2="174" y2="254"/>
+      <line x1="146" y1="278" x2="174" y2="278"/>
+      <line x1="146" y1="302" x2="174" y2="302"/>
+    </g>
+    <g fill="#E8A838" stroke="#23201E" stroke-width="1.8">
+      <circle cx="160" cy="254" r="4"/><circle cx="160" cy="278" r="4"/><circle cx="160" cy="302" r="4"/>
+    </g>
+
+    <!-- Neck -->
+    <rect x="142" y="186" width="36" height="36" rx="14" fill="#F2C6A0" stroke="#23201E" stroke-width="3.5"/>
+
+    <!-- Ears -->
+    <ellipse cx="96" cy="144" rx="13" ry="18" fill="#F2C6A0" stroke="#23201E" stroke-width="3.5"/>
+    <ellipse cx="224" cy="144" rx="13" ry="18" fill="#F2C6A0" stroke="#23201E" stroke-width="3.5"/>
+
+    <!-- Head -->
+    <ellipse cx="160" cy="138" rx="64" ry="68" fill="#F7D2AE" stroke="#23201E" stroke-width="4"/>
+
+    <!-- White Hair Crown & Sideburns -->
+    <path d="M96 132 C94 86, 122 62, 160 62 C198 62, 226 86, 224 132 C214 102, 192 92, 160 92 C128 92, 106 102, 96 132 Z" fill="#EFECE6" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M132 76 Q160 66 188 76" fill="none" stroke="#C9C3B8" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Warm Rosy Cheeks -->
+    <ellipse cx="122" cy="156" rx="13" ry="8" fill="#E87A68" opacity="0.45"/>
+    <ellipse cx="198" cy="156" rx="13" ry="8" fill="#E87A68" opacity="0.45"/>
+
+    <!-- Thick White Eyebrows -->
+    <path d="M116 122 Q132 112 146 120" fill="none" stroke="#EFECE6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M116 122 Q132 112 146 120" fill="none" stroke="#23201E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M174 120 Q188 112 204 122" fill="none" stroke="#EFECE6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M174 120 Q188 112 204 122" fill="none" stroke="#23201E" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Happy Crescent Eyes & Laugh Lines -->
+    <path d="M122 140 Q134 128 146 140" fill="none" stroke="#23201E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M174 140 Q186 128 198 140" fill="none" stroke="#23201E" stroke-width="4" stroke-linecap="round"/>
+    <!-- Nose -->
+    <path d="M156 144 Q160 156 168 152" fill="none" stroke="#23201E" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- White Mustache & Goatee Beard -->
+    <path d="M132 168 Q146 158 160 166 Q174 158 188 168 Q174 176 160 172 Q146 176 132 168 Z" fill="#EFECE6" stroke="#23201E" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M140 194 Q160 226 180 194 Q160 202 140 194 Z" fill="#EFECE6" stroke="#23201E" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Hearty Smile -->
+    <path d="M144 174 Q160 190 176 174" fill="#D94E3B" stroke="#23201E" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Traditional Folding Fan Held on Right -->
+    <g transform="translate(232 238) rotate(16)">
+      <path d="M0 44 L-44 -16 A56 56 0 0 1 44 -16 Z" fill="#FBF5E9" stroke="#23201E" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M-28 -8 Q0 -26 28 -8" fill="none" stroke="#D94E3B" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="44" x2="-22" y2="-20" stroke="#8B5A2B" stroke-width="2"/>
+      <line x1="0" y1="44" x2="0" y2="-24" stroke="#8B5A2B" stroke-width="2"/>
+      <line x1="0" y1="44" x2="22" y2="-20" stroke="#8B5A2B" stroke-width="2"/>
+      <circle cx="0" cy="44" r="5" fill="#E8A838" stroke="#23201E" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

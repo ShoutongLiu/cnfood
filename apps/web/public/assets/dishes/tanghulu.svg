@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="th-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="th-berry" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FF785A"/>
+      <stop offset="45%" stop-color="#D94E3B"/>
+      <stop offset="100%" stop-color="#8C1D13"/>
+    </radialGradient>
+    <linearGradient id="th-sugar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#F3B842" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#D98B1E" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="th-bamboo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E7C27D"/>
+      <stop offset="100%" stop-color="#B98A42"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#th-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Guochao Decorative Backdrop -->
+  <circle cx="200" cy="200" r="126" fill="#E8A838" opacity="0.14"/>
+  <path d="M62 296 Q84 276 108 290 Q128 282 138 298 Z" fill="#2E7D73" opacity="0.18"/>
+  <path d="M266 104 Q288 84 312 98 Q332 90 342 106 Z" fill="#D94E3B" opacity="0.16"/>
+
+  <!-- Sparkle Stars Around Sugar Glaze -->
+  <g fill="#E8A838" stroke="#23201E" stroke-width="1.5">
+    <path d="M96 108 L100 96 L104 108 L116 112 L104 116 L100 128 L96 116 L84 112 Z"/>
+    <path d="M306 164 L309 155 L312 164 L321 167 L312 170 L309 179 L306 170 L297 167 Z"/>
+    <path d="M276 306 L279 298 L282 306 L290 309 L282 312 L279 320 L276 312 L268 309 Z"/>
+  </g>
+
+  <!-- Skewer 1 (Back, Tilted Left-to-Right) -->
+  <g transform="translate(200 200) rotate(-32) translate(-200 -200)">
+    <!-- Bamboo Stick -->
+    <rect x="195" y="42" width="10" height="316" rx="5" fill="url(#th-bamboo)" stroke="#23201E" stroke-width="3.5"/>
+    <!-- Translucent Amber Sugar Shell Halo -->
+    <path d="M174 80 C166 106, 170 132, 174 156 C168 184, 172 212, 176 238 C184 252, 216 252, 224 238 C228 212, 232 184, 226 156 C230 132, 234 106, 226 80 C214 68, 186 68, 174 80 Z" fill="url(#th-sugar)" stroke="#C98A2B" stroke-width="2.5"/>
+    <!-- 4 Glossy Crimson Hawthorn Berries -->
+    <g stroke="#23201E" stroke-width="4">
+      <circle cx="200" cy="96" r="24" fill="url(#th-berry)"/>
+      <circle cx="200" cy="144" r="25" fill="url(#th-berry)"/>
+      <circle cx="200" cy="192" r="25" fill="url(#th-berry)"/>
+      <circle cx="200" cy="240" r="24" fill="url(#th-berry)"/>
+    </g>
+    <!-- Glassy Specular Highlights -->
+    <g fill="#FFFFFF" opacity="0.86">
+      <ellipse cx="190" cy="88" rx="6" ry="10" transform="rotate(24 190 88)"/>
+      <ellipse cx="190" cy="136" rx="6.5" ry="10" transform="rotate(24 190 136)"/>
+      <ellipse cx="190" cy="184" rx="6.5" ry="10" transform="rotate(24 190 184)"/>
+      <ellipse cx="190" cy="232" rx="6" ry="10" transform="rotate(24 190 232)"/>
+    </g>
+    <!-- White Sesame Seeds -->
+    <g fill="#FFFDF7" stroke="#23201E" stroke-width="1">
+      <ellipse cx="209" cy="94" rx="3" ry="1.8" transform="rotate(-20 209 94)"/>
+      <ellipse cx="206" cy="148" rx="3" ry="1.8" transform="rotate(18 206 148)"/>
+      <ellipse cx="212" cy="196" rx="3" ry="1.8" transform="rotate(-12 212 196)"/>
+      <ellipse cx="205" cy="244" rx="3" ry="1.8" transform="rotate(26 205 244)"/>
+    </g>
+  </g>
+
+  <!-- Skewer 2 (Front, Tilted Right-to-Left) -->
+  <g transform="translate(200 200) rotate(28) translate(-200 -200)">
+    <!-- Bamboo Stick -->
+    <rect x="195" y="40" width="10" height="320" rx="5" fill="url(#th-bamboo)" stroke="#23201E" stroke-width="3.5"/>
+    <!-- Translucent Amber Sugar Glaze Shell with Drips -->
+    <path d="M170 76 C160 104, 166 132, 170 160 C162 188, 168 216, 174 244 C182 260, 218 260, 226 244 C232 216, 238 188, 230 160 C234 132, 240 104, 230 76 C216 62, 184 62, 170 76 Z" fill="url(#th-sugar)" stroke="#C98A2B" stroke-width="2.5"/>
+    <!-- 4 Glossy Crimson Hawthorn Berries -->
+    <g stroke="#23201E" stroke-width="4.2">
+      <circle cx="200" cy="94" r="25" fill="url(#th-berry)"/>
+      <circle cx="200" cy="144" r="26" fill="url(#th-berry)"/>
+      <circle cx="200" cy="194" r="26" fill="url(#th-berry)"/>
+      <circle cx="200" cy="244" r="25" fill="url(#th-berry)"/>
+    </g>
+    <!-- Sugar Glass Rim Reflections -->
+    <g fill="none" stroke="#FFF8D6" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+      <path d="M180 86 A20 20 0 0 1 196 74"/>
+      <path d="M180 136 A20 20 0 0 1 196 124"/>
+      <path d="M180 186 A20 20 0 0 1 196 174"/>
+      <path d="M180 236 A20 20 0 0 1 196 224"/>
+    </g>
+    <!-- Crisp Specular Dots -->
+    <g fill="#FFFFFF" opacity="0.92">
+      <circle cx="188" cy="88" r="5"/>
+      <circle cx="188" cy="138" r="5.5"/>
+      <circle cx="188" cy="188" r="5.5"/>
+      <circle cx="188" cy="238" r="5"/>
+      <circle cx="212" cy="106" r="2.5"/>
+      <circle cx="212" cy="156" r="2.5"/>
+      <circle cx="212" cy="206" r="2.5"/>
+    </g>
+    <!-- White Sesame Seeds -->
+    <g fill="#FFFDF7" stroke="#23201E" stroke-width="1">
+      <ellipse cx="208" cy="92" rx="3.2" ry="1.8" transform="rotate(24 208 92)"/>
+      <ellipse cx="202" cy="104" rx="3.2" ry="1.8" transform="rotate(-16 202 104)"/>
+      <ellipse cx="210" cy="142" rx="3.2" ry="1.8" transform="rotate(-22 210 142)"/>
+      <ellipse cx="198" cy="154" rx="3.2" ry="1.8" transform="rotate(14 198 154)"/>
+      <ellipse cx="209" cy="192" rx="3.2" ry="1.8" transform="rotate(20 209 192)"/>
+      <ellipse cx="202" cy="204" rx="3.2" ry="1.8" transform="rotate(-18 202 204)"/>
+      <ellipse cx="208" cy="242" rx="3.2" ry="1.8" transform="rotate(-10 208 242)"/>
+    </g>
+    <!-- Festive Red Paper Ribbon Tied on Handle -->
+    <path d="M192 284 L208 284 L212 304 L200 296 L188 304 Z" fill="#D94E3B" stroke="#23201E" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

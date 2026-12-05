@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sc-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#172D32"/>
+      <stop offset="48%" stop-color="#275152"/>
+      <stop offset="85%" stop-color="#8C593D"/>
+      <stop offset="100%" stop-color="#E8A838"/>
+    </linearGradient>
+    <radialGradient id="sc-lantern-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE08C" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#D94E3B" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#D94E3B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sc-bamboo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1F594F"/>
+      <stop offset="45%" stop-color="#3B8F7E"/>
+      <stop offset="100%" stop-color="#1A4942"/>
+    </linearGradient>
+    <linearGradient id="sc-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B3A29"/>
+      <stop offset="100%" stop-color="#3C1E15"/>
+    </linearGradient>
+    <linearGradient id="sc-lantern" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A82419"/>
+      <stop offset="45%" stop-color="#E85139"/>
+      <stop offset="100%" stop-color="#9A1F15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Chengdu Warm Dusk-Night Sky -->
+  <rect width="640" height="360" fill="url(#sc-sky)"/>
+
+  <!-- Soft Warm Moon -->
+  <circle cx="320" cy="96" r="36" fill="#FBF5E9" opacity="0.88"/>
+  <circle cx="320" cy="96" r="54" fill="#F8D286" opacity="0.22"/>
+
+  <!-- Distant Kuanzhai Alley Roofs & Teahouse Facades -->
+  <g stroke="#23201E" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M125 224 Q205 182 285 218 L285 360 L125 360 Z" fill="#324145"/>
+    <path d="M355 218 Q435 182 515 224 L515 360 L355 360 Z" fill="#324145"/>
+    <!-- Warm Glowing Teahouse Windows -->
+    <rect x="160" y="246" width="84" height="58" rx="3" fill="#F5BC56"/>
+    <rect x="396" y="246" width="84" height="58" rx="3" fill="#F5BC56"/>
+    <g stroke="#4E2A1E" stroke-width="2.5">
+      <line x1="202" y1="246" x2="202" y2="304"/>
+      <line x1="160" y1="275" x2="244" y2="275"/>
+      <line x1="438" y1="246" x2="438" y2="304"/>
+      <line x1="396" y1="275" x2="480" y2="275"/>
+    </g>
+  </g>
+
+  <!-- Layered Emerald Bamboo Groves (Left & Right) -->
+  <g stroke="#23201E" stroke-width="2.5" stroke-linecap="round">
+    <!-- Left Bamboo Stalks -->
+    <g fill="url(#sc-bamboo)">
+      <rect x="26" y="40" width="16" height="320" rx="4"/>
+      <rect x="64" y="88" width="14" height="272" rx="4"/>
+      <rect x="102" y="132" width="12" height="228" rx="3"/>
+    </g>
+    <!-- Bamboo Nodes Left -->
+    <g stroke="#143630" stroke-width="3">
+      <line x1="24" y1="100" x2="44" y2="100"/><line x1="24" y1="168" x2="44" y2="168"/>
+      <line x1="24" y1="236" x2="44" y2="236"/><line x1="24" y1="304" x2="44" y2="304"/>
+      <line x1="62" y1="146" x2="80" y2="146"/><line x1="62" y1="214" x2="80" y2="214"/>
+      <line x1="62" y1="282" x2="80" y2="282"/>
+    </g>
+    <!-- Left Bamboo Leaves -->
+    <g fill="#2E7D73">
+      <path d="M40 100 Q76 74 96 92 Q66 108 40 100 Z"/>
+      <path d="M40 104 Q72 114 88 134 Q58 124 40 104 Z"/>
+      <path d="M78 148 Q114 122 134 140 Q106 156 78 148 Z"/>
+      <path d="M26 168 Q-4 146 -12 166 Q6 178 26 168 Z"/>
+      <path d="M78 214 Q112 194 128 210 Q102 224 78 214 Z"/>
+    </g>
+
+    <!-- Right Bamboo Stalks -->
+    <g fill="url(#sc-bamboo)">
+      <rect x="596" y="34" width="16" height="326" rx="4"/>
+      <rect x="560" y="82" width="14" height="278" rx="4"/>
+      <rect x="526" y="126" width="12" height="234" rx="3"/>
+    </g>
+    <!-- Bamboo Nodes Right -->
+    <g stroke="#143630" stroke-width="3">
+      <line x1="594" y1="96" x2="614" y2="96"/><line x1="594" y1="164" x2="614" y2="164"/>
+      <line x1="594" y1="232" x2="614" y2="232"/><line x1="594" y1="300" x2="614" y2="300"/>
+      <line x1="558" y1="142" x2="576" y2="142"/><line x1="558" y1="210" x2="576" y2="210"/>
+      <line x1="558" y1="278" x2="576" y2="278"/>
+    </g>
+    <!-- Right Bamboo Leaves -->
+    <g fill="#2E7D73">
+      <path d="M596 96 Q560 72 540 90 Q568 106 596 96 Z"/>
+      <path d="M596 102 Q564 114 548 134 Q578 124 596 102 Z"/>
+      <path d="M560 144 Q524 120 506 138 Q532 154 560 144 Z"/>
+      <path d="M560 210 Q526 192 510 208 Q536 220 560 210 Z"/>
+    </g>
+  </g>
+
+  <!-- Carved Wooden Eaves (Kuanzhai Framing) -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <path d="M-8 0 L648 0 L648 48 Q510 64 418 36 L222 36 Q130 64 -8 48 Z" fill="url(#sc-wood)"/>
+    <!-- Carved Fretwork Band -->
+    <rect x="0" y="20" width="640" height="10" fill="#E8A838" opacity="0.85"/>
+    <path d="M18 25 H622" stroke="#5E2D1D" stroke-width="2" stroke-dasharray="14 8"/>
+  </g>
+
+  <!-- Hanging Red Silk Lanterns -->
+  <g>
+    <circle cx="196" cy="116" r="56" fill="url(#sc-lantern-aura)"/>
+    <line x1="196" y1="36" x2="196" y2="74" stroke="#23201E" stroke-width="3"/>
+    <rect x="183" y="72" width="26" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <rect x="170" y="80" width="52" height="62" rx="22" fill="url(#sc-lantern)" stroke="#23201E" stroke-width="3"/>
+    <line x1="186" y1="80" x2="186" y2="142" stroke="#8C1D14" stroke-width="2"/>
+    <line x1="206" y1="80" x2="206" y2="142" stroke="#8C1D14" stroke-width="2"/>
+    <ellipse cx="184" cy="104" rx="5" ry="14" fill="#FFD98E" opacity="0.45"/>
+    <rect x="183" y="142" width="26" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M196 150 L196 184 M191 154 L189 178 M201 154 L203 178" stroke="#D94E3B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <circle cx="444" cy="116" r="56" fill="url(#sc-lantern-aura)"/>
+    <line x1="444" y1="36" x2="444" y2="74" stroke="#23201E" stroke-width="3"/>
+    <rect x="431" y="72" width="26" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <rect x="418" y="80" width="52" height="62" rx="22" fill="url(#sc-lantern)" stroke="#23201E" stroke-width="3"/>
+    <line x1="434" y1="80" x2="434" y2="142" stroke="#8C1D14" stroke-width="2"/>
+    <line x1="454" y1="80" x2="454" y2="142" stroke="#8C1D14" stroke-width="2"/>
+    <ellipse cx="432" cy="104" rx="5" ry="14" fill="#FFD98E" opacity="0.45"/>
+    <rect x="431" y="142" width="26" height="8" rx="2" fill="#E8A838" stroke="#23201E" stroke-width="2.5"/>
+    <path d="M444 150 L444 184 M439 154 L437 178 M449 154 L451 178" stroke="#D94E3B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stone Flagstone Street -->
+  <path d="M180 360 L270 282 L370 282 L460 360 Z" fill="#464E50" stroke="#23201E" stroke-width="2.5"/>
+
+  <!-- Curling Aromatic Hotpot / Night Market Steam Wisps -->
+  <g fill="none" stroke="#FBF5E9" stroke-width="4" stroke-linecap="round" opacity="0.42">
+    <path d="M276 346 C262 316, 294 294, 280 264 C268 238, 296 222, 288 198"/>
+    <path d="M322 350 C338 320, 304 292, 322 258 C336 232, 308 212, 318 186"/>
+    <path d="M366 344 C354 316, 382 296, 368 268 C356 244, 380 226, 372 204"/>
+  </g>
+</svg>

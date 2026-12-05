@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="mt-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <radialGradient id="mt-oil" cx="46%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#F0482A"/>
+      <stop offset="55%" stop-color="#C72C19"/>
+      <stop offset="100%" stop-color="#781308"/>
+    </radialGradient>
+    <linearGradient id="mt-bowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A413D"/>
+      <stop offset="100%" stop-color="#26201E"/>
+    </linearGradient>
+    <linearGradient id="mt-tofu-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F6E5C9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#mt-bg)" stroke="#D94E3B" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Warm Spicy Aura -->
+  <circle cx="200" cy="214" r="126" fill="#D94E3B" opacity="0.12"/>
+
+  <!-- Rising Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" opacity="0.82">
+    <path d="M138 122 Q124 98 142 78 Q156 62 140 44"/>
+    <path d="M200 108 Q218 84 200 62 Q186 46 202 30"/>
+    <path d="M262 122 Q276 100 260 82 Q248 68 260 52"/>
+  </g>
+  <g fill="none" stroke="#CBB799" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <path d="M138 122 Q124 98 142 78 Q156 62 140 44"/>
+    <path d="M200 108 Q218 84 200 62 Q186 46 202 30"/>
+    <path d="M262 122 Q276 100 260 82 Q248 68 260 52"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="336" rx="116" ry="18" fill="#23201E" opacity="0.18"/>
+
+  <!-- Dark Clay Bowl Base & Body -->
+  <path d="M144 318 L256 318 L248 334 C246 338 240 340 234 340 L166 340 C160 340 154 338 152 334 Z" fill="#26201E" stroke="#23201E" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M66 204 C66 286, 120 324, 200 324 C280 324, 334 286, 334 204 Z" fill="url(#mt-bowl)" stroke="#23201E" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Gold Rim Band on Clay Bowl -->
+  <path d="M80 246 Q200 278 320 246" fill="none" stroke="#E8A838" stroke-width="3.5" opacity="0.78"/>
+  <path d="M90 256 Q200 286 310 256" fill="none" stroke="#D94E3B" stroke-width="2" opacity="0.72"/>
+
+  <!-- Bowl Rim & Glistening Cinnabar Chili Oil Pool -->
+  <ellipse cx="200" cy="204" rx="134" ry="54" fill="#3C3430" stroke="#23201E" stroke-width="5.5"/>
+  <ellipse cx="200" cy="206" rx="120" ry="44" fill="url(#mt-oil)" stroke="#23201E" stroke-width="3.5"/>
+
+  <!-- Chili Oil Sheen Rings -->
+  <ellipse cx="146" cy="222" rx="18" ry="6" fill="#FF8C5A" opacity="0.32"/>
+  <ellipse cx="260" cy="218" rx="16" ry="5" fill="#FF8C5A" opacity="0.32"/>
+
+  <!-- Neat White Tofu Cubes (3D Isometric Blocks) -->
+  <g stroke="#23201E" stroke-width="3" stroke-linejoin="round">
+    <!-- Cube 1 (Top Left) -->
+    <polygon points="122,188 150,178 174,188 146,198" fill="url(#mt-tofu-top)"/>
+    <polygon points="122,188 146,198 146,214 122,204" fill="#EBD3B0"/>
+    <polygon points="146,198 174,188 174,204 146,214" fill="#DFBE95"/>
+    <!-- Cube 2 (Top Center) -->
+    <polygon points="178,176 206,166 230,176 202,186" fill="url(#mt-tofu-top)"/>
+    <polygon points="178,176 202,186 202,202 178,192" fill="#EBD3B0"/>
+    <polygon points="202,186 230,176 230,192 202,202" fill="#DFBE95"/>
+    <!-- Cube 3 (Top Right) -->
+    <polygon points="232,186 260,176 284,186 256,196" fill="url(#mt-tofu-top)"/>
+    <polygon points="232,186 256,196 256,212 232,202" fill="#EBD3B0"/>
+    <polygon points="256,196 284,186 284,202 256,212" fill="#DFBE95"/>
+    <!-- Cube 4 (Mid Left) -->
+    <polygon points="148,208 178,198 202,208 172,218" fill="url(#mt-tofu-top)"/>
+    <polygon points="148,208 172,218 172,234 148,224" fill="#EBD3B0"/>
+    <polygon points="172,218 202,208 202,224 172,234" fill="#DFBE95"/>
+    <!-- Cube 5 (Mid Right) -->
+    <polygon points="204,204 234,194 258,204 228,214" fill="url(#mt-tofu-top)"/>
+    <polygon points="204,204 228,214 228,230 204,220" fill="#EBD3B0"/>
+    <polygon points="228,214 258,204 258,220 228,230" fill="#DFBE95"/>
+    <!-- Cube 6 (Front Center) -->
+    <polygon points="176,222 204,212 228,222 200,232" fill="url(#mt-tofu-top)"/>
+    <polygon points="176,222 200,232 200,244 176,236" fill="#EBD3B0"/>
+    <polygon points="200,232 228,222 228,236 200,244" fill="#DFBE95"/>
+  </g>
+
+  <!-- Braised Minced Pork Crumbles & Fermented Black Beans -->
+  <g fill="#5C2616" stroke="#23201E" stroke-width="1.8">
+    <circle cx="166" cy="194" r="5"/>
+    <circle cx="216" cy="194" r="5.5"/>
+    <circle cx="192" cy="206" r="5"/>
+    <circle cx="242" cy="212" r="4.5"/>
+    <circle cx="138" cy="214" r="4.5"/>
+    <circle cx="268" cy="204" r="4.5"/>
+    <circle cx="162" cy="232" r="4"/>
+    <circle cx="236" cy="228" r="4.5"/>
+  </g>
+
+  <!-- Sichuan Peppercorn Dots (Huajiao) & Chili Flakes -->
+  <g fill="#3B1A12">
+    <circle cx="146" cy="188" r="2.6"/>
+    <circle cx="204" cy="178" r="2.6"/>
+    <circle cx="254" cy="188" r="2.6"/>
+    <circle cx="176" cy="210" r="2.6"/>
+    <circle cx="228" cy="206" r="2.6"/>
+    <circle cx="200" cy="224" r="2.6"/>
+  </g>
+
+  <!-- Green Garlic Sprouts (Suanmiao) Diagonal Strips -->
+  <g fill="#45A24E" stroke="#23201E" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M150 184 L168 176 L172 184 L154 192 Z"/>
+    <path d="M196 172 L214 166 L218 174 L200 180 Z"/>
+    <path d="M236 184 L256 178 L260 186 L240 192 Z"/>
+    <path d="M168 206 L188 198 L192 206 L172 214 Z"/>
+    <path d="M214 202 L234 196 L238 204 L218 210 Z"/>
+    <path d="M190 220 L210 214 L214 222 L194 228 Z"/>
+  </g>
+
+  <!-- Glossy Oil Specular Dots -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="142" cy="186" r="3"/>
+    <circle cx="198" cy="175" r="3.5"/>
+    <circle cx="250" cy="185" r="3"/>
+    <circle cx="172" cy="208" r="3.5"/>
+    <circle cx="224" cy="204" r="3"/>
+    <circle cx="116" cy="208" r="4"/>
+    <circle cx="284" cy="208" r="3.5"/>
+  </g>
+</svg>

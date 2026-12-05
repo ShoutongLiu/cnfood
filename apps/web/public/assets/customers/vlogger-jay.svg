@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <radialGradient id="vj-bg" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F6E8C4"/>
+    </radialGradient>
+    <linearGradient id="vj-hoodie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2B94B"/>
+      <stop offset="100%" stop-color="#D49024"/>
+    </linearGradient>
+    <clipPath id="vj-clip"><circle cx="160" cy="160" r="144"/></clipPath>
+  </defs>
+
+  <circle cx="160" cy="160" r="148" fill="#FBF5E9" stroke="#23201E" stroke-width="5"/>
+  <circle cx="160" cy="160" r="140" fill="url(#vj-bg)" stroke="#E8A838" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <g clip-path="url(#vj-clip)">
+    <!-- Golden Hoodie + Dark Streetwear Vest -->
+    <path d="M56 320 C62 238, 100 212, 160 212 C220 212, 258 238, 264 320 Z" fill="url(#vj-hoodie)" stroke="#23201E" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Dark Puffer Vest Over Hoodie -->
+    <path d="M84 320 L92 222 C112 214, 128 214, 140 222 L140 320 Z" fill="#2E2B2A" stroke="#23201E" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M236 320 L228 222 C208 214, 192 214, 180 222 L180 320 Z" fill="#2E2B2A" stroke="#23201E" stroke-width="3.8" stroke-linejoin="round"/>
+    <!-- Hoodie Collar & Drawstrings -->
+    <path d="M126 210 Q160 242 194 210" fill="none" stroke="#23201E" stroke-width="4"/>
+    <line x1="148" y1="228" x2="148" y2="274" stroke="#FBF5E9" stroke-width="4" stroke-linecap="round"/>
+    <line x1="172" y1="228" x2="172" y2="274" stroke="#FBF5E9" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <rect x="144" y="186" width="32" height="32" rx="12" fill="#F8D2B0" stroke="#23201E" stroke-width="3.5"/>
+
+    <!-- Ears -->
+    <ellipse cx="98" cy="144" rx="11" ry="16" fill="#F8D2B0" stroke="#23201E" stroke-width="3.5"/>
+    <ellipse cx="222" cy="144" rx="11" ry="16" fill="#F8D2B0" stroke="#23201E" stroke-width="3.5"/>
+
+    <!-- Face -->
+    <ellipse cx="160" cy="140" rx="60" ry="62" fill="#FBD8BA" stroke="#23201E" stroke-width="4"/>
+
+    <!-- Trendy Tousled Hair -->
+    <path d="M96 134 C90 80, 122 50, 166 54 C210 56, 232 86, 224 134 C214 104, 198 92, 182 96 L172 112 L162 92 L144 114 L136 94 C118 98, 104 114, 96 134 Z" fill="#2A2625" stroke="#23201E" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Eyes Behind Round Glasses -->
+    <circle cx="134" cy="142" r="6.5" fill="#23201E"/>
+    <circle cx="132" cy="139" r="2.2" fill="#FFFDF7"/>
+    <circle cx="186" cy="142" r="6.5" fill="#23201E"/>
+    <circle cx="184" cy="139" r="2.2" fill="#FFFDF7"/>
+
+    <!-- Signature Round Glasses -->
+    <g fill="#FFFDF7" fill-opacity="0.2" stroke="#23201E" stroke-width="3.8">
+      <circle cx="134" cy="142" r="20"/>
+      <circle cx="186" cy="142" r="20"/>
+      <path d="M154 142 Q160 137 166 142" fill="none"/>
+      <line x1="100" y1="138" x2="114" y2="140"/>
+      <line x1="206" y1="140" x2="220" y2="138"/>
+    </g>
+    <!-- Glasses Glint -->
+    <line x1="124" y1="132" x2="132" y2="128" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="176" y1="132" x2="184" y2="128" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Confident Vlogger Smile -->
+    <path d="M142 170 Q160 184 178 170" fill="none" stroke="#23201E" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Compact Vlogging Camera with Mini Tripod & REC Light -->
+    <g transform="translate(226 244)">
+      <rect x="-24" y="-16" width="48" height="34" rx="7" fill="#32363B" stroke="#23201E" stroke-width="3.5"/>
+      <circle cx="0" cy="2" r="11" fill="#4E606E" stroke="#23201E" stroke-width="2.8"/>
+      <circle cx="0" cy="2" r="5" fill="#23201E"/>
+      <circle cx="-3" cy="-1" r="2" fill="#FFFDF7"/>
+      <circle cx="15" cy="-8" r="3.5" fill="#D94E3B"/>
+      <rect x="-8" y="-23" width="16" height="7" rx="2" fill="#23201E"/>
+      <rect x="-5" y="18" width="10" height="34" rx="3" fill="#23201E"/>
+    </g>
+  </g>
+</svg>

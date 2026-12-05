@@ -9,7 +9,7 @@ export const CH3_RECIPES: RecipeConfig[] = [
     name: { zh: '农家辣椒炒肉', en: 'Farmhouse Chili Pork', pinyin: 'Nóngjiā Làjiāo Chǎoròu' },
     cookware: 'wok',
     basePrice: 52,
-    illustrationAsset: '/assets/dishes/chili-pork-stir-fry.png',
+    illustrationAsset: '/assets/dishes/chili-pork-stir-fry.svg',
     steps: [
       {
         type: 'chop', mode: 'slice_and_beat', ingredient: 'pork_belly_and_chili', targetCount: 6, weight: 0.2,
@@ -56,7 +56,7 @@ export const CH3_RECIPES: RecipeConfig[] = [
     name: { zh: '长沙火宫殿臭豆腐', en: 'Changsha Stinky Tofu', pinyin: 'Chángshā Huǒgōngdiàn Chòudòufu' },
     cookware: 'pot_steamer',
     basePrice: 40,
-    illustrationAsset: '/assets/dishes/stinky-tofu.png',
+    illustrationAsset: '/assets/dishes/stinky-tofu.svg',
     steps: [
       {
         type: 'steam', mode: 'deep_fry', sweetSpot: [50, 78], perfectSpot: [60, 70], cycleSpeed: 1.3, weight: 0.35,
@@ -103,7 +103,7 @@ export const CH3_RECIPES: RecipeConfig[] = [
     name: { zh: '桂花糖油粑粑', en: 'Osmanthus Tangyou Baba', pinyin: 'Guìhuā Tángyóu Bābā' },
     cookware: 'wok',
     basePrice: 38,
-    illustrationAsset: '/assets/dishes/tangyou-baba.png',
+    illustrationAsset: '/assets/dishes/tangyou-baba.svg',
     steps: [
       {
         type: 'spread', mode: 'roll_dough', targetLoops: 5, weight: 0.25,
@@ -138,7 +138,7 @@ export const CH3_RECIPES: RecipeConfig[] = [
     name: { zh: '双色剁椒鱼头', en: 'Two-Chili Fish Head', pinyin: 'Shuāngsè Duòjiāo Yútóu' },
     cookware: 'pot_steamer',
     basePrice: 65,
-    illustrationAsset: '/assets/dishes/chopped-chili-fish-head.png',
+    illustrationAsset: '/assets/dishes/chopped-chili-fish-head.svg',
     steps: [
       {
         type: 'chop', mode: 'slice_precision', ingredient: 'fish_head', targetCount: 6, weight: 0.2,

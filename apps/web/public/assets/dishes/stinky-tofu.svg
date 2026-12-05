@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="st-bg" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E4C8"/>
+    </radialGradient>
+    <linearGradient id="st-bowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7E6C6"/>
+      <stop offset="100%" stop-color="#D9BC8C"/>
+    </linearGradient>
+    <linearGradient id="st-tofu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A4542"/>
+      <stop offset="55%" stop-color="#2E2A28"/>
+      <stop offset="100%" stop-color="#1A1716"/>
+    </linearGradient>
+    <radialGradient id="st-broth" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#F24B29"/>
+      <stop offset="100%" stop-color="#A81F10"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Xuan-Paper Circular Medallion -->
+  <circle cx="200" cy="200" r="186" fill="#FBF5E9" stroke="#23201E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="174" fill="url(#st-bg)" stroke="#E8A838" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Rising Aromatic Steam Wisps -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.82">
+    <path d="M144 114 Q130 90 148 70 Q162 54 146 38"/>
+    <path d="M204 102 Q220 78 202 58 Q188 42 204 28"/>
+    <path d="M262 118 Q276 96 260 78"/>
+  </g>
+  <g fill="none" stroke="#CBB799" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <path d="M144 114 Q130 90 148 70 Q162 54 146 38"/>
+    <path d="M204 102 Q220 78 202 58 Q188 42 204 28"/>
+    <path d="M262 118 Q276 96 260 78"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="200" cy="336" rx="114" ry="18" fill="#23201E" opacity="0.16"/>
+
+  <!-- Changsha Street Kraft Paper Bowl -->
+  <path d="M78 206 L108 320 C112 330 124 336 138 336 L262 336 C276 336 288 330 292 320 L322 206 Z" fill="url(#st-bowl)" stroke="#23201E" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Red Street-Food Stripe & Guochao Stamp on Paper Bowl -->
+  <path d="M88 242 Q200 264 312 242" fill="none" stroke="#D94E3B" stroke-width="6"/>
+  <path d="M96 254 Q200 274 304 254" fill="none" stroke="#23201E" stroke-width="2" stroke-dasharray="6 4"/>
+  <g transform="translate(200 294)">
+    <rect x="-24" y="-18" width="48" height="36" rx="6" fill="#D94E3B" stroke="#23201E" stroke-width="2.5"/>
+    <rect x="-18" y="-12" width="36" height="24" rx="3" fill="none" stroke="#FBF5E9" stroke-width="2"/>
+    <path d="M-10 -2 L10 -2 M-7 5 L7 5 M0 -8 L0 8" stroke="#FBF5E9" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bowl Rim & Spicy Garlic Broth Base -->
+  <ellipse cx="200" cy="206" rx="122" ry="48" fill="#FBF5E9" stroke="#23201E" stroke-width="5.5"/>
+  <ellipse cx="200" cy="208" rx="110" ry="39" fill="#8C1D10" stroke="#23201E" stroke-width="3"/>
+
+  <!-- 4 Puffy Charcoal-Black Crispy Stinky Tofu Squares with Poked Chili Centers -->
+  <g stroke="#23201E" stroke-width="4" stroke-linejoin="round">
+    <!-- Square 1 (Back Left) -->
+    <g transform="translate(148 182) rotate(-14)">
+      <rect x="-32" y="-22" width="64" height="44" rx="11" fill="url(#st-tofu)"/>
+      <ellipse cx="0" cy="-2" rx="16" ry="11" fill="url(#st-broth)" stroke-width="2.5"/>
+      <circle cx="-5" cy="-4" r="2.5" fill="#FBF2D4" stroke="none"/>
+      <circle cx="5" cy="-1" r="2.2" fill="#FBF2D4" stroke="none"/>
+      <path d="M-24 -12 Q-12 -18 0 -16" fill="none" stroke="#7A736E" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Square 2 (Back Right) -->
+    <g transform="translate(248 182) rotate(12)">
+      <rect x="-32" y="-22" width="64" height="44" rx="11" fill="url(#st-tofu)"/>
+      <ellipse cx="0" cy="-2" rx="16" ry="11" fill="url(#st-broth)" stroke-width="2.5"/>
+      <circle cx="-4" cy="-3" r="2.5" fill="#FBF2D4" stroke="none"/>
+      <circle cx="6" cy="0" r="2.2" fill="#FBF2D4" stroke="none"/>
+      <path d="M-24 -12 Q-12 -18 0 -16" fill="none" stroke="#7A736E" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Square 3 (Front Left) -->
+    <g transform="translate(158 218) rotate(8)">
+      <rect x="-34" y="-23" width="68" height="46" rx="12" fill="url(#st-tofu)"/>
+      <ellipse cx="0" cy="-2" rx="17" ry="11.5" fill="url(#st-broth)" stroke-width="2.5"/>
+      <circle cx="-6" cy="-3" r="2.8" fill="#FBF2D4" stroke="none"/>
+      <circle cx="5" cy="1" r="2.4" fill="#FBF2D4" stroke="none"/>
+      <circle cx="2" cy="-6" r="2" fill="#FFFFFF" stroke="none" opacity="0.8"/>
+      <path d="M-24 -13 Q-10 -19 4 -17" fill="none" stroke="#7A736E" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Square 4 (Front Right Hero) -->
+    <g transform="translate(240 218) rotate(-10)">
+      <rect x="-34" y="-23" width="68" height="46" rx="12" fill="url(#st-tofu)"/>
+      <ellipse cx="0" cy="-2" rx="17" ry="11.5" fill="url(#st-broth)" stroke-width="2.5"/>
+      <circle cx="-5" cy="-4" r="2.8" fill="#FBF2D4" stroke="none"/>
+      <circle cx="6" cy="0" r="2.4" fill="#FBF2D4" stroke="none"/>
+      <circle cx="-1" cy="4" r="2" fill="#FFFFFF" stroke="none" opacity="0.8"/>
+      <path d="M-24 -13 Q-10 -19 4 -17" fill="none" stroke="#7A736E" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Pickled Radish & Chopped Red Chili Bits on Top -->
+  <g fill="#E63B24" stroke="#23201E" stroke-width="1.8">
+    <rect x="192" y="192" width="12" height="8" rx="2" transform="rotate(-14 198 196)"/>
+    <rect x="206" y="204" width="11" height="7" rx="2" transform="rotate(20 211 207)"/>
+    <rect x="182" y="212" width="11" height="7" rx="2" transform="rotate(10 187 215)"/>
+  </g>
+
+  <!-- Fresh Cilantro Sprigs -->
+  <g fill="#46A64E" stroke="#23201E" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M188 186 C178 174, 192 162, 200 174 C208 162, 222 174, 212 186 C206 192, 194 192, 188 186 Z"/>
+    <path d="M148 214 C140 206, 150 198, 158 206 C164 200, 174 208, 166 216 Z"/>
+    <path d="M234 214 C226 206, 236 198, 244 206 C250 200, 260 208, 252 216 Z"/>
+  </g>
+
+  <!-- Bamboo Street Skewer Poked Into Front Right Tofu -->
+  <g stroke="#23201E" stroke-width="3.2" stroke-linejoin="round">
+    <polygon points="244,210 338,116 346,124 250,216" fill="#E8C27A"/>
+  </g>
+</svg>
