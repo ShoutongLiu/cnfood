@@ -6,6 +6,7 @@ import { Flame, Timer } from 'lucide-react';
 import { MODIFIER_META, evaluateCookTiming, t, type LocalizedText } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
+  drawBaijiBun,
   drawCharSiuSlice,
   drawChickenCube,
   drawDongpoPork,
@@ -318,9 +319,9 @@ export function SteamSimmerGame({ step, lang, recipeId, modifier, onComplete }: 
             if (recipeId === 'grilled_cold_noodles') {
               drawWideNoodles(ctx, cx, potY - 12 + bob * 0.25, 70, 26, 'cold_noodle');
             } else if (recipeId === 'roujiamo') {
-              drawRosePastry(ctx, cx - 22, potY - 11 + bob * 0.25, 13, golden);
-              drawRosePastry(ctx, cx + 2, potY - 13 - bob * 0.25, 13, golden);
-              drawRosePastry(ctx, cx + 24, potY - 10 + bob * 0.25, 13, golden);
+              drawBaijiBun(ctx, cx - 22, potY - 11 + bob * 0.25, 13, golden);
+              drawBaijiBun(ctx, cx + 2, potY - 13 - bob * 0.25, 13, golden);
+              drawBaijiBun(ctx, cx + 24, potY - 10 + bob * 0.25, 13, golden);
             } else {
               drawRiceCakeBar(ctx, cx - 24, potY - 11 + bob * 0.25, 24, 12, golden);
               drawRiceCakeBar(ctx, cx, potY - 13 - bob * 0.25, 24, 12, golden);

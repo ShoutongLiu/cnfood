@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
+  drawBraisedPorkChunk,
   drawCharSiuSlice,
   drawChickenCube,
   drawDongpoPork,
@@ -505,6 +506,17 @@ export function ChopGame({ step, lang, recipeId, onComplete }: MinigameProps<'ch
               const offset = separated ? -6 - (doneCuts - i) * 1.3 : 0;
               const sx = ix + segW * (i + 0.5) + offset;
               drawRiceCakeBar(ctx, sx, cy, barW, ih * 0.78, false);
+            }
+          } else if (step.ingredient.includes('braised_pork') || step.ingredient.includes('spiced_pork')) {
+            // Dark soy-braised cured pork (腊汁肉) minced loosely on the block
+            const pieces = step.targetCount + 1;
+            const segW = iw / pieces;
+            const cubeSize = Math.min(30, segW * 0.9);
+            for (let i = 0; i < pieces; i++) {
+              const separated = i < doneCuts;
+              const offset = separated ? -6 - (doneCuts - i) * 1.2 : 0;
+              const sx = ix + segW * (i + 0.5) + offset;
+              drawBraisedPorkChunk(ctx, sx, cy, cubeSize);
             }
           } else if (step.ingredient.includes('pork')) {
             // 3-layer pork belly slices on top + curved emerald Hunan screw chilies below

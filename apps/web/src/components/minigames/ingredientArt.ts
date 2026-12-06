@@ -335,8 +335,12 @@ export function drawHawthorn(
 }
 
 /**
- * Whole jujube-red lacquered roast duck silhouette (curved breast, wing, drumstick, glossy sheen)
- * OR layered willow-leaf duck slice (crispy mahogany skin top + pale fat seam + tender rosy meat).
+ * Peking Roast Duck, carved from a hanging-oven whole bird:
+ * - whole (sliced=false): jujube-red lacquered body with a plump glossy breast,
+ *   a gracefully curved neck rising to a tucked head with a flat bill, wings folded
+ *   against the back and legs tucked in — the iconic roast-duck silhouette.
+ * - sliced (sliced=true): a single willow-leaf slice — crisp mahogany skin cap on top,
+ *   pale rendered-fat seam, and tender rosy meat below.
  */
 export function drawRoastDuck(
   ctx: CanvasRenderingContext2D,
@@ -393,52 +397,98 @@ export function drawRoastDuck(
   } else {
     const hw = w / 2;
     const hh = h / 2;
-    // Plump lacquered roast duck body
-    const bodyGrad = ctx.createRadialGradient(-hw * 0.2, -hh * 0.3, hw * 0.1, 0, 0, hw * 1.1);
-    bodyGrad.addColorStop(0, '#CF5325');
-    bodyGrad.addColorStop(0.55, '#9F2F14');
-    bodyGrad.addColorStop(1, '#6B1C0A');
 
+    // Glossy jujube-red lacquered body gradient (light catches the breast)
+    const bodyGrad = ctx.createRadialGradient(-hw * 0.2, -hh * 0.3, hw * 0.08, 0, 0, hw * 1.15);
+    bodyGrad.addColorStop(0, '#E2592B');
+    bodyGrad.addColorStop(0.5, '#B03A16');
+    bodyGrad.addColorStop(1, '#711D0A');
+
+    // --- Body: a plump breast tapering toward the neck ---
     ctx.beginPath();
-    ctx.ellipse(0, 0, hw * 0.88, hh * 0.74, 0, 0, Math.PI * 2);
+    ctx.moveTo(-hw * 0.82, hh * 0.42);
+    ctx.bezierCurveTo(-hw * 0.98, -hh * 0.28, -hw * 0.55, -hh * 0.78, -hw * 0.05, -hh * 0.72);
+    ctx.bezierCurveTo(hw * 0.42, -hh * 0.7, hw * 0.82, -hh * 0.32, hw * 0.82, hh * 0.2);
+    ctx.bezierCurveTo(hw * 0.82, hh * 0.66, hw * 0.3, hh * 0.86, -hw * 0.28, hh * 0.82);
+    ctx.bezierCurveTo(-hw * 0.72, hh * 0.78, -hw * 0.85, hh * 0.62, -hw * 0.82, hh * 0.42);
+    ctx.closePath();
     ctx.fillStyle = bodyGrad;
     ctx.fill();
     ctx.lineWidth = 2.6;
     ctx.strokeStyle = INK;
     ctx.stroke();
 
-    // Tucked wing contour on upper back
+    // --- Curved neck rising from the breast to a tucked head ---
     ctx.beginPath();
-    ctx.ellipse(-hw * 0.18, -hh * 0.1, hw * 0.36, hh * 0.24, -0.25, 0, Math.PI * 2);
-    ctx.fillStyle = '#B83D19';
+    ctx.moveTo(-hw * 0.2, -hh * 0.58);
+    ctx.bezierCurveTo(-hw * 0.06, -hh * 1.02, hw * 0.18, -hh * 1.02, hw * 0.3, -hh * 0.68);
+    ctx.lineWidth = Math.max(7, w * 0.14);
+    ctx.strokeStyle = bodyGrad;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // --- Head ---
+    ctx.beginPath();
+    ctx.ellipse(hw * 0.34, -hh * 0.7, w * 0.12, h * 0.11, -0.25, 0, Math.PI * 2);
+    ctx.fillStyle = '#A33214';
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = INK;
     ctx.stroke();
 
-    // Plump drumstick on right-bottom
+    // --- Flat orange bill ---
     ctx.beginPath();
-    ctx.ellipse(hw * 0.36, hh * 0.24, hw * 0.32, hh * 0.25, 0.3, 0, Math.PI * 2);
+    ctx.moveTo(hw * 0.44, -hh * 0.74);
+    ctx.lineTo(hw * 0.62, -hh * 0.68);
+    ctx.lineTo(hw * 0.46, -hh * 0.62);
+    ctx.closePath();
+    ctx.fillStyle = '#E8A838';
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // --- Tiny eye ---
+    ctx.beginPath();
+    ctx.arc(hw * 0.36, -hh * 0.74, Math.max(1.4, w * 0.025), 0, Math.PI * 2);
+    ctx.fillStyle = '#23201E';
+    ctx.fill();
+
+    // --- Folded wing against the upper back ---
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.52, -hh * 0.18);
+    ctx.bezierCurveTo(-hw * 0.3, -hh * 0.52, hw * 0.18, -hh * 0.48, hw * 0.34, -hh * 0.16);
+    ctx.bezierCurveTo(hw * 0.18, -hh * 0.12, -hw * 0.18, -hh * 0.08, -hw * 0.52, -hh * 0.18);
+    ctx.closePath();
+    ctx.fillStyle = '#9C2F13';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // --- Tucked leg / drumstick at the lower front ---
+    ctx.beginPath();
+    ctx.ellipse(hw * 0.22, hh * 0.4, hw * 0.26, hh * 0.22, 0.15, 0, Math.PI * 2);
     ctx.fillStyle = '#8F2910';
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = INK;
     ctx.stroke();
 
-    // Drumstick bone tip
+    // --- Glossy fruitwood lacquer highlight on the breast ---
     ctx.beginPath();
-    ctx.roundRect(hw * 0.62, hh * 0.22, hw * 0.22, hh * 0.16, 4);
-    ctx.fillStyle = '#F7EFE0';
+    ctx.ellipse(-hw * 0.3, -hh * 0.3, hw * 0.26, hh * 0.13, -0.2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 228, 184, 0.5)';
     ctx.fill();
-    ctx.lineWidth = 1.8;
-    ctx.strokeStyle = INK;
-    ctx.stroke();
 
-    // Glossy fruitwood lacquer highlights
+    // --- Secondary neck shine ---
     ctx.beginPath();
-    ctx.ellipse(-hw * 0.28, -hh * 0.34, hw * 0.28, hh * 0.1, -0.22, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 224, 178, 0.58)';
-    ctx.fill();
+    ctx.moveTo(-hw * 0.1, -hh * 0.88);
+    ctx.bezierCurveTo(-hw * 0.02, -hh * 0.96, hw * 0.06, -hh * 0.94, hw * 0.12, -hh * 0.8);
+    ctx.strokeStyle = 'rgba(255, 228, 184, 0.4)';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
   }
 
   ctx.restore();
@@ -572,6 +622,61 @@ export function drawPorkBellySlice(
   ctx.lineWidth = 2;
   ctx.strokeStyle = INK;
   ctx.stroke();
+
+  ctx.restore();
+}
+
+/**
+ * Dark soy-braised cured pork chunk (腊汁肉) for Roujiamo — glossy mahogany-brown, tender,
+ * with lighter strands of fat glistening through the rich braise.
+ */
+export function drawBraisedPorkChunk(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+  const h = size / 2;
+  const r = Math.max(3, size * 0.28);
+
+  const grad = ctx.createRadialGradient(-h * 0.28, -h * 0.3, size * 0.08, 0, 0, size * 0.95);
+  grad.addColorStop(0, '#8A4A2A');
+  grad.addColorStop(0.55, '#63301C');
+  grad.addColorStop(1, '#3E1D10');
+
+  // Irregular shredded/chunked braised pork blob
+  ctx.beginPath();
+  ctx.moveTo(-h * 0.85, -h * 0.15);
+  ctx.bezierCurveTo(-h * 0.7, -h * 0.95, h * 0.25, -h * 0.9, h * 0.82, -h * 0.35);
+  ctx.bezierCurveTo(h * 1.05, -h * 0.1, h * 0.7, h * 0.75, h * 0.15, h * 0.9);
+  ctx.bezierCurveTo(-h * 0.55, h * 1.05, -h * 1.0, h * 0.55, -h * 0.85, -h * 0.15);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Glistening pale fat strands woven through the braise
+  ctx.strokeStyle = 'rgba(247, 223, 190, 0.55)';
+  ctx.lineWidth = Math.max(1.2, size * 0.08);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-h * 0.45, -h * 0.35);
+  ctx.quadraticCurveTo(0, -h * 0.05, h * 0.4, -h * 0.3);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-h * 0.25, h * 0.15);
+  ctx.quadraticCurveTo(h * 0.15, h * 0.45, h * 0.5, h * 0.2);
+  ctx.stroke();
+
+  // Glossy braise shine
+  ctx.beginPath();
+  ctx.ellipse(-h * 0.28, -h * 0.3, size * 0.2, size * 0.09, -0.4, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255, 228, 184, 0.4)';
+  ctx.fill();
 
   ctx.restore();
 }
@@ -1878,6 +1983,104 @@ export function drawRosePastry(
   ctx.arc(0, 0, r * 0.12, 0, Math.PI * 2);
   ctx.fillStyle = '#8F1D32';
   ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Shaanxi Baiji bun (白吉馍) — a plump, pale-golden round wheat bun with a smooth surface,
+ * a golden tiger-stripe scorch ring, and an optional split reveal (open pocket) for Roujiamo.
+ * when `split` is true, the top half tilts open to show the dark braised-pork filling.
+ */
+export function drawBaijiBun(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  baked = false,
+  split = false,
+): void {
+  ctx.save();
+  ctx.translate(x, y);
+
+  if (split) {
+    // Lower bun half (pocket base)
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.14, r * 0.92, r * 0.42, 0, Math.PI, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#FFF9EE';
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.09);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Braised-pork filling spilling out
+    ctx.beginPath();
+    ctx.ellipse(0, r * 0.08, r * 0.6, r * 0.3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#7A3320';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.22, r * 0.16, r * 0.18, r * 0.1, 0.2, 0, Math.PI * 2);
+    ctx.ellipse(r * 0.24, r * 0.18, r * 0.16, r * 0.09, -0.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#9C4626';
+    ctx.fill();
+
+    // Upper bun lid tilted open
+    ctx.save();
+    ctx.translate(-r * 0.06, -r * 0.3);
+    ctx.rotate(-0.24);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.9, r * 0.46, 0, 0, Math.PI * 2);
+    const topGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.0);
+    topGrad.addColorStop(0, baked ? '#F3D9A4' : '#FFFDF7');
+    topGrad.addColorStop(0.7, baked ? '#E2B26A' : '#F5E9D2');
+    topGrad.addColorStop(1, baked ? '#C08A3E' : '#E0CCAA');
+    ctx.fillStyle = topGrad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.09);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    ctx.restore();
+  } else {
+    // Pale golden round bun with smooth surface
+    const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r * 1.05);
+    if (baked) {
+      grad.addColorStop(0, '#F7E3B4');
+      grad.addColorStop(0.62, '#E8C078');
+      grad.addColorStop(1, '#C9913F');
+    } else {
+      grad.addColorStop(0, '#FFFDF7');
+      grad.addColorStop(0.72, '#F5E9D2');
+      grad.addColorStop(1, '#E0CCAA');
+    }
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r, r * 0.88, 0, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, r * 0.09);
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    // Golden tiger-stripe scorch ring (铁圈虎皮)
+    if (baked) {
+      ctx.strokeStyle = 'rgba(150, 92, 26, 0.6)';
+      ctx.lineWidth = Math.max(1.4, r * 0.07);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.38, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(150, 92, 26, 0.35)';
+      ctx.stroke();
+    }
+
+    // Soft puffy highlight
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.3, -r * 0.3, r * 0.24, r * 0.12, -0.4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+    ctx.fill();
+  }
 
   ctx.restore();
 }

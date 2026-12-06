@@ -146,6 +146,13 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN">
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1548401488337861"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="antialiased">
         <script
           type="application/ld+json"

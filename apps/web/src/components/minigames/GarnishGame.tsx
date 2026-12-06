@@ -6,6 +6,7 @@ import { MODIFIER_META, UI_TEXT, t } from '@repo/game-core';
 import { soundEngine } from '@/audio/synthAudio';
 import {
   drawBaocuiCracker,
+  drawBaijiBun,
   drawCharSiuSlice,
   drawChickenCube,
   drawCrepeBatter,
@@ -484,7 +485,7 @@ export function GarnishGame({ step, lang, recipeId, modifier, onComplete }: Mini
               drawWideNoodles(ctx, cx, cy, plateR * 0.95 * p, plateR * 0.48 * p, 'belt');
             }
           } else if (recipeId === 'roujiamo') {
-            drawRosePastry(ctx, cx, cy, plateR * 0.66, true);
+            drawBaijiBun(ctx, cx, cy, plateR * 0.66, true, true);
             for (let i = 0; i < settledCount; i++) {
               const a = i * 2.39996;
               const dist = plateR * 0.42 * Math.sqrt((i + 1) / (settledCount + 2));
